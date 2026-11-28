@@ -95,7 +95,10 @@ def test_video_sample_is_complete_and_linked():
     assert REPORT.count("sporty-videos?playId=") == 41
     fails = [x for x in v if x["read"] != "good swing"]
     by = lambda yr, r: sum(1 for x in fails if x["season"] == yr and x["read"] == r)  # noqa: E731
-    assert (by(2026, "late"), by(2026, "fooled by spin or speed"), by(2026, "on time, wrong plane")) == (6, 7, 8)
-    assert (by(2025, "late"), by(2025, "fooled by spin or speed")) == (3, 3)
-    assert "| Late on velocity | 3 | 6 |" in REPORT
+    assert (by(2026, "late"), by(2026, "fooled by spin or speed"), by(2026, "on time, mis-hit or wrong path")) == (4, 7, 10)
+    assert (by(2025, "late"), by(2025, "fooled by spin or speed"), by(2025, "on time, mis-hit or wrong path")) == (1, 3, 2)
+    assert "| Late on velocity | 1 | 4 |" in REPORT
+    # two independent reads: 32 of 41 in the same category before the disagreements were settled
+    same = sum(1 for x in v if x["read_1"].split(",")[0][:5] == x["read_2"].split(",")[0][:5])
+    assert same == 32 and "32 of the 41" in REPORT
     assert sum(x["second_angle"] for x in v) == 5
