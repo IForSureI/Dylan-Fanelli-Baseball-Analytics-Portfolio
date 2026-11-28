@@ -23,9 +23,15 @@
   "camera": "default (SEA home) broadcast, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.217,
-  "read": "on time, wrong plane",
   "notes": "2-2, 0 out, P:58 (1st of three straight 2-2 fouls). Crouched wide base; small toe-tap load with front toe down well before release, heel plants ~0.22 s after release (short, quiet stride). Hands stay back and front shoulder stays closed until about 0.1 s before contact. Low-away changeup: barrel dips under to reach down and away, contact out over the front knee with a slightly lunging lower half, fights it off foul. Not fooled on speed; on time but reaching. Head stays level.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=7e2e8b23-d4b3-342e-befe-384dbfea95a6"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=7e2e8b23-d4b3-342e-befe-384dbfea95a6",
+  "read_1": "on time, wrong plane",
+  "read_2": "good swing",
+  "read_2_notes": "CF camera only. Front foot lifts 2.74-2.84, sets toe-down ~2.86 and holds through 3.17, then re-sets and heel is flat by 3.225; hands stay back until ~3.275 and the barrel drops down to the low CH (z 1.32) at ~3.375 for the foul. Front leg stays firm through contact while he bends at the waist to get to the low pitch (3.36-3.50); no clear two-strike adjustment visible from one pitch.",
+  "read_2_footdown_to_contact_ms": 150.0,
+  "read_2_frames_looked_at": 99,
+  "contact_point_pct_of_his_swings": 69,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 2,
@@ -51,9 +57,15 @@
   "camera": "default feed (ATH/NBCS-CA broadcast at T-Mobile Park), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.466,
-  "read": "on time, wrong plane",
   "notes": "2-2, 1 out (5th pitch, after the 2-2 ball). Deep crouched wide base; tiny toe-tap with the front heel re-planting just before release (read at 1/30 s: about 1612.73-1612.80), so the stride is almost no-stride and the plant is early. Hands drift back and up as the pitch comes. Front shoulder stays closed until about 0.1 s before contact, then hips and shoulders open together. Barrel enters the zone a bit long/around on the 90 mph cutter away and he fouls it off with the barrel dragging under; on time, not fooled, protective two-strike swing. CAUTION: heel plant read slightly before release (1/30 s strip); treat footstrike as +/-2 frames.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=acbd0f84-b4ea-3e24-9c00-aa641616529d"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=acbd0f84-b4ea-3e24-9c00-aa641616529d",
+  "read_1": "on time, wrong plane",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "CF camera only. Front knee draws in 2.79-2.96, foot hovers toe-down 3.21-3.27 and lands ~3.29; hands start ~3.29 and the barrel is out over the plate toward the catcher at 3.39-3.42 with both arms fully extended to the cutter ~1.1 ft away, fouled off. Body stays closed and head quiet; the swing is a reach to protect rather than a bad move, and nothing visible differs for the 2-2 count.",
+  "read_2_footdown_to_contact_ms": 116.0,
+  "read_2_frames_looked_at": 98,
+  "contact_point_pct_of_his_swings": 39,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 3,
@@ -79,9 +91,15 @@
   "camera": "FOX national broadcast (only feed), CF camera (far)",
   "second_angle": false,
   "foot_down_to_contact_s": null,
-  "read": "late",
   "notes": "1-2, 2 out, P:49 (scorebug 90 MPH). FOX CF camera is far and low, so the stride plant could not be resolved: both feet are already down in a wide base by 4960.25 (about 0.15 s after release). Release read between frames 4960.083 (arm cocked) and 4960.117 (arm through), +/-1 frame. Swing on a low splitter (plate_z 1.2): hands start late (bat still behind the head at 4960.45), barrel drops under and gets to the ball out front at about 4960.53, high one-handed finish. Front side opens with the hands, head drops with the pitch. Late-ish and reaching down; foul is a defensive fight-off on a pitch below the zone.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=cc19ed02-9925-3dff-8e9b-b9fc7397591c"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=cc19ed02-9925-3dff-8e9b-b9fc7397591c",
+  "read_1": "late",
+  "read_2": "good swing",
+  "read_2_notes": "Offset CF camera (TEX/FOX), batter small in frame. Front knee draws in and the heel stays up 2.80-3.18, foot comes down flat ~3.26; hands start ~3.34 and the barrel drops to the low splitter (z 1.18) in front of the plate at ~3.458 for the foul. Front leg holds and head stays down through 3.50; nothing visible says he was fooled or changed anything for 1-2.",
+  "read_2_footdown_to_contact_ms": 200.0,
+  "read_2_frames_looked_at": 92,
+  "contact_point_pct_of_his_swings": 38,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 4,
@@ -107,9 +125,15 @@
   "camera": "default feed (CLE broadcast), CF camera; high-home replay seen at ~5675 but hitter smaller than live, not sheeted",
   "second_angle": false,
   "foot_down_to_contact_s": 0.333,
-  "read": "good swing",
   "notes": "2-2, P:83, 101.8 mph double to the opposite-field side. Toe-tap load: front toe sits down with heel up through release, heel drops at ~5642.32 (0.07 s after release), so stride is short and early. Hands load back and up, bat angle steep behind the head; front shoulder stays closed until the hands fire (~5642.58). Barrel stays on plane through a fastball middle-away and meets it out over the plate at ~5642.65, extension toward the right side, no roll-over. On time, not fooled; best-shaped swing of the two-strike group so far.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=e8c7c684-936e-36b0-852a-073dbe6f5123"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=e8c7c684-936e-36b0-852a-073dbe6f5123",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "CLE CF camera. Front knee lifts 2.70-2.96 and comes back down by ~3.1-3.25, but the front foot sits behind the catcher's gear so the heel plant can't be seen; footdown left blank. Hands start ~3.36 and the barrel meets the 92 mph FF just off the outer edge (x 1.11) at ~3.50 with arms long but the body still closed and head quiet (double).",
+  "read_2_footdown_to_contact_ms": null,
+  "read_2_frames_looked_at": 96,
+  "contact_point_pct_of_his_swings": 56,
+  "read": "good swing"
  },
  {
   "swing": 5,
@@ -135,9 +159,15 @@
   "camera": "default feed (PIT SportsNet broadcast), CF camera; second angle = low plate-level slow-motion replay",
   "second_angle": true,
   "foot_down_to_contact_s": 0.266,
-  "read": "fooled by spin or speed",
   "notes": "0-2, 0 out, 2nd of three straight 0-2 fouls; bat broke (barrel flies at ~1813.23). Small toe-tap, front toe up 1812.85-1812.88 and heel down by 1812.917 (~0.18 s after release). Then a long wait on the 82 mph sweeper: knees sink, upper body leans out over the plate, front shoulder starts to peel just before the hands. Barrel goes down and out to a pitch well below and off the plate (plate_x 1.4, plate_z 1.2): contact off the end, arms fully extended, lunging. Replay (low angle) shows the lunge and the barrel dragging under; he is fooled on shape but protects. Chase swing, not a two-strike-shortened one.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=d2f179c2-1701-34b2-8ff4-59c0d630bebd"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=d2f179c2-1701-34b2-8ff4-59c0d630bebd",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "PIT CF camera plus the existing slow-mo replay sheet (A04_angle2). Front heel lifts 2.84-2.96, toe re-sets 3.19-3.24 and the foot is flat ~3.275; on the sweeper low and well off the plate (x 1.42) he bends at the waist and pushes the barrel down and out in front of the catcher at ~3.52 (broken-bat foul), then his chest and head keep falling toward the plate through 3.60-3.85. Upper body stays fairly closed, but the weight and head have already gone forward to chase the break.",
+  "read_2_footdown_to_contact_ms": 250.0,
+  "read_2_frames_looked_at": 110,
+  "contact_point_pct_of_his_swings": 66,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 6,
@@ -163,9 +193,15 @@
   "camera": "default feed (ATH/NBCS-CA broadcast), CF camera; no replay before the pitching change/break",
   "second_angle": false,
   "foot_down_to_contact_s": 0.183,
-  "read": "late",
   "notes": "2-2, 0 out (bug), P:92, swinging K on a 94 fastball middle-away. Toe-tap: front heel up through release, plants ~0.22 s after release. Hands start late: bat still upright behind the head at 7088.80; ball is already at the glove at ~7088.86 when the barrel crosses (~7088.90). Front shoulder and hips fly open together as he tries to catch up, barrel comes around/under the ball. Late, not fooled. No visible two-strike change (same crouch and toe-tap as earlier counts).",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=e0ebb54b-8a5c-36ee-ae32-b431c1244a25"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=e0ebb54b-8a5c-36ee-ae32-b431c1244a25",
+  "read_1": "late",
+  "read_2": "late",
+  "read_2_notes": "SEA CF camera. Front knee draws in 2.70-2.86, toe rests 2.86-3.18, foot re-sets and is flat ~3.24; hands start ~3.26. When the 94 mph FF reaches the plate (~3.375) the barrel is still behind the hands pointing back at the catcher and only crosses the plate at 3.39-3.43, so the miss reads as late; from this angle I can't say whether the barrel was above or below the ball.",
+  "read_2_footdown_to_contact_ms": 133.0,
+  "read_2_frames_looked_at": 104,
+  "contact_point_pct_of_his_swings": 16,
+  "read": "late"
  },
  {
   "swing": 7,
@@ -191,9 +227,15 @@
   "camera": "default feed (YES broadcast), CF camera; no swing replay in the next 8 s (crowd/camera-well shots)",
   "second_angle": false,
   "foot_down_to_contact_s": 0.232,
-  "read": "fooled by spin or speed",
   "notes": "2-2, 1 out, 7th pitch after two 2-2 fouls; swinging K on an 88 slider at the bottom of the zone, away. Toe-tap with heel down ~0.18 s after release. Hands fire at ~8892.38 with the bat angle steep; ball is already at his knees (~8892.46) as the barrel comes across over the top of it at ~8892.52. Front shoulder pulls open with the hands, head drifts forward. Fooled on the drop more than late: committed to a fastball plane. No obvious two-strike change in stance or stride.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b4bfe430-9296-3553-bed0-9c32461f293b"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b4bfe430-9296-3553-bed0-9c32461f293b",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "NYY CF camera, batter small and the front foot partly hidden by the catcher, so footdown (~3.24, heel looks flat) is low confidence. Hands start ~3.27 and the bat is fully extended across in front of the catcher at 3.39-3.41, while the slider only reaches the catcher's glove at ~3.43, so the barrel is through the zone ahead of the ball; whether it passed over or under can't be resolved from this camera.",
+  "read_2_footdown_to_contact_ms": 158.0,
+  "read_2_frames_looked_at": 125,
+  "contact_point_pct_of_his_swings": 97,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 8,
@@ -219,9 +261,15 @@
   "camera": "default feed (CLE broadcast), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.25,
-  "read": "fooled by spin or speed",
   "notes": "2-2, 2 out, P:14, 1st inning; swinging K on an 89 sweeper low and away (zone 14), the pitch after a 98 sinker he swung through. Toe-tap, heel down ~0.20 s after release. Hands fire early for the speed he just saw; barrel goes out and down to the pitch, front knee collapses and he lunges, chest leaning over the plate by 486.25. Front side opens while the hands are still back. Barrel crosses the plate above and inside the ball as it breaks off; fooled on shape/speed (set up by the sinker). No two-strike shortening.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=a877b721-bb05-313d-93a7-dbd8aa557e5c"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=a877b721-bb05-313d-93a7-dbd8aa557e5c",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "CLE CF camera. Front knee lifts and the foot hangs toe-down 2.86-3.17, comes down 3.19-3.24; hands start ~3.34 and he pushes the barrel down and out in front of the catcher at 3.49-3.53 chasing the sweeper low and just off the outer edge (swinging K). After the miss his chest and head keep diving toward the plate (3.6-4.1); the timing itself is not badly off, it is the pitch's shape that he chased.",
+  "read_2_footdown_to_contact_ms": 267.0,
+  "read_2_frames_looked_at": 112,
+  "contact_point_pct_of_his_swings": 4,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 9,
@@ -247,9 +295,15 @@
   "camera": "default feed (SEA broadcast), CF camera; no replay before the inning-break commercial",
   "second_angle": false,
   "foot_down_to_contact_s": 0.216,
-  "read": "late",
   "notes": "1-2, 2 out, bottom 9 of a tie game (went to extras); swinging K on a 93 four-seamer up in the zone (plate_z 3.2, slightly away). Third straight swing-and-miss of the AB after two changeups. Toe-tap, heel down ~0.23 s after release. Hands start at ~8729.0, barrel still behind him when the ball should be at the plate (~8729.09); bat crosses at ~8729.13, below and behind the pitch. Front shoulder and hips open early trying to catch up, head pulls off. Late (sitting changeup after two of them), not a mechanical change; no visible two-strike adjustment.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b0086680-bd49-3b71-a5ef-405aed7cdb67"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b0086680-bd49-3b71-a5ef-405aed7cdb67",
+  "read_1": "late",
+  "read_2": "late",
+  "read_2_notes": "SEA CF camera. Front knee draws in 2.71-2.86, toe rests ~2.88-3.03 and the foot is flat by ~3.09; hands don't start until ~3.19. The high 93 mph FF (z 3.18) should reach the plate ~3.27-3.28 (release + ~0.40 s; the ball itself is not trackable near the plate) while the barrel is still coming down off the shoulder; it only crosses the hitting area ~3.31, so this miss is late. Over or under can't be told from the CF view.",
+  "read_2_footdown_to_contact_ms": 216.0,
+  "read_2_frames_looked_at": 118,
+  "contact_point_pct_of_his_swings": 19,
+  "read": "late"
  },
  {
   "swing": 10,
@@ -275,9 +329,15 @@
   "camera": "default feed (SEA broadcast), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.267,
-  "read": "on time, wrong plane",
   "notes": "1-0, 0 out, P:6, bottom 1; swing-and-miss at a 97 four-seamer up (plate_z 3.3). Toe-tap; heel plants ~0.12 s after release (read on a 1/40 s legs strip, +/-1 frame). Hands start ~2960.50, which is on time for 97; barrel path stays below the pitch: bat angle drops and he swings through under it at ~2960.60 with the hands at chest height. Front shoulder stays closed until the hands go, head steady. On time but under: a plane/height problem, not a lateness problem. Hitter-count aggressive swing, full stride.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=cf89f19a-04f1-3cb4-89ad-b8f5804d635e"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=cf89f19a-04f1-3cb4-89ad-b8f5804d635e",
+  "read_1": "on time, wrong plane",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "SEA CF camera; the ball itself can't be followed near the plate (a white spot at the catcher's mask is static in every frame, so it is not the ball). Front knee lifts 2.69-2.84 and the foot is back down ~2.93, before release (~3.075). The barrel sweeps across in front of the plate at 3.37-3.41, roughly 50-70 ms before a 97 mph pitch released at 3.075 should arrive (~3.45), which points to early, but the release frame is uncertain by a few frames, so timing is left as can't tell; chest faces the pitcher by 3.39-3.44.",
+  "read_2_footdown_to_contact_ms": 467.0,
+  "read_2_frames_looked_at": 120,
+  "contact_point_pct_of_his_swings": 80,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 11,
@@ -303,9 +363,15 @@
   "camera": "default feed (SEA broadcast, City Connect night), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": null,
-  "read": "late",
   "notes": "3-2, 1 out, bottom 9 down 7-0, P:9; swinging K on a 97 four-seamer up and away, out of the zone (zone 12, plate_z 3.1). Front foot was already flat by 9737.20 (<=0.17 s after release); the plant frame itself was not captured, so n/a. Hands fire ~9737.38; barrel arrives at the plate (~9737.47) at about the same time as the glove, under and behind the ball. Chest stays square to the plate and the front shoulder opens with the hands; head stays still. Slightly late and under on elevated velocity, chase at 3-2.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=984869ce-7c77-3665-8ba9-c2bab15f9e06"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=984869ce-7c77-3665-8ba9-c2bab15f9e06",
+  "read_1": "late",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "SEA CF camera. Front knee lifts 2.64-2.84 and the foot is flat again ~2.875, at about release (2.908). Hands start ~3.17 and the barrel is out front through the hitting area at 3.29-3.31 just as the 97 mph FF arrives (ball visible left of the catcher's mask, caught ~3.34 with the mitt reaching away); the miss comes with the timing right, so it is a path/location miss on a high-away fastball, but over/under/short can't be told from CF.",
+  "read_2_footdown_to_contact_ms": 433.0,
+  "read_2_frames_looked_at": 118,
+  "contact_point_pct_of_his_swings": 13,
+  "read": "late"
  },
  {
   "swing": 12,
@@ -331,9 +397,15 @@
   "camera": "default feed (TEX broadcast), CF camera (far)",
   "second_angle": false,
   "foot_down_to_contact_s": 0.151,
-  "read": "late",
   "notes": "0-0, 2 out, deGrom P:64; first of three straight swinging strikes (K on 3 pitches). Bigger leg lift than his usual toe-tap here: front knee still up at 3970.00 and the heel lands ~0.25 s after release, leaving only ~0.15 s from plant to the barrel crossing. Swing is rushed: hands and front shoulder open together, barrel crosses at ~3970.18 under a 96 fastball at the top-middle of the zone (zone 2, plate_z 3.0). Late start of the stride = late swing; head drifts forward with the stride.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=771e9d77-ab37-30d9-96e9-132ea135159a"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=771e9d77-ab37-30d9-96e9-132ea135159a",
+  "read_1": "late",
+  "read_2": "late",
+  "read_2_notes": "TEX offset-CF camera, batter small. Front heel lifts 2.84-2.96 and is down again ~3.01, about 0.1 s before release (3.108); hands start ~3.39. A 95.6 mph FF released at 3.108 should reach the plate ~3.50, but the barrel is still behind the hands at 3.49-3.51 and only sweeps across in front of the catcher at 3.525-3.56, so the miss reads as late by ~2 frames. The ball itself can't be followed near the plate (a white spot on the catcher's chest stays put across frames).",
+  "read_2_footdown_to_contact_ms": 525.0,
+  "read_2_frames_looked_at": 124,
+  "contact_point_pct_of_his_swings": 3,
+  "read": "late"
  },
  {
   "swing": 13,
@@ -359,9 +431,15 @@
   "camera": "default feed (SEA broadcast), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.183,
-  "read": "on time, wrong plane",
   "notes": "0-0, 2 out, P:36; first-pitch swing-and-miss at a 97 sinker up and in, above the zone (zone 11, plate_z 3.7). Toe-tap, heel down ~0.20 s after release. Hands fire ~6833.35 and the barrel gets around on time, but the hands stay low and the bat path is level-to-uphill under a pitch at the letters; front shoulder opens with the hands and he finishes high. Not late: a chase of elevated velocity with a path that cannot get on top of it. Ambush first-pitch swing.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=48f24d3d-5986-36f9-8b6f-d69c00aaacc4"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=48f24d3d-5986-36f9-8b6f-d69c00aaacc4",
+  "read_1": "on time, wrong plane",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "SEA CF camera; the ball is visible here. Front heel stays up 3.06-3.49 and comes down flat ~3.525; hands start ~3.62. The 96.7 mph sinker comes in at chest/shoulder height on the inner edge (z 3.66, x -0.92), visible at 3.69-3.79, while the barrel sweeps through around waist height at 3.73-3.76, so he is on time but swings under a pitch well above the zone.",
+  "read_2_footdown_to_contact_ms": 217.0,
+  "read_2_frames_looked_at": 125,
+  "contact_point_pct_of_his_swings": null,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 14,
@@ -387,9 +465,15 @@
   "camera": "default feed (SEA broadcast, City Connect), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.25,
-  "read": "late",
   "notes": "2025. 0-0, 0 out leading off the 5th, P:84; swing-and-miss at a 96 sinker at the top-middle of the zone (zone 2, plate_z 3.1). Same toe-tap and wide crouched base as 2026; heel down ~0.17 s after release. Hands fire ~5194.27 and the barrel crosses at ~5194.35 as the ball reaches the glove: slightly late. Bat path level-to-up from a low hand position, under the pitch; front shoulder opens with the hands, head stays fairly quiet. Same miss shape as the 2026 high-heat whiffs (swings 10, 12, 13): under elevated velocity, not a different move.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=added70e-50d9-30c8-b4df-6fd607807e68"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=added70e-50d9-30c8-b4df-6fd607807e68",
+  "read_1": "late",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "SEA CF camera. A small knee lift at 2.49-2.60 sets the front foot down by ~2.64, well before release (2.958), and it stays planted (feet zoom 2.96-3.26); hands start ~3.14 and the barrel crosses in front of the plate ~3.31-3.34, about when a 96 mph sinker released at 2.958 should arrive (~3.37). The ball can't be tracked near the plate (the white dot by the catcher is static), so whether he was under the high pitch (z 3.13) can't be confirmed.",
+  "read_2_footdown_to_contact_ms": 683.0,
+  "read_2_frames_looked_at": 120,
+  "contact_point_pct_of_his_swings": 23,
+  "read": "late"
  },
  {
   "swing": 15,
@@ -415,9 +499,15 @@
   "camera": "default feed (CHC Marquee broadcast), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.25,
-  "read": "late",
   "notes": "2025. 2-1, 0 out, P:26; swing-and-miss at a 96 four-seamer middle-in, upper-middle of the zone (zone 1, plate_z 2.8). Toe-tap, heel down ~0.17 s after release. Hands do not start until ~1315.88; ball is in the glove at ~1315.95 and the barrel only reaches the plate at ~1315.97, under and behind it. Front shoulder and hips open together late, upper body leans back. Clearly late in a hitter count: the 2025 high-heat misses (swings 14, 15) are later than the 2026 ones (swings 10, 13), which are on time but under.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=85f86986-60c1-3499-a225-d490664ac458"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=85f86986-60c1-3499-a225-d490664ac458",
+  "read_1": "late",
+  "read_2": "late",
+  "read_2_notes": "CHC offset camera, batter small and my first crops clipped his right side. Small front-knee draw-in 2.69-2.76 and the foot is flat by ~2.80, well before release (~3.05). Hands start ~3.36 and the barrel crosses in front of the plate ~3.47-3.49, about 2 frames after a 96 mph FF released at 3.05 should arrive (~3.45), so it reads slightly late on a middle-in fastball; the ball can't be tracked (the dot in the zone box is a broadcast pitch-location graphic).",
+  "read_2_footdown_to_contact_ms": 675.0,
+  "read_2_frames_looked_at": 129,
+  "contact_point_pct_of_his_swings": 59,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 16,
@@ -443,9 +533,15 @@
   "camera": "default feed (SF NBCS Bay Area broadcast), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": null,
-  "read": "late",
   "notes": "2025. 1-2, 1 out (2nd out on the K), P:13; swinging K on a 96.5 four-seamer up, just above the zone over the middle (plate_z 3.4). Front foot already down by 6334.60 (<=0.17 s after release); plant frame not captured. Hands fire ~6334.73; barrel crosses at ~6334.85 just after the ball reaches the glove, under it. Front shoulder opens with the hands, finish is high and pulled. Two-strike swing looks the same as his hitter-count swings: no shorter stride or choke visible. Late and under on elevated heat, like swing 15.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=3d2877f0-0ae0-3b93-b3c8-231ed6767603"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=3d2877f0-0ae0-3b93-b3c8-231ed6767603",
+  "read_1": "late",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "SF CF camera, offset. Front knee draws in 2.62-2.74 but the front foot sits behind the catcher's red shin guards in every frame, so the heel plant can't be timed; footdown left blank. Hands start ~3.29 and the barrel is level across the catcher's chest at 3.425-3.46, about when a 96.5 mph FF released at ~3.04 should arrive (~3.44), so the timing looks right; the ball isn't visible, so over/under on the high pitch (z 3.42) can't be confirmed.",
+  "read_2_footdown_to_contact_ms": null,
+  "read_2_frames_looked_at": 140,
+  "contact_point_pct_of_his_swings": 63,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 17,
@@ -471,9 +567,15 @@
   "camera": "default feed (WSH/MASN broadcast; archive begins with a long rain-delay/MiLB filler, game at ~8790 s), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.2,
-  "read": "fooled by spin or speed",
   "notes": "0-0, 0 out leading off the 2nd, P:14; first-pitch swing-and-miss at an 88 slider down and away (zone 14, plate_z 1.3). Pitch starts right after a graphic wipe. Toe-tap, heel down ~0.18 s after release (+/-1 frame). Swing starts early for a fastball: hands at ~9603.15, front shoulder opens and the barrel comes across above the ball as it dives under at ~9603.27. Chest leans out over the plate, front knee gives. Fooled by spin on a first-pitch ambush, not late. Compare swings 20/21 (2025 low-away chases): same lean-out with the barrel above the ball. CAUTION: release-to-crossing reads 0.38 s, shorter than an 88 mph pitch needs (~0.45 s), so t_release is probably 2-4 frames late on this far CF angle.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=cd87806a-446d-312c-bf25-a5aaedf89765"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=cd87806a-446d-312c-bf25-a5aaedf89765",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "WSH CF camera; the clip's game video only starts at 2.80 (after a graphic), ~0.26 s before release, so the early load isn't on film. Front heel looks to re-set ~3.14-3.24 (low confidence, foot partly behind the catcher's gear); hands start ~3.30. The ball is visible dropping through the zone box 3.375-3.49 and reaches the mitt ~3.51, while the barrel is already across in front of the plate at 3.44-3.475, so he is out in front of the low first-pitch slider (z 1.30).",
+  "read_2_footdown_to_contact_ms": 216.0,
+  "read_2_frames_looked_at": 123,
+  "contact_point_pct_of_his_swings": 75,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 18,
@@ -499,9 +601,15 @@
   "camera": "default feed (SEA broadcast; archive opens with a ~35 min 50th-anniversary ceremony), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.266,
-  "read": "fooled by spin or speed",
   "notes": "2-2, 1 out, P:9, bottom 1; swinging K on an 81 sweeper that finished more than 2 ft off the plate away (plate_x 2.1, zone 14) with the catcher set up wide. Toe-tap, heel down ~0.20 s after release. Hands fire ~2555.85, front shoulder flies open and the barrel reaches across toward a ball that is still breaking away; contact point would have been well behind the plate edge, arms extended, chest over the plate. Fooled on the break, not late. Same pitch type and result as the 1-2 swinging strike earlier in the AB. No two-strike adjustment visible (same crouch and toe-tap).",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=50cee719-34cc-31df-8a4c-06c3e63d614d"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=50cee719-34cc-31df-8a4c-06c3e63d614d",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "SEA CF camera; the ball is visible. Front foot lifts and re-sets 3.11-3.22 and is down ~3.24; hands start ~3.29. The sweeper runs two feet off the plate and the lunging catcher has it at ~3.44-3.46, while Arozarena's barrel only reaches out over the outer edge at 3.49-3.53 with his arms fully extended and his upper body bent out over the plate, so he chased the break and was behind it.",
+  "read_2_footdown_to_contact_ms": 266.0,
+  "read_2_frames_looked_at": 126,
+  "contact_point_pct_of_his_swings": 66,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 19,
@@ -527,9 +635,15 @@
   "camera": "default feed (TEX broadcast), CF camera (far)",
   "second_angle": false,
   "foot_down_to_contact_s": 0.233,
-  "read": "fooled by spin or speed",
   "notes": "0-2, 2 out, P:85; third straight swinging strike of a 3-pitch K, on an 88.5 splitter at the shins (zone 14, plate_z 1.1). Toe-tap, heel down ~0.15 s after release. Hands start ~5727.67 on a fastball line; the ball dives and he chases it down with the barrel dropping and the front knee collapsing, bat crossing above the ball at ~5727.75. Front shoulder opens with the hands; head drops with the pitch. Fooled on the split (same pitcher and pitch as swing 3, where he fouled a similar one off with a better reach). No 0-2 shortening of the swing. CAUTION: release-to-crossing reads 0.38 s for an 88 mph splitter (~0.45 s expected); t_release probably 2-4 frames late.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=1ede8ba3-2a31-3bbd-a7e3-7587d96c7f8d"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=1ede8ba3-2a31-3bbd-a7e3-7587d96c7f8d",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "TEX offset-CF camera; the ball is visible leaving the hand at 3.09 and dropping toward the catcher's knees ~3.41-3.51, then bouncing in the dirt. Front heel lifts ~3.24-3.34 and re-plants ~3.375; hands start ~3.39 and the barrel comes down across the plate ~3.525-3.56 as the splitter (z 1.07) arrives, so the timing is close but he swings at a pitch that finishes below the zone. Through 3.6-3.9 he folds forward with both knees bent and his head dropping toward the plate; whether the barrel was over the ball can't be resolved at this size.",
+  "read_2_footdown_to_contact_ms": 158.0,
+  "read_2_frames_looked_at": 127,
+  "contact_point_pct_of_his_swings": 7,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 20,
@@ -555,9 +669,15 @@
   "camera": "default feed (TOR Sportsnet broadcast), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": null,
-  "read": "fooled by spin or speed",
   "notes": "2025. 3-2, 0 out, top 1, 10th pitch after three straight 3-2 fouls; swinging K on an 88 changeup from a lefty, down and away off the plate (zone 14, plate_x 1.2, plate_z 1.3). Front foot already flat by 902.10 (<=0.13 s after release); plant frame not resolved. Hands fire ~902.25 on a fastball line; front shoulder bails open and he reaches out with the barrel over the top of the fading change at ~902.37, chest leaning over the plate. Same lean-out chase as 2026 swings 17 and 18. No full-count shortening.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=86f4724d-a86e-3135-8cba-17fe0feb65d5"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=86f4724d-a86e-3135-8cba-17fe0feb65d5",
+  "read_1": "fooled by spin or speed",
+  "read_2": "late",
+  "read_2_notes": "TOR offset-CF camera, batter small and partly behind the umpire; my tight batter crops clipped him, so the wide contact sheet is the one to use. The front foot is mostly hidden behind the catcher, so footdown is blank. The ball is visible low and away 3.425-3.49 and is at the catcher's glove ~3.51, while the barrel only reaches out across the outer edge ~3.54-3.56 with his arms long and chest falling toward the plate, so on this 3-2 changeup he looks late and reaching; whether the change of speed fooled him can't be told from one view.",
+  "read_2_footdown_to_contact_ms": null,
+  "read_2_frames_looked_at": 135,
+  "contact_point_pct_of_his_swings": 59,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 21,
@@ -583,9 +703,15 @@
   "camera": "default feed (SEA ROOT broadcast, away at CWS), CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": null,
-  "read": "fooled by spin or speed",
   "notes": "2025. 1-2, 0 out, 8th pitch after five straight 0-2 fouls; swinging K on an 84 changeup from a lefty, low and away off the plate (zone 14, plate_x 1.5). Front foot already planted by 5636.35 (<=0.07 s after release); plant not resolved. Hands fire ~5636.50; front shoulder opens, hips spin and he reaches across with the barrel over the fading change at ~5636.62, front knee buckling and chest out over the plate. Fooled on speed after a run of fastballs fouled off. No two-strike shortening even after five 0-2 fouls. CAUTION: release-to-crossing reads 0.33 s for an 84 mph changeup (~0.48 s expected); t_release is likely several frames late (lefty arm hidden by body on this angle).",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=25df1dc7-f757-37d3-bdd4-1414e3376bd9"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=25df1dc7-f757-37d3-bdd4-1414e3376bd9",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "CWS CF camera; the ball is visible low and away 3.36-3.43 and in the mitt ~3.44. Front foot lifts ~3.14-3.19 and re-plants ~3.225; hands start ~3.29 and the barrel reaches down and out over the outer edge at ~3.41-3.43 with both arms fully extended and his weight carried onto the front side, then the follow-through spins off (3.5-3.7). The timing at the plate is close, so the miss is the reach to an 84 mph changeup 1.5 ft outside and low rather than lateness.",
+  "read_2_footdown_to_contact_ms": 192.0,
+  "read_2_frames_looked_at": 128,
+  "contact_point_pct_of_his_swings": 72,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 22,
@@ -611,9 +737,15 @@
   "camera": "home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.167,
-  "read": "fooled by spin or speed",
   "notes": "0-1, 2 out. Crouched wide base, front (left) heel hovers in a small toe-tap from before release and plants about 0.20 s after release; short stride. Swing fires at a slider at the knees, away (zone 14). Barrel drops down and out to reach it and passes under/behind the ball's late drop; front shoulder and hips open toward 3B through the finish. Head stays fairly level. Committed early to spin he read as a strike: fooled, not late. No replay shown after the pitch.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=33c23e66-1a93-3157-8ba7-487fedbb508d"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=33c23e66-1a93-3157-8ba7-487fedbb508d",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "Front foot held on its toe 2.84-3.14 and heel set ~3.158; hands fire ~3.34. Ball is at the catcher's mitt by 3.425-3.442 while the barrel sweeps down and passes just above it (crossing ~3.425), so he chased the low slider (plate_z 1.02) a touch late and over the top; front knee stays bent as he drops to it. Release from CF behind-pitcher view is approximate (+/-2 frames).",
+  "read_2_footdown_to_contact_ms": 267.0,
+  "read_2_frames_looked_at": 96,
+  "contact_point_pct_of_his_swings": 77,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 23,
@@ -639,9 +771,15 @@
   "camera": "KC home feed, CF camera; replay low 1B-side",
   "second_angle": true,
   "foot_down_to_contact_s": 0.53,
-  "read": "on time, wrong plane",
   "notes": "1-2, 2 out. No two-strike change: replay shows the same full front-knee lift and wide stride as his normal swing. Front foot is down about 1 frame before release, so he is sitting on his front side early and waiting ~0.53 s to contact. Slider at the knees middle: he gets very low (back knee drops, front knee stays bent instead of firming), head drops with the pitch, and the barrel comes in on top and rolls over through extension, giving a 101 mph ball on the ground (-6). Front side stays closed until contact. Timing on time to slightly early for a breaking ball; result is a hard grounder from a down-plane, top-hand roll.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=030f4600-0c0d-34dc-ac3a-3ddede9d6a61"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=030f4600-0c0d-34dc-ac3a-3ddede9d6a61",
+  "read_1": "on time, wrong plane",
+  "read_2": "good swing",
+  "read_2_notes": "Front knee lifts ~2.74-3.04, heel down ~3.19-3.21; hands start ~3.29 and the barrel is flat through the low-middle slider at 3.442-3.458 in front of the plate, then a full high finish (3.64+). Deep crouch at contact; the 1B-side replay sheet shows the front leg bracing straight through contact with the back knee low. Same leg kick as non-2-strike swings, so no visible 2-strike adjustment.",
+  "read_2_footdown_to_contact_ms": 250.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 73,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 24,
@@ -667,9 +805,15 @@
   "camera": "SEA feed, tight CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.197,
-  "read": "on time, wrong plane",
   "notes": "1-2, 0 out, LHP. Short toe-tap: front heel hovers through release and plants ~0.21 s after release. Swing at a 91 fastball up and away (zone 3). Hands start on time but barrel works down to the ball; he gets on top of an elevated heater and the bat stays on a down-to-level plane through contact, rolling over in extension (103 mph, -8 = 6-4-3). Front shoulder opens with the hips at contact; head stays reasonably still. Not late; wrong plane for a high pitch. No two-strike stance change visible. No hitter replay shown before the next pitch.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=96f8551e-5783-333f-be63-29e6f310e225"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=96f8551e-5783-333f-be63-29e6f310e225",
+  "read_1": "on time, wrong plane",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "Wide crouched setup; front foot only slides/steps forward 3.08-3.18 and is set by 3.208. The fastball is visible sitting off the outer edge, left of the catcher, at 3.408-3.442; the barrel reaches it at 3.458 with arms extended and the barrel angled down, so the ball is beaten into the ground (GIDP). Timing looks fine; the issue is the downward, extended path to the outer pitch.",
+  "read_2_footdown_to_contact_ms": 250.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 82,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 25,
@@ -695,9 +839,15 @@
   "camera": "SEA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.2,
-  "read": "on time, wrong plane",
   "notes": "2-1, 1 out. Normal count, normal load: front knee lifts as the pitcher releases and the foot lands ~0.27 s after release, ~0.20 s before contact. Slider away at the top of the zone. He reaches out for it: front hip and shoulder begin to open toward 3B before the barrel arrives, arms extend away from the body, and the barrel comes over the top of the ball and rolls over (97 mph at -13, 6-4-3). Head stays fairly still. Swing is short and a little defensive (66.7 mph, 6.5 ft) for a 2-1 count; he was a bit out in front of the spin rather than late. Broadcast cut to the double play and went to commercial; no hitter replay.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=c5156c94-05e7-3616-b71e-864290c639fa"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=c5156c94-05e7-3616-b71e-864290c639fa",
+  "read_1": "on time, wrong plane",
+  "read_2": "on time, wrong bat path",
+  "read_2_notes": "Front heel lifts ~2.94 and the foot steps forward 3.18-3.24, flat by ~3.258. Ball is in front of the catcher's mask/glove 3.358-3.408 and the barrel sweeps through that spot at 3.425 angled down from the hands, with the front leg straight; result was a GIDP, consistent with a downward/roll-over path on the outer-half slider. CF angle cannot show depth of contact, so timing is a read, not a measurement.",
+  "read_2_footdown_to_contact_ms": 167.0,
+  "read_2_frames_looked_at": 102,
+  "contact_point_pct_of_his_swings": 19,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 26,
@@ -723,9 +873,15 @@
   "camera": "NBC feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.133,
-  "read": "late",
   "notes": "2-2, 1 out, LHP. Two-strike version: smaller, later stride (front foot lands only ~0.13 s before contact) and a short swing (65.7 mph, 6.3 ft). Cutter up and in at the letters. Hands stay tight but the pitch beats him in: barrel arrives behind the hands, contact is deep and off the handle area, upper body stays tall and the front side pulls open as he fights it off. Result is a 71 mph flare single. Late, jammed; not fooled on location. No hitter replay sampled before the next batter.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b5614870-6d3d-3c5a-b4b3-edbafb8faa00"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b5614870-6d3d-3c5a-b4b3-edbafb8faa00",
+  "read_1": "late",
+  "read_2": "good swing",
+  "read_2_notes": "Ball leaves the hand ~3.042 (visible in flight 3.058-3.092). Front heel lifts slightly ~2.94-3.14, foot steps forward and is flat by 3.242; hands go ~3.36 and the bat is level through the high cutter at 3.425 with the front leg straight, then a full two-hand finish with the ball rising off the bat by 3.59. Same small step as his non-2-strike swings.",
+  "read_2_footdown_to_contact_ms": 183.0,
+  "read_2_frames_looked_at": 122,
+  "contact_point_pct_of_his_swings": 62,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 27,
@@ -751,9 +907,15 @@
   "camera": "LAA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.183,
-  "read": "on time, wrong plane",
   "notes": "1-2, 1 out. Small heel-lift stride, front foot down ~0.20 s after release and ~0.18 s before contact (no wider stance or choke visible). Fastball up and away above the zone (3.36 ft). Hands start high and the barrel chops steeply down at the ball instead of matching the high plane; contact is on top of the ball (-54 deg, 75.6 mph, routine out). Front shoulder opens and the upper body tips toward the plate to reach the away pitch. Timing roughly on time; the problem is chasing an elevated heater with a down-plane chop.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=c3a18cff-293b-3b0b-8a9f-aaf1d0bb63ac"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=c3a18cff-293b-3b0b-8a9f-aaf1d0bb63ac",
+  "read_1": "on time, wrong plane",
+  "read_2": "late",
+  "read_2_notes": "Ball visible leaving the hand 2.958-2.975. Front foot is still moving at 3.175-3.208 and only flat at 3.242, ~100 ms before contact, a late heel plant for a 94.7 fastball. Ball sits beside the catcher's raised mitt 3.292-3.325 and the barrel gets there at 3.342 angled slightly down from the hands; the field-out was a topped ball (the existing sheet header lists launch -54 deg).",
+  "read_2_footdown_to_contact_ms": 100.0,
+  "read_2_frames_looked_at": 118,
+  "contact_point_pct_of_his_swings": 36,
+  "read": "on time, mis-hit or wrong path"
  },
  {
   "swing": 28,
@@ -779,9 +941,15 @@
   "camera": "SEA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.183,
-  "read": "fooled by spin or speed",
   "notes": "1-1, 2 out, LHP. Normal stride, front foot down ~0.25 s after release. Back-foot slider from a lefty that ends at his shins on the inner edge. He commits early: back knee collapses, upper body bends over the plate and the barrel drops under and golfs at the ball on a steep uppercut (8.9 ft swing, 21.9 deg attack angle), topping it into the ground at 38 mph. Head drops with the pitch. Fooled by spin down and in; long, under path.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=8fe7ea86-ce36-374b-94f5-dc9ca7bbe6c5"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=8fe7ea86-ce36-374b-94f5-dc9ca7bbe6c5",
+  "read_1": "fooled by spin or speed",
+  "read_2": "fooled by spin or speed",
+  "read_2_notes": "Ball out of the hand by 2.992. Front foot lifts ~2.94-3.14 and lands ~3.21-3.24. He chases the slider that finished down and in off the plate (plate_x -1.05, z 1.11): at 3.392-3.408 the barrel is pointed steeply down to knee/shin height with the front knee bent, producing weak tapper contact (existing sheet header lists 38 mph, -40 deg). Depth of contact can't be read from the CF camera, so timing is a soft call.",
+  "read_2_footdown_to_contact_ms": 183.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 94,
+  "read": "fooled by spin or speed"
  },
  {
   "swing": 29,
@@ -807,9 +975,15 @@
   "camera": "SEA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.167,
-  "read": "good swing",
   "notes": "2-2, 2 out. Same heel-lift stride, front foot down ~0.23 s after release and ~0.17 s before contact. Sinker middle-middle. Compact (6.5 ft) and level (9.6 deg): hands stay inside, barrel works through the middle, front shoulder stays closed until the hands fire, head quiet over the front knee. On time. Line-drive single at 101.8 mph, 14 deg. Contrast with the 2026 grounders (swings 23-25, 27): same stride timing, but here the barrel matches the pitch plane instead of chopping or rolling over.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b26bfd43-d470-3ec1-8f77-33d6be80a564"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b26bfd43-d470-3ec1-8f77-33d6be80a564",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Release at full arm extension ~2.925. Front heel lifts 2.84-3.14 and the foot is down ~3.208; hands fire ~3.24. Ball is visible in front of the catcher's mitt 3.275-3.308 and the barrel arrives level through it at 3.325 with the front leg straight and head still, then a full finish. Sheet header lists 101.8 mph / 14 deg single. Clip cuts from a runner shot to the CF view at 2.49, so frames before that show no hitter.",
+  "read_2_footdown_to_contact_ms": 117.0,
+  "read_2_frames_looked_at": 98,
+  "contact_point_pct_of_his_swings": 61,
+  "read": "good swing"
  },
  {
   "swing": 30,
@@ -835,9 +1009,15 @@
   "camera": "SEA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.117,
-  "read": "good swing",
   "notes": "2-1, 0 out, LHP. Bigger front-knee lift in a hitter's count; foot lands late (~0.30 s after release, only ~0.12 s before contact), so the swing is fired straight off the plant. Fastball up and away (same quadrant as the swing 24 and swing 27 failures). Here the barrel stays above the hands and on a flat path (1.2 deg attack angle, 7.0 ft), meeting the ball out front; front shoulder holds closed until launch, head steady. On time. 101.5 mph at 17 deg, caught in LF.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=e9b1589d-dd69-38c6-a947-c6344867e9c8"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=e9b1589d-dd69-38c6-a947-c6344867e9c8",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Ball just out of Bubic's hand at 3.042. Front foot lifts ~3.08-3.21 and is flat at 3.258; hands go ~3.29. The fastball is visible off the outer edge beside the mitt 3.408-3.425 and the barrel meets it level at 3.442 with the front leg posted and head still, full finish after. Sheet header lists a 101.5 mph / 17 deg fly out, so a good swing with an out result.",
+  "read_2_footdown_to_contact_ms": 184.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 24,
+  "read": "good swing"
  },
  {
   "swing": 31,
@@ -863,9 +1043,15 @@
   "camera": "SEA home feed, CF camera (only replays shown were CF tracer and a high wide angle)",
   "second_angle": false,
   "foot_down_to_contact_s": 0.116,
-  "read": "good swing",
   "notes": "1-2, 2 out. No visible two-strike change (same heel lift, 7.4 ft swing). Front foot lands late, ~0.28 s after release and ~0.12 s before contact. Sinker in at the belt: hands stay inside the ball, hips and front side open together on time to clear the inner pitch, barrel on a slight upward plane (15.5 deg) behind the ball. Head stays over the middle. On time, pulled double at 103.6 mph, 16 deg.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b1058b87-9d4e-355d-854e-f6238976460d"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=b1058b87-9d4e-355d-854e-f6238976460d",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Hanifee's arm is at full extension 3.258-3.308 (release ~3.275). Front heel lifts ~3.34-3.49 and the foot is flat at 3.525; hands go ~3.61. The sinker is visible in front of the catcher 3.642-3.675 and the barrel meets it level at 3.675 with the front leg firm and head still; long high finish. Sheet header lists 103.6 mph / 16 deg double. Same small toe-tap as his non-2-strike swings.",
+  "read_2_footdown_to_contact_ms": 150.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 86,
+  "read": "good swing"
  },
  {
   "swing": 32,
@@ -891,9 +1077,15 @@
   "camera": "KC home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.333,
-  "read": "good swing",
   "notes": "0-0, 2 out. First-pitch sweeper (78.6) at the knees middle. Front heel stays up through release and lands ~0.13 s after release, then he waits ~0.33 s on his front side for the slow pitch: weight stays back, hands stay loaded, front shoulder closed until late. Barrel works uphill (18.8 deg) through the ball out front; head steady. Not fooled: a hard 104 mph liner at 16 deg caught in LF. Compare swing 23 (2026 slider, ground ball): there he sank and rolled over; here he stays tall and lets the ball travel.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=5d068b8a-94fe-3e42-b043-8b3828dd6c02"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=5d068b8a-94fe-3e42-b043-8b3828dd6c02",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Ball leaves Kolek's hand ~3.025 (seen 3.025-3.042). Front knee draws in and the foot hovers ~2.9-3.2, toe down 3.242 and flat 3.275; he waits on the 78.6 sweeper and the hands go ~3.36. Ball visible in front of the catcher 3.458-3.475 and the barrel is level through it at 3.492 with the front leg firm; full finish. Sheet header lists 104.0 mph / 16 deg lineout.",
+  "read_2_footdown_to_contact_ms": 217.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 59,
+  "read": "good swing"
  },
  {
   "swing": 33,
@@ -919,9 +1111,15 @@
   "camera": "A's home feed, CF camera; replay low 1B-side",
   "second_angle": true,
   "foot_down_to_contact_s": 0.15,
-  "read": "good swing",
   "notes": "3-1, 2 out. Hitter's count: replay shows a full front-knee lift and long stride; on the live CF view the foot lands ~0.17 s after the arm-forward frame and ~0.15 s before contact. Cutter middle-up (zone 3 edge). Front leg posts firm at contact (replay), hips clear, hands stay connected and the barrel comes up through the ball (16 deg attack, 80.5 mph bat speed, highest in this set). Head stays behind the ball. On time, full-effort swing: 104 mph, 30 deg home run. Release frame read as the first arm-forward frame; ball not visible out of hand, so release may be up to a few frames earlier.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=ad46537c-4f16-34ed-8669-a36fa3bf9426"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=ad46537c-4f16-34ed-8669-a36fa3bf9426",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Front knee lifts ~2.74-3.0 and the foot is set by 3.242; hands go ~3.29. The 3-1 cutter is in front of the catcher at 3.375 and the barrel is level through it at 3.392, chest stays over the front side and the full finish follows. The 1B-side replay sheet confirms a knee-lift stride and a front leg that straightens and braces through contact. Home run.",
+  "read_2_footdown_to_contact_ms": 150.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 81,
+  "read": "good swing"
  },
  {
   "swing": 34,
@@ -947,9 +1145,15 @@
   "camera": "Apple TV feed, CF camera; replay tight CF zoom",
   "second_angle": true,
   "foot_down_to_contact_s": 0.167,
-  "read": "good swing",
   "notes": "1-1, 1 out, LHP. Front knee lift and stride; foot down ~0.22 s after release and ~0.17 s before contact. Fastball up (3.24 ft) middle. Tight replay shows the hands staying inside and above the ball, front leg firming at contact, the barrel staying on top of the high pitch with a short, flat-to-up path (6.6 ft, 11.5 deg), and a high, one-hand-release finish. Head stays level. On time to a 95.6 heater; opposite-field (RF) home run at 96.5 mph, 26 deg. Contrast with swing 24 and swing 27 (2026 high fastballs, chopped or rolled over): here the barrel matches the high plane instead of chopping down.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=d7cefdd2-213a-3f25-95e2-5d87f02fc60b"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=d7cefdd2-213a-3f25-95e2-5d87f02fc60b",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Ball out of Ragans' hand ~2.992. Front heel rises ~3.0-3.22 and is down at 3.242; hands go ~3.27. The high fastball is in front of the plate at 3.358-3.375 and the barrel is level through it at 3.392 with the front leg firm and head steady; the tight-CF replay sheet shows the same compact path and full extension. Home run.",
+  "read_2_footdown_to_contact_ms": 150.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 45,
+  "read": "good swing"
  },
  {
   "swing": 35,
@@ -975,9 +1179,15 @@
   "camera": "FOX feed, CF camera; replay tight CF zoom",
   "second_angle": true,
   "foot_down_to_contact_s": 0.183,
-  "read": "good swing",
   "notes": "0-1, 2 out, walk-off. Front knee lift, foot down ~0.27 s after release and ~0.18 s before contact. Slider low over the middle (1.48 ft), the same pitch type and area as the swing 23 two-strike grounder. Tight replay: he lets it get deep, back knee flexes to get the barrel under the ball, hands stay inside, front leg braces and the barrel stays through the ball (no top-hand roll) and finishes high with both hands. Head down on the ball. On time for spin, not fooled. 104.4 mph, 29 deg home run to CF.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=eb08f099-fc55-3142-ad3a-19eb4f6dd244"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=eb08f099-fc55-3142-ad3a-19eb4f6dd244",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Webb's arm is at extension ~3.192. Front heel lifts ~3.36-3.44 and is down by 3.475; hands start ~3.54. The low slider is tracked down to knee height at 3.592-3.625 and the barrel drops under the hands to meet it at 3.625 with the front leg straight; long high finish and head stays on the ball. Tight-CF replay sheet shows the same path. Home run.",
+  "read_2_footdown_to_contact_ms": 150.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": 44,
+  "read": "good swing"
  },
  {
   "swing": 36,
@@ -1003,9 +1213,15 @@
   "camera": "CIN home feed, high CF camera (smaller image than other parks)",
   "second_angle": false,
   "foot_down_to_contact_s": 0.083,
-  "read": "good swing",
   "notes": "0-1, 0 out (2025). Bigger, later leg kick than most 2026 swings: front knee is still up ~0.27 s after release and the foot lands only ~0.08 s before contact, so the swing is fired straight off the plant. Cutter down and in (1.66 ft). Hands stay tight to the body, barrel drops under the ball on a slight uppercut (12.9 deg) and he pulls it hard while the front side clears; head steady. On time for the hard cutter: 108.2 mph, 22 deg pulled home run. No hitter replay captured in the frames checked after the HR.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=5d7cba6d-43bc-362e-9744-69a4fd711ade"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=5d7cba6d-43bc-362e-9744-69a4fd711ade",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "High CF camera, hitter small in frame. Pagan's arm is at extension 2.975-2.992 and the ball is seen in flight below the plate from 3.04. Front foot lifts ~3.14-3.21 and is down ~3.242; hands go ~3.31. The cutter comes in low toward his front knee (3.342-3.358) and the barrel gets under the hands to it at 3.392 with the front leg firm, then a high finish. Home run (108 mph per sheet header).",
+  "read_2_footdown_to_contact_ms": 150.0,
+  "read_2_frames_looked_at": 110,
+  "contact_point_pct_of_his_swings": 97,
+  "read": "good swing"
  },
  {
   "swing": 37,
@@ -1031,9 +1247,15 @@
   "camera": "SEA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.133,
-  "read": "good swing",
   "notes": "0-1, 2 out, LHP (2025). Front foot is partly hidden by the catcher; it appears flat ~0.27 s after release and ~0.13 s before contact. Fastball up (3.18 ft) middle-in. Hands stay high and tight, front side holds closed while the hips start, barrel stays above the hands and is level-to-up through a high pitch, and he finishes with a full extension and high follow-through. Head steady. On time to early: 110.5 mph, 24 deg home run to LCF. This is the 2025 version of the same high-fastball location that the 2026 failures swing 24 and swing 27 chopped down on.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=3fafaed0-6a48-38a1-9bb3-da2cf5b1e1e4"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=3fafaed0-6a48-38a1-9bb3-da2cf5b1e1e4",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Ball first visible out of Walter's hand at 2.975. Front heel lifts ~2.94-3.19, foot flat ~3.225; hands go ~3.26. The high fastball is in front of the catcher's mitt 3.308-3.342 and the barrel is level through it at 3.358 with the front leg firm and head still; full one-arm high finish. Home run (110.5 mph per sheet header).",
+  "read_2_footdown_to_contact_ms": 133.0,
+  "read_2_frames_looked_at": 106,
+  "contact_point_pct_of_his_swings": null,
+  "read": "good swing"
  },
  {
   "swing": 38,
@@ -1059,9 +1281,15 @@
   "camera": "NYY home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.1,
-  "read": "good swing",
   "notes": "0-0, 1 out (2025). First-pitch sinker at 96 down and away-ish (1.90 ft). Big front-knee lift that is still up ~0.2 s after release; foot plants ~0.30 s after release and only ~0.10 s before contact. Hands load back and up, barrel drops below the hands and comes up through a low pitch (longer 7.9 ft swing). Front side stays closed until the plant, then rotates hard; head stays down. On time to a 96 sinker despite the late plant. 98.8 mph, 31 deg opposite-field HR to RF. No hitter replay captured.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=3db8a033-4433-3858-a55b-2ff07dd6507d"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=3db8a033-4433-3858-a55b-2ff07dd6507d",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Loaisiga's arm is at top of release at 3.008, ball in flight from 3.025. Front heel lifts ~3.1-3.24 and is flat at 3.275, only ~130 ms before contact; hands go ~3.31. The sinker is in front of the catcher at 3.358-3.392 and the barrel meets it at 3.408 out in front, front leg firm, then a high finish. Home run (98.8 mph / 31 deg per sheet header).",
+  "read_2_footdown_to_contact_ms": 133.0,
+  "read_2_frames_looked_at": 110,
+  "contact_point_pct_of_his_swings": 40,
+  "read": "good swing"
  },
  {
   "swing": 39,
@@ -1087,9 +1315,15 @@
   "camera": "HOU home broadcast, CF camera (30 fps clip)",
   "second_angle": false,
   "foot_down_to_contact_s": 0.15,
-  "read": "good swing",
   "notes": "1-1, 0 out (2025). Times are clip-relative (clip is 30 fps, so each step is 1/30 s). Front foot plants ~0.22 s after release, ~0.15 s before contact. Sinker down and in (1.53 ft). Hands drop slightly and the barrel works down and under to a low pitch, then up through it (13.9 deg attack); front side stays closed until the plant, head steady over the ball. On time. Hard line drive (104.7, 17 deg) caught by the LF.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=2554eeab-39b2-3e50-a928-68b4aec5c433"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=2554eeab-39b2-3e50-a928-68b4aec5c433",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "McCullers' arm is out front 2.975-2.992 and the ball is seen in flight from ~3.01 (high-ish CF camera, ball travels up the frame). Front heel lifts ~3.0-3.21 and is down at 3.242; hands go ~3.29. The low sinker is at the catcher's shin height 3.358-3.375 and the barrel gets down to it at 3.392 with the front leg firm, then a full high finish. Lineout 104.7 mph per sheet header: hard contact, out result.",
+  "read_2_footdown_to_contact_ms": 150.0,
+  "read_2_frames_looked_at": 110,
+  "contact_point_pct_of_his_swings": 88,
+  "read": "good swing"
  },
  {
   "swing": 40,
@@ -1115,9 +1349,15 @@
   "camera": "SEA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": null,
-  "read": "good swing",
   "notes": "1-1, 0 out (2025). Backward seeks in this archive stalled, so the sheet was captured from consecutive frames during slow playback and starts after release (pitcher already in follow-through); release and the plant were not captured, so both are n/a (front foot is already down by 3388.001, at least 0.13 s before contact). Sinker middle-in (2.78 ft). Hands stay inside, front side holds closed until the barrel enters the zone, barrel on a slightly uphill plane (15.9 deg) behind the ball, full extension through it, head steady. On time. 110.3 mph, 16 deg double to LF, the hardest ball in rows 21-40.",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=74db19f3-a43e-34cf-bb15-e0df9c030568"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=74db19f3-a43e-34cf-bb15-e0df9c030568",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Mikolas' arm is at extension 2.942-2.958 and the ball is visible in the zone box from 2.975. Front foot lifts ~2.7-3.18 and is planted at 3.208; hands go ~3.24. The sinker is in front of the catcher at 3.292-3.325 and the barrel is level through it at 3.342 with the front leg firm and head on the ball; long high finish. Double, 110.3 mph per sheet header.",
+  "read_2_footdown_to_contact_ms": 134.0,
+  "read_2_frames_looked_at": 110,
+  "contact_point_pct_of_his_swings": 80,
+  "read": "good swing"
  },
  {
   "swing": 41,
@@ -1143,8 +1383,14 @@
   "camera": "SEA home feed, CF camera",
   "second_angle": false,
   "foot_down_to_contact_s": 0.133,
-  "read": "good swing",
   "notes": "0-0, 0 out (2025). First-pitch curveball (86.5) at the knees, middle. Front knee lift; foot plants ~0.32 s after release and ~0.13 s before contact, so he holds the load and lets the breaking ball get to him. The back knee drops to get under the pitch but the upper body stays tall; barrel stays through the ball on a flat path (2.6 deg) instead of rolling over, and the front side stays closed until the plant. Head steady. On time to slightly late for spin. 104.9 mph, 16 deg double to CF. Contrast with swing 23 and swing 28 (2026 low breaking balls, top-hand roll and golf-under).",
-  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=2156e445-6c97-3e8b-b38e-ef5840e467d4"
+  "clip": "https://baseballsavant.mlb.com/sporty-videos?playId=2156e445-6c97-3e8b-b38e-ef5840e467d4",
+  "read_1": "good swing",
+  "read_2": "good swing",
+  "read_2_notes": "Misiorowski's arm is at extension ~2.925 and the curveball is visible looping up and then dropping into the zone 3.04-3.34. Front foot steps down and is flat ~3.175, then he waits; hands go ~3.29. The barrel drops under the hands and meets the low curveball in front of the mitt at 3.358, front leg firm and head down on it; full high finish. Double, 104.9 mph per sheet header.",
+  "read_2_footdown_to_contact_ms": 183.0,
+  "read_2_frames_looked_at": 110,
+  "contact_point_pct_of_his_swings": 36,
+  "read": "good swing"
  }
 ]
