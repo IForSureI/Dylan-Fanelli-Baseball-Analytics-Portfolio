@@ -2,6 +2,13 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-11-28: Arozarena breakdown, a second independent read of all 41 swings
+**Changed**
+- **Every swing read twice.** The second read used every frame of MLB's 60 fps clip of each pitch (92 to 140 frames a swing, cropped to the hitter, with foot and contact close-ups) without seeing the first. The two reads agreed on 32 of 41 (78%, kappa 0.70).
+- **Disagreements settled from the frames and Statcast's contact point.** On fastballs, "late" now means the deepest quarter of his own contact points; the camera can't see depth. The 2026 failure tally moves from 6 late, 7 fooled, 8 wrong path to 4, 7 and 10; 2025 from 3, 3, 0 to 1, 3, 2.
+- **Swing 23 is a mis-hit, not a roll-over:** level path and a high two-hand finish on the first-base replay. The good-swing foot-down gap (133 vs 167 ms) shrinks to under a frame on the second read and is dropped as a finding.
+- The swing table shows both reads, the contact-point percentile and the final call; `tests/test_approach_splits.py` checks the new tallies and the agreement count.
+
 ## 2026-11-28: IL early warning rerun, the run-up, two new signals, repeat flags and 34 outings on MLB.TV
 **Rerun**
 - **The Nov. 24 fixes are in the numbers now** (five missed arm wordings, pitch-clock automatic balls and strikes). 2026 arm stints in the main row 175 to 176; AUC 0.571 and 0.576 to 0.568 and 0.574; the 2026 refit 1.18 to 1.17 (p = 0.001); the 2 mph rule unchanged at 164 flags, 10.4%. Figures redrawn on white.
