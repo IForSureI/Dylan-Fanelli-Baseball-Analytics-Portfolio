@@ -100,7 +100,8 @@ def test_broadcast_sample_is_balanced_and_matches_the_table():
     cnt = lambda il, r: sum(1 for x in o if x["arm_il_within_14_days"] == il and x["game_day_read"] == r)  # noqa: E731
     assert (cnt(True, "visibly hurt"), cnt(False, "visibly hurt")) == (4, 0)
     assert "| He visibly left hurt (trainer, walked off) | 4 | 0 |" in REPORT
-    assert (cnt(True, "nothing on game-day video"), cnt(False, "nothing on game-day video")) == (8, 16)
-    quiet = sorted(x["days_to_il"] for x in o if x["arm_il_within_14_days"] and x["game_day_read"] in ("nothing on game-day video", "one reader: maybe"))
-    assert len(quiet) == 9 and np.median(quiet) == 6 and "a median 6 days later" in REPORT
+    nothing = "nothing on game-day video or posts"
+    assert (cnt(True, nothing), cnt(False, nothing)) == (8, 14)
+    quiet = sorted(x["days_to_il"] for x in o if x["arm_il_within_14_days"] and x["game_day_read"] == nothing)
+    assert len(quiet) == 8 and np.median(quiet) == 6.5 and "a median 6.5 days later" in REPORT
     assert REPORT.count("mlb.com/gameday/") == 34
