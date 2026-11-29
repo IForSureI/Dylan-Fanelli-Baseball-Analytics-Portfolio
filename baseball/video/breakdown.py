@@ -158,7 +158,7 @@ def figure(t: pd.DataFrame, name: str, path: Path, early=(2024, 2025), late=(202
         ax.axis("off")
     fig.axes[0].legend(handles=[plt.Line2D([], [], color=c, lw=2.5, label=l) for l, c in cols.items()], loc="lower left",
                        fontsize=9, frameon=False)
-    fig.axes[3].text(0, -2.85, "Dashed: head height. Smaller drop in 2026;\ncamera or him, unresolved.", ha="center", fontsize=8.5,
+    fig.axes[3].text(0, -2.85, "Dashed: head height. The head-drop\ngap is unresolved (park or camera; see text).", ha="center", fontsize=8.5,
                      color=house.MUTED)
     labels = {"down_to_contact_ms": "Foot down to contact (ms)", "hip_lead_ms": "Hips ahead of shoulders (ms)",
               "head_drop": "Head drop (torso lengths)", "shoulder_tilt": "Shoulder tilt at contact (deg)"}
