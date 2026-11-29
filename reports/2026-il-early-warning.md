@@ -5,37 +5,37 @@
 # Velocity drops as an injured-list warning: what public pitch data can tell a medical staff (MLB 2024–26)
 
 <!-- portfolio:glance -->
-<p><img src="https://img.shields.io/badge/status-reviewed-1d5c3f" alt="status: reviewed"> <img src="https://img.shields.io/badge/data-public-1f1f1f" alt="data: public"> <img src="https://img.shields.io/badge/for-Medical%20and%20performance%20staff-6b6b6b" alt="for: Medical and performance staff"> <img src="https://img.shields.io/badge/method-out--of--sample-b4532a" alt="method: out-of-sample"> <img src="https://img.shields.io/badge/method-alert%20rule-b4532a" alt="method: alert rule"> <img src="https://img.shields.io/badge/method-MLB.TV,%20coded%20blind-b4532a" alt="method: MLB.TV, coded blind"></p>
+<p><img src="https://img.shields.io/badge/status-reviewed-1d5c3f" alt="status: reviewed"> <img src="https://img.shields.io/badge/data-public-1f1f1f" alt="data: public"> <img src="https://img.shields.io/badge/for-Medical%20and%20performance%20staff-6b6b6b" alt="for: Medical and performance staff"> <img src="https://img.shields.io/badge/method-out--of--sample-b4532a" alt="method: out-of-sample"> <img src="https://img.shields.io/badge/method-alert%20rule-b4532a" alt="method: alert rule"> <img src="https://img.shields.io/badge/method-every%20pitch%20on%20video,%20label--blind%20reads-b4532a" alt="method: every pitch on video, label-blind reads"></p>
 
 **At a glance**
 
 - **The question:** Does a drop in a pitcher's velocity or stuff, against his own regressed baseline, warn of an injured-list stint?
-- **The answer:** Mostly late. A fastball 2+ mph below his baseline was followed by an arm IL stint within 14 days 10.4% of the time in 2026 (base rate 3.6%). The drop shows up in the last outing before the stint; two or three outings back it averages a tenth or two of a mph, inside one outing's noise. On every pitch of game-day video, 4 of the 17 flags that ended in an arm stint visibly left hurt and 5 more were flagged out loud by the next day; the other 8 looked normal everywhere. As a forecast, tracking data adds no detectable gain to role, workload and IL history (AUC +0.006, -0.021 to +0.032); the in-game fade and secondary-pitch velocity add nothing either, and a repeat-flag rule didn't hold on 2026.
-- **For a club:** A same-day trainer check that costs about five false alarms per club-season, worth most on the flags that look normal on TV, and a reason not to buy an injury forecast built on public pitch data. A public-data passion project; a club's own data would do better.
+- **The answer:** Mostly late. A fastball 2+ mph below his baseline was followed by an arm IL stint within 14 days 10.4% of the time in 2026 (base rate 3.6%). The drop shows up in the last outing before the stint; two or three outings back it averages about a tenth in 2026, inside one outing's noise. On every pitch of 34 flagged outings, read twice without the outcome label, the clips showed only 1 of the 17 flags that ended in an arm stint as hurt; game-day video and posts showed 4 leaving hurt and 6 more raised out loud by the next day (3 of them about his velocity), and 7 that looked normal. As a forecast, tracking data adds no detectable gain to role, workload and IL history (AUC +0.006, −0.021 to +0.032); the in-game fade and secondary-pitch velocity add nothing either, and a repeat-flag rule fell from 40% to 14% on 2026.
+- **For a club:** A same-day trainer check that costs about five false alarms per club-season, that mostly confirms what the staff can already see or hear (on flags that look normal, the stint rate can't yet be told apart from the base rate), and a reason not to buy an injury forecast built on public pitch data. A public-data passion project; a club's own data would do better.
 <!-- /portfolio:glance -->
 
 **League study from public pitch data, public transactions and the game broadcasts.**
-- **Scope:** every regular-season outing by a pitcher in 2024–26 (Statcast), matched to every IL placement in the MLB Stats API transactions, plus 34 flagged outings watched on MLB.TV.
+- **Scope:** every regular-season outing by a pitcher in 2024–26 (Statcast), matched to every IL placement in the MLB Stats API transactions, plus every pitch of 34 flagged outings on MLB's per-pitch video, with game-day video and posts.
 - **Out of sample:** every parameter of the first study (noise model, month curve, the three forecasting models, the alert threshold) is fit on 2024–25 only. 2026 is the test.
 - **Observational:** a velocity drop and an IL placement can share a cause the data can't see. Nothing here says a drop causes an injury.
 
-*Written 2026-11-15; updated 2026-11-24 after a separate review pass; rerun and extended 2026-11-28 (the injury-wording and pitch-clock fixes, the run-up, two new signals, repeat flags and the broadcast study); Dylan Fanelli; Data: Statcast via Baseball Savant, 2,141,219 regular-season pitches, 7,288 games, 62,361 pitcher outings, 1,310 pitchers; MLB Stats API transactions 2023–26; MLB.TV archived broadcasts; Code: `baseball/health/il_warning.py` (`bb il-warning 2026`), `baseball/health/il_followup.py`, `scripts/il_figures.py`; Saved outputs: [`il-warning-2026.json`](outputs/il-warning-2026.json), [`il-followup-2026.json`](outputs/il-followup-2026.json), [`il-video-coding-2026.json`](outputs/il-video-coding-2026.json); Builds on [the Reliability Atlas](2026-reliability-atlas.md)*
+*Written 2026-11-15; updated 2026-11-24 after a separate review pass; rerun and extended 2026-11-28 (the injury-wording and pitch-clock fixes, the run-up, two new signals, repeat flags and the broadcast study); finding 8 rebuilt Nov. 29 (every pitch of the 34 outings, game-day posts, two review passes); Dylan Fanelli; Data: Statcast via Baseball Savant, 2,141,219 regular-season pitches, 7,288 games, 62,361 pitcher outings, 1,310 pitchers; MLB Stats API transactions 2023–26; Baseball Savant per-pitch video, MLB.TV, MLB.com and Film Room video, and X, Instagram and Facebook posts (finding 8); Code: `baseball/health/il_warning.py` (`bb il-warning 2026`), `baseball/health/il_followup.py`, `scripts/il_figures.py`, `scripts/il_video_summary.py`, `scripts/il_video_statcast_check.py`; Saved outputs: [`il-warning-2026.json`](outputs/il-warning-2026.json), [`il-followup-2026.json`](outputs/il-followup-2026.json), [`il-video-coding-2026.json`](outputs/il-video-coding-2026.json), [`il-video-every-pitch-2026.json`](outputs/il-video-every-pitch-2026.json); Builds on [the Reliability Atlas](2026-reliability-atlas.md)*
 
 ## Why public data, and what this can't see
 
 A club would run this study better than I can. Its medical and performance staff see bullpen and catch-play velocity, strength and range-of-motion screens, workload from every throw, minor-league outings and what the pitcher tells the trainer. I see the pitches thrown in major-league games, the transaction wire and the TV broadcast. So I don't expect public data to beat a club's own injury model, and the answer below is mostly that it can't.
 
 I did it anyway, as a passion project: to see whether I, with public data of all places, could find something about pitcher injuries that nobody had pinned down. What I found is not a forecast. It's a clear picture of where the public signal lives and why it rarely comes earlier:
-- **The velocity drop shows up in the last outing before the IL, not the weeks before.** Two and three outings back, the average drop is a tenth or two of a mph. One healthy outing moves around by about 0.78 mph, so a tenth or two is invisible for any one pitcher. The flag on outings before the last one still ran about twice the base rate in both periods, but that wasn't confirmed on 2026.
-- **9 of the 17 flagged outings that ended in an arm stint were known or openly suspected by the next day.** Every pitch of all 34 outings was read twice, plus game-day posts on X, Instagram and Facebook: 4 pitchers visibly left hurt, and 5 more were flagged out loud by their manager, club, broadcasters or a beat writer. The other 8 looked normal on every frame and in every post, and that's where the public flag tells a club something it couldn't see or hear.
+- **The velocity drop shows up in the last outing before the IL, not the weeks before.** Two and three outings back, the average drop is about a tenth of a mph in 2026 (one to two tenths in 2024–25). One healthy outing moves around by about 0.78 mph, so a shift that size is invisible for any one pitcher. The flag on outings before the last one still ran about twice the base rate in both periods, but that wasn't confirmed on 2026.
+- **Per-pitch video alone almost never shows the injury; the game around it often does.** I read every pitch of all 34 outings twice from a case list with no outcome label: only 1 of the 17 flags that ended in an arm stint looked hurt on the pitch clips (Curvelo), because the clips end seconds after each pitch and exits happen between pitches. Game-day video and posts, which can't be blind, show more. Of the 17 flags (15 pitchers), 4 left visibly hurt; in 2 the club raised the IL or the injury that night; 1 had a cortisone shot reported the day his placement took effect; and in 3 the broadcasters talked about his velocity. The other 7 looked normal on every pitch and in every post. On flags like those, my estimate of the stint rate is about 5 to 6% (roughly 2.5% to 12%) against a 3.6% base rate: probably a little above it, not confirmed on this sample.
 - **None of the extra signals I could build from public data adds a confirmed signal:** not spin, shape or release (one release-height lead aside), not the velocity fade within a game, not breaking-ball or changeup velocity, and not a flag that repeats.
 
 ## Answer
 - **A big velocity drop is a real warning sign, but it comes late.**
   - **The association replicates on 2026.** After an outing whose fastball sat 2–3 mph below the pitcher's own regressed baseline, 9.4% went on the IL for an arm injury within 14 days (14 of 149; 95% interval 5.7% to 15.2%). The 2026 base rate is 3.6%.
   - **Refit on 2026 alone,** each standard deviation of this outing's drop goes with 1.17 times the odds of an arm IL placement within 14 days (1.07 to 1.29, p = 0.001). In the 2024–25 fit the same velocity-only model gave 1.29.
-  - **It is mostly the last outing before the IL.** Leave out each stint's final outing and the 2026 association is not detected: 1.01 (0.90 to 1.13). On 2024–25 the same check did find it (1.15 per SD, p = 0.002), and the early version of the flag held its lift in both periods (2.07 times the base rate on 2024–25, 1.94 on 2026, p = 0.07). So the drop mostly flags an injury that is already happening; an early signal of about twice the base rate is possible but not confirmed on 2026.
-  - **The run-up shows the same thing in mph** (finding 2). The last outing before an arm stint averaged 0.43 mph below his baseline in 2026 (0.49 in 2024–25). Two outings back it was 0.06 (0.21), and four to six back it was at or below the level of outings with no injury.
+  - **It is mostly the last outing before the IL.** Leave out each stint's final outing and the 2026 association is not detected: 1.01 (0.90 to 1.13). On 2024–25 the same check did find it (1.15 per SD, p = 0.002), and the early version of the flag held its lift in both periods (2.07 times the 2.5% base rate of outings that aren't a stint's last on 2024–25, 1.94 times 2.7% on 2026, p = 0.07). So the drop mostly flags an injury that is already happening; an early signal of about twice the base rate is possible but not confirmed on 2026.
+  - **The run-up shows the same thing in mph** (finding 2). The last outing before an arm stint averaged 0.43 mph below his baseline in 2026 (0.49 in 2024–25). Two outings back it was 0.06 (0.21), and four to six back it was within noise of outings with no injury (six back it was 0.22 mph faster than his baseline, which I read as noise in the baseline, not a signal).
 - **As a forecast, tracking data adds no detectable gain to what a club already knows.**
   - **The naive model** uses role, age, an IL stint in the last year, pitches thrown, the outing's length against his norm, rest and month. It has a 2026 AUC of 0.568.
   - **The tracking model** adds the drops in velocity, spin, ride, extension, release height and arm angle. AUC 0.574. The gain is +0.006, 95% interval −0.021 to +0.032. Log loss is no better (+0.0002, −0.0014 to +0.0017).
@@ -43,14 +43,14 @@ I did it anyway, as a passion project: to see whether I, with public data of all
   - **Both models are too spread out on 2026** (calibration slopes 0.62 and 0.55, where 1 is calibrated). They rank risk weakly and overstate the gap between high and low.
 - **Nothing else I built from public data adds a confirmed signal.**
   - **Spin, ride, extension, release height and arm angle:** none survives the Benjamini–Hochberg correction across its eight tracking terms in the main row; the closest is release height (p = 0.033, q = 0.13). In the 7-day row, release height over the last three outings passes its own row's correction (1.20 per SD, p = 0.002, q = 0.008). Corrected across all 36 non-velocity terms in the six rows it doesn't (q = 0.069), and it isn't tested on 2026, so I treat it as a lead.
-  - **The velocity fade within a game** (finding 6): 0.99 per SD on 2024–25 (p = 0.92), 1.15 refit on 2026 (0.99 to 1.32); no AUC gain (-0.0004).
-  - **Breaking-ball and changeup velocity** (finding 6): 0.99 per SD on 2024–25 (p = 0.79), 1.01 refit on 2026 (0.87 to 1.17); no AUC gain (-0.0000).
-  - **A flag that repeats** (finding 7): two straight outings 2+ mph down hit 8 of 20 (40.0%) on 2024–25 but 2 of 14 on 2026.
+  - **The velocity fade within a game** (finding 6): 0.99 per SD on 2024–25 (p = 0.92), 1.15 refit on 2026 (0.99 to 1.32); no AUC gain (−0.0004).
+  - **Breaking-ball and changeup velocity** (finding 6): 0.99 per SD on 2024–25 (p = 0.79), 1.01 refit on 2026 (0.87 to 1.17); no AUC gain (−0.0000).
+  - **A flag that repeats** (finding 7): two straight outings 2+ mph down hit 8 of 20 (40.0%) on 2024–25 but 2 of 14 on 2026 (14%, no better than one flag), and it caught 1 stint.
 - **A simple rule works as a same-day check.**
   - **The rule:** flag any outing whose fastball is 2.0 mph or more below his regressed baseline. The 2.0 was chosen on 2024–25 as the lowest threshold with no more than 10 false alarms per club-season.
   - **2026:** 164 flags, 5.5 per club-season. 17 were followed by an arm IL placement within 14 days: 10.4% (6.6% to 16.0%), 2.9 times the base rate (p < 0.001). False alarms: 4.9 per club-season (0 to 12 by club, median 4).
   - **What it misses:** it caught 15 of 176 arm IL stints (8.5%). The true flags came a median 2 days before the placement took effect and 3 days before it was announced.
-- **On game-day video and posts, 4 of the 17 flags that ended in an arm stint looked hurt and 5 more were flagged in words by the next day; none of the 17 false alarms looked hurt** (finding 8: every pitch, two blind reads, X, Instagram and Facebook). The other 8 looked normal everywhere and were placed a median 6.5 days later. No delivery change showed in any of the 34 outings.
+- **On game-day video and posts, 4 of the 17 flags that ended in an arm stint (15 pitchers) left visibly hurt and 6 more had their health or velocity raised out loud by the next day; none of the 17 false alarms left hurt** (finding 8). My label-blind reads of every pitch called only 1 of the 17 hurt. The other 7 looked normal everywhere and were placed a median 6 days later. Neither read saw a delivery change in any of the 34 outings (4 reads unclear), and Statcast's release data agrees.
 
 ## How to read these numbers
 
@@ -60,7 +60,7 @@ I did it anyway, as a passion project: to see whether I, with public data of all
 - **z-score and "per SD":** the drop divided by how much it would move around by chance, from the league's day-to-day and pitch-to-pitch noise for that fastball type, the number of fastballs in the outing and how settled his baseline is. So a 2 mph drop over 40 fastballs late in the season counts more than over 8 in April. For the velocity terms, an odds ratio "per SD" is the change in odds for a z one unit bigger. The two Nov. 28 signals (finding 6) are scaled by their own spread across outings instead, so their odds ratios aren't on the same scale.
 
 **The outcome**
-- **Arm IL within 14 days:** an injured-list placement for an arm injury (elbow, forearm, shoulder, lat and similar; full list in Method) that takes effect in the 14 days after the outing. **Base rate:** the share of all scored outings that were followed by one, 3.6% in 2026. Every rate in this report reads against that number.
+- **Arm IL within 14 days:** an injured-list placement for an arm injury (elbow, forearm, shoulder, lat and similar; full list in Method) that takes effect in the 14 days after the outing. **Base rate:** the share of all scored outings that were followed by one, 3.6% in 2026. Every rate in this report reads against that number unless it names another (the early rule in finding 4 uses the base rate of outings that aren't a stint's last).
 - **Stint:** one IL placement. A pitcher can have several outings in the 14 days before one stint, so outings and stints are counted separately.
 
 **How good is a forecast?**
@@ -84,11 +84,11 @@ I did it anyway, as a passion project: to see whether I, with public data of all
 1. **Use the 2 mph flag as a same-day trainer check, not a forecast.**
    - When a pitcher's fastball sits 2+ mph below his regressed baseline, the athletic trainer talks to him before his next throwing day.
    - Expect about five flags per club-season. About one in ten will end in an arm IL stint within two weeks. Nine in ten won't.
-   - In the 2026 sample, 9 of the 17 true flags were already known or suspected by the next day. The value is in the others: a pitcher who finished his inning looking normal on every frame, whose fastball was 2 mph short.
+   - Of 2026's 17 true flags, 4 left hurt, 3 had the IL or an injury raised by the club or a reporter by the next day, and in 3 more the broadcasters talked about his velocity. The other 7 looked normal on every pitch, and on flags like those the stint rate (about 5 to 6%) is probably a little above the base rate but not confirmed. Expect the flag mostly to put a number on what the staff can already see or hear, and sometimes to catch a pitcher who looks fine.
    - In 2026 the flag was sharpest for starters: 9 of 24 flags (37.5%; 21.2% to 57.3%), which were 7 stints, against 8 of 140 for relievers (5.7%; 2.9% to 10.9%). That split was added after the main results and rests on 7 starter stints, so treat it as a lead, not a rule. Relievers make most of the flags (about 4.7 of the 5.5 per club-season), and their 2026 precision wasn't distinguishable from their base rate.
-2. **Don't build or buy an injury forecast on public pitch data.** On a season it never saw, a model with every velocity, spin, shape and release drop ranked risk no detectably better than one built on role, workload and IL history. Gains up to about 0.03 AUC aren't ruled out, and at the top 1% it caught 20 stints to the naive model's 19; that is too small a gain to build or buy on.
+2. **Don't build or buy an injury forecast on public pitch data like these.** On a season it never saw, a model with every velocity, spin, shape and release drop ranked risk no detectably better than one built on role, workload and IL history. Gains up to about 0.03 AUC aren't ruled out, and at the top 1% it caught 20 stints to the naive model's 19; that is too small a gain to build or buy on.
 3. **Don't treat a spin, ride, release, fade or secondary-pitch change as an injury sign on its own.** None carries a confirmed association once velocity is in the model; a release-height drop is the one lead worth scoring on 2027.
-4. **Don't wait for a flag to repeat.** Two straight flagged outings looked like a strong rule on 2024–25 and didn't hold on 2026.
+4. **Don't wait for a flag to repeat.** Two straight flagged outings hit 40% on 2024–25, but on 2026 they hit 2 of 14 (14%, no better than one flag) and caught 1 stint.
 5. **For weeks-ahead warning, look past game data.** The public signal lives in the outing where something already went wrong. Earlier warning needs what the club has and the public doesn't: bullpen and catch-play velocity, strength and range-of-motion screens, and what the pitcher reports.
 
 ## Findings
@@ -115,12 +115,12 @@ I did it anyway, as a passion project: to see whether I, with public data of all
 | Outing before the stint | Median days before (2024–25, 2026) | 2024–25: stints, mean drop (95% interval), flagged | 2026: stints, mean drop (95% interval), flagged |
 |---|---|---|---|
 | Last outing | 1, 1 | 344, +0.49 mph (+0.38 to +0.59), 6.1% | 177, +0.43 mph (+0.28 to +0.58), 5.1% |
-| 2 before | 6, 6 | 318, +0.21 mph (+0.12 to +0.30), 2.5% | 167, +0.06 mph (-0.06 to +0.19), 2.4% |
-| 3 before | 9, 9 | 298, +0.13 mph (+0.04 to +0.21), 1.3% | 153, +0.11 mph (-0.02 to +0.24), 2.0% |
-| 4 before | 13, 12 | 273, +0.07 mph (-0.02 to +0.16), 1.1% | 142, +0.02 mph (-0.10 to +0.15), 0.7% |
-| 5 before | 15, 14.5 | 243, +0.00 mph (-0.09 to +0.09), 1.6% | 126, -0.02 mph (-0.15 to +0.11), 0.8% |
-| 6 before | 17, 16 | 183, +0.04 mph (-0.08 to +0.15), 2.7% | 97, -0.22 mph (-0.35 to -0.08), 0.0% |
-| Outings with no arm stint in the next 30 days | | 34,387, -0.04 mph, 0.8% | 17,454, -0.02 mph, 0.8% |
+| 2 before | 6, 6 | 318, +0.21 mph (+0.12 to +0.30), 2.5% | 167, +0.06 mph (−0.06 to +0.19), 2.4% |
+| 3 before | 9, 9 | 298, +0.13 mph (+0.04 to +0.21), 1.3% | 153, +0.11 mph (−0.02 to +0.24), 2.0% |
+| 4 before | 13, 12 | 273, +0.07 mph (−0.02 to +0.16), 1.1% | 142, +0.02 mph (−0.10 to +0.15), 0.7% |
+| 5 before | 15, 14.5 | 243, +0.00 mph (−0.09 to +0.09), 1.6% | 126, −0.02 mph (−0.15 to +0.11), 0.8% |
+| 6 before | 17, 16 | 183, +0.04 mph (−0.08 to +0.15), 2.7% | 97, −0.22 mph (−0.35 to −0.08), 0.0% |
+| Outings with no arm stint in the next 30 days | | 34,387, −0.04 mph, 0.8% | 17,454, −0.02 mph, 0.8% |
 
 - **The cliff is the last outing.** In both periods the mean drop jumps in the outing right before the stint, a median one day before it takes effect.
 - **Before that it's a drift, not a drop.** Two and three outings back, the mean sits a tenth or two above the no-injury level in 2024–25, an average shift whose intervals clear zero across about 300 stints. In 2026 it's about a tenth, and those intervals include zero. One healthy outing moves around by about 0.78 mph, so for any one pitcher it's invisible.
@@ -159,7 +159,7 @@ I did it anyway, as a passion project: to see whether I, with public data of all
 | Spin, this outing | 1.00 | 0.924 | 0.99 |
 | Ride (induced vertical break), last three outings | 1.00 | 0.991 | 0.99 |
 
-- **The naive terms, for scale** (same model): a starter 2.91 times the odds of a reliever, an IL stint in the last 365 days 1.62, and each 100 pitches in the outing 0.23. Fewer pitches go with more risk, so the naive model already catches some injury exits.
+- **The naive terms, for scale** (naive covariates in the tracking model): a starter 2.91 times the odds of a reliever, an IL stint in the last 365 days 1.62, and each 100 pitches in the outing 0.23. Fewer pitches go with more risk, so the naive model already catches some injury exits.
 
 ### 4. Alert rules on 2026 (arm IL within 14 days)
 
@@ -192,7 +192,7 @@ I did it anyway, as a passion project: to see whether I, with public data of all
 - **Starters:** a possible reason, not tested here: a starter's fastball mean comes from more pitches, and his rest is regular, so a drop is less often noise. The starter base rate is 4.0% in 2026.
 - **Relievers:** a reliever's drop is noisier (fewer fastballs, back-to-back days), and in 2026 the flag was not distinguishable from his base rate.
 - **The flag is not just an injury exit:** in a normal-length outing it ran 12.9% in 2026. It isn't only the pitcher who left the game hurt.
-- **Without the last outing,** the rule is borderline on 2026 (p = 0.07), a median 7 days ahead, after 5.2% (lift 2.07, p = 0.006) on 2024–25. That's about twice the base rate in both periods, on 7 and 14 stints.
+- **Without the last outing,** the rule is borderline on 2026 (p = 0.07), a median 7 days ahead, after 5.2% (lift 2.07, p = 0.006) on 2024–25. Against the base rate of outings that aren't a stint's last (2.5% on 2024–25, 2.7% on 2026), that's about twice in both periods, on 7 stints in 2026 and 14 in 2024–25.
 
 ### 5. Who the study can see
 - **2026 arm placements:** 206 took effect between the first and last game of the season for pitchers who pitched in the majors that year. 176 (85%) had a scored outing in the 14 days before. 2024: 175 of 242. 2025: 168 of 232.
@@ -222,38 +222,94 @@ The broadcast study (finding 8) had Dylan Cease flagged in four of his last five
 | 1.5+ mph down in 2 of his last 3 | 4.6, 8.6% (5.9–12.5%) | 5.8, 5.2% (2.7–9.5%) | 5 |
 | One outing 2.0+ mph down (the chosen rule, for scale) | 5.5, 11.2% (8.2–15.0%) | 5.5, 10.4% (6.6–16.0%) | 15 |
 
-- **Two straight 2 mph flags looked like the best rule in the study on 2024–25** (8 of 20) and **didn't hold on 2026** (2 of 14). Twenty flags in two seasons is too few to trust, and the 2026 result says so.
-- **The looser repeat rules are worse than one flag.** At 1.5 mph they flag about as often as the single 2 mph rule, or more, with lower precision on 2026.
+- **Two straight 2 mph flags looked like the best rule in the study on 2024–25** (8 of 20) and **didn't hold its 40% on 2026** (2 of 14, 14%: 4.0 times the base rate, p = 0.09, no better than the single flag's 10.4%). It also caught 1 of 176 stints. Twenty flags in two seasons is too few to trust, and the 2026 result says so.
+- **The looser repeat rules are worse than one flag.** Two of three at 1.5 mph flags about as often as the single 2 mph rule (5.8 a club-season against 5.5) and two straight at 1.5 about half as often (2.6); both are less precise on 2026 (5.2% and 6.5% against 10.4%).
+- **Cease prompted the repeat rules and is in the test season.** His Sept. 13 and Sept. 18 starts are the two straight-flag hits on 2026, and his shoulder stint is the 1 stint caught, so the 2026 score of this rule isn't fully independent of why I built it.
 
-### 8. What game-day video shows: every pitch of 34 flagged outings (added Nov. 28-29)
+### 8. What game-day video shows: every pitch of 34 flagged outings (added Nov. 28–29, revised Nov. 29)
 
 The question I could only answer with video: when the 2 mph flag fires, could someone watching the game already see that something was wrong? If yes, the flag adds nothing a club didn't know. If no, it does.
 
 **What was covered, and what wasn't:**
-- **Every pitch, every frame:** all 1,555 pitches of the 34 outings from MLB's per-pitch clips (1,544 with a usable view of the pitcher; 11 were replays or wide shots), 823,173 frames stepped. Each pitch has a sheet of its delivery and what he did after it, and each outing a strip of every release frame in order.
-- **Read twice, independently and blind:** two readers, each working from a shuffled case list with no outcome and no look-up of any pitcher. They agreed on the overall call for 33 of the 34 outings.
-- **Game-day video and posts for exits, mound visits and what was said that day:** MLB.com game videos and press conferences (read from their captions), MLB Film Room, team YouTube channels and X, the day of the game and the day after, never later injury news. Plus game-day and next-day posts on X, Instagram and Facebook for all 34 outings (teams, broadcasters, beat writers, MLB), read only.
-- **Full broadcasts:** the first coding watched each outing's first and last innings; a full start-to-finish watch reached 3 outings before MLB.TV became unavailable. The per-pitch clips end a few seconds after each pitch, so most of what happens between pitches comes only from the game-day video above.
-- **Sample:** all 17 flagged 2026 outings that were followed by an arm stint within 14 days, and 17 flagged outings that weren't, drawn at random with the same split of starters and relievers. I watched Woodruff's, Quantrill's and Curvelo's exits and Cease's Sept. 18 start myself; what I saw matches the coding.
+- **Every pitch:** all 1,555 pitches of the 34 outings come from Baseball Savant's per-pitch clips, which are MLB's broadcast video of each pitch at 60 frames a second. 1,544 had a usable view of the pitcher. The other 11 were replays or wide shots, and each is listed in the saved output.
+- **How the clips were read:**
+  - A script stepped all 823,173 frames and flagged any frame after the pitch that differed sharply from the ones around it, such as a trainer or coach entering, or the pitcher bending or shaking his arm.
+  - For each pitch it built one sheet: six frames of the delivery, six from after the pitch, and any flagged frame. For each outing it built strips of every release frame in pitch order.
+  - My reads are of those sheets and strips. So "normal on every pitch" means every pitch's sheet, not each of the 823,173 frames looked at by eye.
+- **Read twice, without the outcome label:** I read every sheet and strip twice, in two separate passes, the second without the first pass's notes or calls.
+  - Both passes worked from a shuffled case list with no outcome label and no look-up of any pitcher. That makes them label-blind, not outcome-blind: these are major-league pitchers, the IL moves were public by late November, and I had already unblinded my first broadcast coding of these same 34 outings on Nov. 28.
+  - My two passes agreed on the overall call for 33 of the 34 outings. That is my consistency with myself, not agreement between two raters.
+- **Game-day video and posts, for exits, mound visits and what was said:**
+  - Video: MLB.com game videos and press conferences (read from their captions), the MLB Stats API play log (mound visits, injury delays, substitutions), MLB Film Room and team YouTube channels.
+  - Posts: X, Instagram and Facebook posts from teams, broadcasters, beat writers and MLB, read only.
+  - I counted only posts dated the day of the game and the day after. Instagram and Facebook searches can't filter by date, so later posts that came up were skipped by their date.
+  - These searches go by pitcher and date, so they can't be blind.
+  - A completion pass rechecked the 16 outings whose first game-day search had skipped sources (Film Room, team channels, condensed games): 6 arm-stint flags and 10 false alarms. The post search on X, Instagram and Facebook then covered all 34.
+- **Full broadcasts:**
+  - My first coding watched each outing's first and last innings on MLB.TV. A full start-to-finish watch reached only 1 outing (Cease, Sept. 13) before I lost access to MLB.TV's archive, which makes coverage uneven on one arm-stint case (see below).
+  - The per-pitch clips end a few seconds after each pitch, so exits and most of what happens between pitches come from the game-day video and posts above, which were searched the same way for all 34.
+- **Sample:** all 17 flagged 2026 outings that were followed by an arm stint within 14 days, and 17 flagged outings that weren't, drawn at random with the same split of starters and relievers.
+  - The false alarms aren't all healthy pitchers. Cease on Aug. 28 went on the IL 23 days later, and Martín Pérez on June 5 about 31 days later, both outside the 14-day window.
+- **Unblinded spot check:** with the outcome known, I watched four exits again: Woodruff's, Quantrill's, Curvelo's and Cease's Sept. 18 start. What I saw matches the coding. All four are arm-stint cases, so this check doesn't cover the false alarms.
+- **The rule for "raised out loud":** on game day or the next day, his broadcasters, manager, club or a beat writer raised his health or his velocity or stuff as a concern, whatever explanation came with it.
+  - "Visibly hurt" means he left with a trainer or walked off after one came out.
+  - A trainer visit that game-day evidence ties to another player doesn't count.
 
 **What it found:**
 
-| On game day | Flag followed by an arm stint (17) | False alarm (17) |
+| On game day | Flag followed by an arm stint (17 flags, 15 pitchers) | False alarm (17) |
 |---|---|---|
 | He visibly left hurt (trainer, walked off) | 4 | 0 |
-| Not visibly hurt, but flagged in words that day or the next (manager, club, broadcasters, beat writers) | 5 | 3 |
-| Nothing on game-day video or posts | 8 | 14 |
-| A delivery change across the outing, either reader, 1,555 pitches | 0 | 0 |
+| Not visibly hurt, but his health or velocity was raised out loud that day or the next | 6 | 3 |
+| Nothing on game-day video or posts | 7 | 14 |
+| Called hurt on both label-blind reads of every pitch (yes, yes) | 1 | 0 |
 
-- **Four were obvious, and they were placed the next day:** José Buttó (Apr. 1, arm fatigue), Luis Curvelo (Apr. 14, biceps strain), Brandon Woodruff (Apr. 30, fastball 84-87 from the first pitch, shoulder inflammation) and Cal Quantrill (Sept. 19, lat strain).
-- **Five more were said out loud without being visible:** Aaron Civale (May 25: his manager said after the game that tests were set and he was likely headed to the IL), Gage Jump (Sept. 12: left between innings; his manager explained it that night as a shoulder problem), Dylan Cease on Sept. 13 and Sept. 18 (his broadcasters raised his velocity and a possible dead-arm phase, and on Sept. 18 "another layer of concern"), and Burch Smith (May 21: a beat writer reported a cortisone shot in his shoulder the next day). So 9 of the 17 were known, or openly suspected, by the day after the flag.
-- **Three false alarms were flagged in words too:** Franco Aleman (a trainer came out; he stayed in), J.T. Ginn on July 7 (the club said illness) and Aroldis Chapman (a velocity question his manager put down to grip in the cold).
-- **The other eight looked normal on every frame and in every post** and were placed a median 6.5 days later (2 to 13): Hunter Dobbins, Pete Fairbanks, Victor Vodnik, Martín Pérez, Jeremiah Estrada, Dylan Cease (Sept. 7), Ken Waldichuk and Luis Castillo. That's the part of the flag a club couldn't see or hear on game day.
-- **The delivery never visibly changed.** Neither reader saw an arm-slot, trunk, stride or finish change from first pitch to last in any of the 34 outings. Statcast agrees: from his first fastballs to his last, arm angle, release height, extension and velocity moved no differently in the 17 that ended in a stint than in the 17 false alarms.
-- **One false alarm drew a trainer:** Franco Aleman (July 24), who stayed in and finished the inning at 94-97.
-- **Dylan Cease is the case that made me test repeat flags.** His fastball was flagged on Aug. 28, Sept. 7, Sept. 13 and Sept. 18 (four of his last five starts; Sept. 2 wasn't flagged). Every frame of Aug. 28 and Sept. 7 looks normal; by Sept. 13 his own broadcasters were talking about his velocity. He went on the IL with right shoulder inflammation, effective Sept. 20. One pitcher is a story, not a rule, and finding 7 shows the rule didn't hold.
-- **Small sample:** 17 against 17. The 4-to-0 split on visible injuries has a Fisher exact p of 0.10. I read the table for what it says about these 34 outings, not as a rate.
-- **What it implies for the rule:** if the 17 coded false alarms stand for all 147 (14 of 17 showed nothing), 8 of about 129 flags that showed nothing on game day were followed by an arm stint: about 6%, roughly 1.7 times the base rate. That's the flag's value beyond what a club could see or hear that day: real, and small.
+- **The label-blind reads of every pitch saw only one of them.** Curvelo dropped his glove on his second pitch, and both reads called him hurt. Burch Smith was a "maybe" on one read. Buttó, Woodruff and Quantrill left with a trainer, but between pitches, after the clips end. So the per-pitch video doesn't show the injury; the exit and what people said do.
+- **Four were obvious, and they were placed the next day:**
+  - José Buttó (Apr. 1, arm fatigue).
+  - Luis Curvelo (Apr. 14, biceps strain).
+  - Brandon Woodruff (Apr. 30, fastball 84-87 from the first pitch, shoulder inflammation).
+  - Cal Quantrill (Sept. 19, lat strain).
+- **Six more were raised out loud without being visible, and they aren't all the same kind of knowing.**
+  - **IL or injury raised by his club that night (2):**
+    - Aaron Civale (May 25): his manager said after the game that tests were set and he was likely headed to the IL.
+    - Gage Jump (Sept. 12): he left between innings after 44 pitches. Both reads noted him bent over, hands on knees, for about a second and a half after a diving play in the 2nd and called it routine; nothing else was visible. The club and his manager put the exit down to his shoulder that night.
+  - **Reported the day his placement took effect (1):** Burch Smith (May 21). A beat writer reported a cortisone shot in his shoulder the next day, so this is close to the announcement itself.
+  - **Broadcasters talking about his velocity (3):**
+    - Dylan Cease, Sept. 13: before the first pitch his broadcasters discussed his velocity in recent starts and a possible dead-arm phase (in the game itself his velocity held). A comebacker in the 3rd also brought his manager and a staff member out; he stayed in.
+    - Dylan Cease, Sept. 18: the Texas broadcast said "at a minimum this guy's really tired", and the recap video "clearly something going on".
+    - Luis Castillo (Sept. 12, a bulk reliever behind an opener): on my first broadcast coding, his broadcasters noted his velocity down from his usual 94-95 and his command off. The game-day clips and recap I found mention nothing physical.
+- **Cease on Sept. 13 counts only because of the one full broadcast.** Its pregame segment is where the dead-arm talk was. On the first-and-last-innings coding the other 33 outings got, he would be quiet, and the true-flag split would be 4 / 5 / 8.
+- **Per stint, not per flag:** the 17 flags are 15 stints, because three of Cease's flags came before one stint. Counting each stint once at its most visible flag: 4 visibly hurt, 5 raised out loud, 6 quiet.
+- **Three false alarms were raised out loud too:**
+  - J.T. Ginn on July 7: the club said illness, and a beat writer noted his velocity.
+  - Aroldis Chapman on Apr. 7: a velocity question his manager put down to grip in the cold.
+  - Martín Pérez on June 5: his broadcasters said his pitches were down about 2 mph early.
+- **One trainer visit isn't counted.** My first coding logged a trainer coming out after a walk in Franco Aleman's July 24 outing. The play log puts an injury delay in that half-inning, and both game-day searches tie it to a Rays batter, though they differ on which: one has Yandy Díaz bent over at the plate after ball four, the other names Jonathan Aranda. Nothing that day mentions Aleman, and he finished the inning at 94-97, so I don't count it as his.
+- **The other seven looked normal on every pitch and in every post.** They were placed a median 6 days later (2 to 13): Hunter Dobbins, Pete Fairbanks, Victor Vodnik, Martín Pérez (June 30), Jeremiah Estrada, Dylan Cease (Sept. 7) and Ken Waldichuk.
+- **The delivery never visibly changed.** Neither read saw an arm-slot, trunk, stride or finish change from first pitch to last in any of the 34 outings. Four second-pass reads (four outings) were "unclear", because the camera changed between innings or there were too few pitches.
+- **Statcast's release data agrees: no metric differs between the groups.** From the first third of his fastballs to the last, averaged within each group (17 that ended in a stint against 17 false alarms):
+
+  | Metric | Stint | False alarm | Permutation p |
+  |---|---|---|---|
+  | Arm angle | +0.79° | +0.79° | 1.00 |
+  | Release height | −0.005 ft | −0.018 ft | 0.63 |
+  | Extension | +0.03 ft | +0.04 ft | 0.72 |
+  | Velocity | −0.48 mph | −0.15 mph | 0.55 |
+
+  Single outings do move, up to +6.1° of arm angle, but as much in the false alarms as in the stints.
+- **Dylan Cease is the case that made me test repeat flags.** His fastball was flagged on Aug. 28, Sept. 7, Sept. 13 and Sept. 18, four of his last five starts (Sept. 2 wasn't flagged). Every pitch of Aug. 28 and Sept. 7 looks normal; by Sept. 13 his own broadcasters were talking about his velocity. He went on the IL with right shoulder inflammation, effective Sept. 20. One pitcher is a story, not a rule, and finding 7 shows the rule didn't hold.
+- **Small sample:** 17 against 17, so I read the table for what it says about these 34 outings, not as a rate.
+  - The 4-to-0 split on visible injuries has a Fisher exact p of 0.10.
+  - The quiet row, 7 against 14, has p = 0.03: false alarms were more often quiet.
+- **What it implies for the rule:** the 17 true flags are all of 2026's. Projecting the 17 coded false alarms onto all 147 takes three steps.
+  1. **Project by role.** The sample matched the true flags' roles, so it holds more starters than the false alarms do. I apply the coded share that showed nothing by role: 7 of 9 coded starters onto 15 starter false alarms, and 7 of 8 coded relievers onto 132 reliever false alarms. That gives about 127 quiet false alarms.
+  2. **The point estimate.** About 7 of 134 quiet flags were followed by an arm stint: 5.2%, 1.5 times the 3.6% base rate.
+  3. **Carry the projection's uncertainty.** I draw each role's share from what was coded. The median rate is then about 6% (2.5% to 12%), with about an 88% chance that it is above the base rate.
+  - **Two versions, the same conclusion:**
+    - As coded (Cease on Sept. 13 raised out loud): about 6% (2.5% to 12%).
+    - Counting Cease on Sept. 13 as quiet, as the first-and-last-innings coding the other 33 outings got would: about 6.6% (3% to 13%).
+    - Either way, the flag's lift on game day comes mostly from outings where something could be seen or heard. On the quiet ones it is probably a little above the base rate, and confirming that needs more seasons.
 
 <details>
 <summary>All 34 outings, with what game-day video showed</summary>
@@ -264,35 +320,35 @@ The question I could only answer with video: when the 2 mph flag fires, could so
 | 2 | 2026-04-01 | José Buttó | reliever | 2.4 | arm IL in 1 days (right arm fatigue) | Rough 8th, sinker sagging to 90-91; trainer and manager came out and he walked off with the trainer. | visibly hurt | no, no | [Gameday](https://www.mlb.com/gameday/823321) |
 | 3 | 2026-04-06 | Ken Waldichuk | reliever | 2.6 | arm IL in 7 days (left forearm tightness) | Pulled after a homer in the 8th, a routine change; fastball 89-92 late against 91-93 earlier. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/822755) |
 | 4 | 2026-08-28 | Dylan Cease | starter | 2.0 | no arm IL within 14 days | Six strong innings, 7 strikeouts, fastball 93-96; praised on air. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/822769) |
-| 5 | 2026-07-24 | Franco Aleman | reliever | 2.8 | no arm IL within 14 days | Trainer came out after a walk; he stayed in and finished the inning at 94-97. | flagged in words that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/822952) |
+| 5 | 2026-07-24 | Franco Aleman | reliever | 2.8 | no arm IL within 14 days | Trainer came out after a walk; he stayed in and finished the inning at 94-97. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/822952) |
 | 6 | 2026-09-19 | Cal Quantrill | starter | 2.1 | arm IL in 1 days (right lat strain) | Fastball 87.8 on his first pitch of the 2nd, shoulder stretching drew the trainer, and he left. | visibly hurt | no, no | [Gameday](https://www.mlb.com/gameday/822843) |
 | 7 | 2026-09-12 | Pete Fairbanks | reliever | 2.1 | arm IL in 3 days (right median nerve irritation) | Closed the game at 94-95; no concern. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/823819) |
 | 8 | 2026-08-25 | Colin Holderman | reliever | 2.0 | no arm IL within 14 days | Routine one-inning outing at 94-97. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/823989) |
-| 9 | 2026-09-18 | Dylan Cease | starter | 3.3 | arm IL in 2 days (right shoulder inflammation) | Pulled in the 3rd on pitch count after five walks; announcers called his low early velocity a concern after recent starts. | flagged in words that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/822847) |
+| 9 | 2026-09-18 | Dylan Cease | starter | 3.3 | arm IL in 2 days (right shoulder inflammation) | Pulled in the 3rd on pitch count after five walks; announcers called his low early velocity a concern after recent starts. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/822847) |
 | 10 | 2026-08-10 | Hunter Dobbins | starter | 2.2 | arm IL in 12 days (right forearm tightness) | Five innings, fastball about 1 mph down late; nothing said about health. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/823018) |
 | 11 | 2026-05-12 | Joel Peguero | reliever | 2.5 | no arm IL within 14 days | Routine matchup exit at 96-100. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/823951) |
-| 12 | 2026-07-07 | J.T. Ginn | starter | 3.4 | no arm IL within 14 days | Four innings, sinker already below his usual in the 1st; nothing said. | flagged in words that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/824254) |
+| 12 | 2026-07-07 | J.T. Ginn | starter | 3.4 | no arm IL within 14 days | Four innings, sinker already below his usual in the 1st; nothing said. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/824254) |
 | 13 | 2026-09-26 | Cade Smith | reliever | 2.3 | no arm IL within 14 days | Two-out appearance at 94.5-95.6, under his usual, not mentioned. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824057) |
-| 14 | 2026-05-25 | Aaron Civale | starter | 2.5 | arm IL in 1 days (right shoulder tendinits) | Announcers noted velocity a tick or two down but talked about home runs; finished his inning. | flagged in words that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/825005) |
-| 15 | 2026-04-04 | Jeremiah Estrada | reliever | 2.3 | arm IL in 6 days (right elbow tendenitis) | A 1-2-3 inning at 93-95, under his usual, not mentioned. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824782) |
+| 14 | 2026-05-25 | Aaron Civale | starter | 2.5 | arm IL in 1 days (right shoulder tendinits [sic, MLB]) | Announcers noted velocity a tick or two down but talked about home runs; finished his inning. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/825005) |
+| 15 | 2026-04-04 | Jeremiah Estrada | reliever | 2.3 | arm IL in 6 days (right elbow tendenitis [sic, MLB]) | A 1-2-3 inning at 93-95, under his usual, not mentioned. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824782) |
 | 16 | 2026-06-15 | J.T. Ginn | starter | 2.3 | no arm IL within 14 days | Six innings at 91-93; nothing physical. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824993) |
 | 17 | 2026-04-21 | Joel Payamps | reliever | 2.0 | no arm IL within 14 days | Rough 8th at 91.5-93.3; nothing physical said. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/822747) |
 | 18 | 2026-04-30 | Brandon Woodruff | starter | 6.4 | arm IL in 1 days (right shoulder inflammation) | Fastball 84-87 from the first pitch; trainer came out in the 2nd and he left. | visibly hurt | no, no | [Gameday](https://www.mlb.com/gameday/823795) |
-| 19 | 2026-09-12 | Luis Castillo | reliever | 2.7 | arm IL in 12 days (right shoulder impingement) | Velocity noted as down from his usual 94-95, command off; finished the inning. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/823009) |
+| 19 | 2026-09-12 | Luis Castillo | reliever | 2.7 | arm IL in 12 days (right shoulder impingement) | Velocity noted as down from his usual 94-95, command off; finished the inning. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/823009) |
 | 20 | 2026-09-15 | Kyle Freeland | starter | 2.2 | no arm IL within 14 days | Pulled after a leadoff homer in the 5th; routine. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824307) |
 | 21 | 2026-07-27 | Eddy Yean | starter | 2.1 | no arm IL within 14 days | Opener pulled in the 3rd after three hits; routine. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/822705) |
 | 22 | 2026-06-30 | Martín Pérez | starter | 2.2 | arm IL in 6 days (left forearm contusion) | Finished the 5th with sinkers at 87-88; nothing said. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824907) |
 | 23 | 2026-06-27 | Kai-Wei Teng | starter | 2.3 | no arm IL within 14 days | Pulled in the 4th the second time through the order; routine. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824257) |
-| 24 | 2026-06-05 | Martín Pérez | starter | 2.5 | no arm IL within 14 days | Announcers said his pitches were down about 2 mph early; he finished the 5th 1-2-3. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824914) |
+| 24 | 2026-06-05 | Martín Pérez | starter | 2.5 | no arm IL within 14 days | Announcers said his pitches were down about 2 mph early; he finished the 5th 1-2-3. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/824914) |
 | 25 | 2026-04-22 | Andrew Nardi | reliever | 2.1 | no arm IL within 14 days | Pulled after a leadoff double on a hung slider; routine. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/823878) |
-| 26 | 2026-09-13 | Dylan Cease | starter | 2.3 | arm IL in 7 days (right shoulder inflammation) | Five innings with velocity steady; a liner knocked his glove off for the last out; no reaction. | flagged in words that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/822764) |
-| 27 | 2026-05-21 | Burch Smith | reliever | 2.2 | arm IL in 1 days (right shoulder inflammation) | Pulled after a long at-bat in the 8th; velocity steady, below his usual. | flagged in words that day or the next | no, maybe | [Gameday](https://www.mlb.com/gameday/824274) |
+| 26 | 2026-09-13 | Dylan Cease | starter | 2.3 | arm IL in 7 days (right shoulder inflammation) | Five innings with velocity steady; a liner knocked his glove off for the last out; no reaction. The full broadcast adds a 3rd-inning visit by the manager and a staff member after a comebacker; he stayed in. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/822764) |
+| 27 | 2026-05-21 | Burch Smith | reliever | 2.2 | arm IL in 1 days (right shoulder inflammation) | Pulled after a long at-bat in the 8th; velocity steady, below his usual. | raised out loud that day or the next | no, maybe | [Gameday](https://www.mlb.com/gameday/824274) |
 | 28 | 2026-05-18 | Victor Vodnik | reliever | 2.2 | arm IL in 2 days (right ulnar nerve inflammation) | Pulled after a double and two walks in the rain, looking down at the mound; no trainer. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824357) |
 | 29 | 2026-04-14 | Luis Curvelo | reliever | 4.8 | arm IL in 1 days (right biceps strain) | Two pitches, a 90.2 sinker against a usual 95; dropped his glove and left with the trainer. | visibly hurt | yes, yes | [Gameday](https://www.mlb.com/gameday/825022) |
 | 30 | 2026-04-26 | Sam Bachman | reliever | 2.8 | no arm IL within 14 days | Outing ended by a rain delay. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824122) |
-| 31 | 2026-04-07 | Aroldis Chapman | reliever | 3.2 | no arm IL within 14 days | Closed the game in the cold, fastball a bit below his usual. | flagged in words that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/824780) |
+| 31 | 2026-04-07 | Aroldis Chapman | reliever | 3.2 | no arm IL within 14 days | Closed the game in the cold, fastball a bit below his usual. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/824780) |
 | 32 | 2026-08-31 | Clay Holmes | starter | 2.0 | no arm IL within 14 days | Six innings in control; no fastball reading caught. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824635) |
-| 33 | 2026-09-12 | Gage Jump | starter | 2.6 | arm IL in 1 days (left shoulder impingement) | Two innings and 44 pitches, not brought back; no reason given on air. | flagged in words that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/824955) |
+| 33 | 2026-09-12 | Gage Jump | starter | 2.6 | arm IL in 1 days (left shoulder impingement) | Two innings and 44 pitches, not brought back; no reason given on air. | raised out loud that day or the next | no, no | [Gameday](https://www.mlb.com/gameday/824955) |
 | 34 | 2026-05-23 | Grant Holmes | starter | 2.2 | no arm IL within 14 days | Came back from a rain delay, finished five innings with 10 strikeouts. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824920) |
 </details>
 
@@ -337,7 +393,7 @@ The question I could only answer with video: when the 2 mph flag fires, could so
 - **Rules:** Wilson intervals, and an exact binomial test against the base rate (the base rate taken as known). Both treat flags as independent; several flags can precede one stint (the 17 true flags were 15 stints), so these intervals and p-values are somewhat too narrow.
 - **Multiple tests:** Benjamini–Hochberg across the six outcome rows and across the eight tracking terms.
 
-**Fixed before the test season was scored (Nov. 15):** the specifications, the 14-day main horizon, the six outcome rows and the threshold rule (lowest threshold on a 0.5 mph grid with at most 10 false alarms per club-season on 2024–25). Added after the first scoring of 2026: the 2026 refit of the velocity term (a check on the association, not a forecast), the rule on the early sample, and the starter, reliever and outing-length splits. Added Nov. 28, after all of that: the run-up, the fade and secondary-pitch terms, the repeat rules and the broadcast study. Everything added after the first scoring is labeled.
+**Fixed before the test season was scored (Nov. 15):** the specifications, the 14-day main horizon, the six outcome rows and the threshold rule (lowest threshold on a 0.5 mph grid with at most 10 false alarms per club-season on 2024–25). Added after the first scoring of 2026: the 2026 refit of the velocity term (a check on the association, not a forecast), the rule on the early sample, and the starter, reliever and outing-length splits. Added Nov. 28, after all of that: the run-up, the fade and secondary-pitch terms, the repeat rules and the broadcast study. Added Nov. 28–29: finding 8's every-pitch reads, game-day posts, the Statcast first-versus-last check and the projection to all flags. Everything added after the first scoring is labeled.
 
 **The Nov. 28 rerun.** The Nov. 24 code check found two problems; both are fixed and every number on this page is from the rerun:
 - **Five injury wordings were missed** ("brachialis," "ulna," "AC joint," "elnow," "unar"), so those placements were filed as "other." One was a 2026 arm stint (Matt Waldron, May 15).
@@ -352,7 +408,7 @@ What moved: 2026 arm stints in the main row went from 175 to 176, the naive and 
 - **The IL date is the club's choice.** Retroactive dates, roster needs and the 15-day minimum all move it. Some placements may be roster decisions with a mild injury attached, and the data can't tell which.
 - **The public sees only major-league games.** Bullpen sessions, catch play, minor-league rehab games and the trainer's notes are where a club would see a problem first. Pitchers optioned and hurt in the minors never get a label here.
 - **Lead time is measured to the placement, not to when the club knew.** The flag's median 3 days to the announcement is not 3 days of new information. The club may have known as soon as the outing ended.
-- **The video study is small, and the per-pitch clips miss most of what happens between pitches.** 34 outings; the visible injuries are the only clear split. Game-day video and posts on X, Instagram and Facebook filled most of the gaps; Instagram and Facebook searches can't filter by date, so older outings were harder to cover. A viewer's call isn't what the club's own staff saw.
+- **The video study is small, and the per-pitch clips miss most of what happens between pitches.** 34 outings; the only split under p = 0.05 is the quiet row (7 against 14, p = 0.03, uncorrected), and the visible split is p = 0.10. Game-day video and posts on X, Instagram and Facebook filled most of the gaps; Instagram and Facebook searches can't filter by date, so older outings were harder to cover. A viewer's call isn't what the club's own staff saw.
 - **The 2024 baselines are weaker.** There's no 2023 pitch data in the study, so 2024 baselines start from the league mean and need three games.
 - **One test season.** 176 arm stints in 2026. The starter split rests on 24 flags from 7 stints.
 - **Many checks.** Six outcome rows, nine rules, five splits, two new signals and three repeat rules are read off one season; only the model comparisons, the tracking terms and the two new signals carry a multiple-test correction.
@@ -368,14 +424,18 @@ What moved: 2026 arm stints in the main row went from 175 to 176, the naive and 
 uv run bb il-warning 2026                       # fit on 2024-25, score 2026 -> reports/outputs/il-warning-2026.json
 uv run python -m baseball.health.il_followup    # run-up, fade, secondary pitches, repeat rules, broadcast sample
 uv run python scripts/il_figures.py             # both figures
+uv run python scripts/il_video_statcast_check.py  # finding 8: first vs last fastballs, Statcast release data
+uv run python scripts/il_video_summary.py       # finding 8: counts, per stint, implied rate on quiet flags
 uv run pytest tests/test_il_warning.py tests/test_il_followup.py tests/test_report_outputs.py
 ```
-The study reads `data/seq/` (`bb seq` for 2024, 2025 and 2026) and pulls the Stats API transactions into `data/raw/transactions/` the first time it runs. The broadcast coding is in `reports/outputs/il-video-coding-2026.json`.
+The study reads `data/seq/` (`bb seq` for 2024, 2025 and 2026) and pulls the Stats API transactions into `data/raw/transactions/` the first time it runs. The first broadcast coding is in `reports/outputs/il-video-coding-2026.json`; the every-pitch reads, game-day evidence, posts and finding 8's counts are in `reports/outputs/il-video-every-pitch-2026.json`.
 
 ## Sources
 - **Pitch data:** Statcast, MLB Advanced Media, via [Baseball Savant](https://baseballsavant.mlb.com/) (regular seasons 2024–2026).
 - **IL placements:** the MLB Stats API transactions endpoint (`statsapi.mlb.com/api/v1/transactions`), calendar years 2023–2026, pulled 2026-11-28.
-- **Broadcasts:** MLB.TV archived game broadcasts, watched Nov. 28, 2026; each game links to its MLB.com Gameday page.
+- **Per-pitch video:** Baseball Savant's clip of every pitch of the 34 outings (`baseballsavant.mlb.com/sporty-videos?playId=`, play ids from Savant's game feed), read Nov. 28–29, 2026.
+- **Broadcasts and game-day video:** MLB.TV archived broadcasts (first and last innings, Nov. 28, 2026), MLB.com game videos and press conferences, MLB Film Room, team YouTube channels and the MLB Stats API play log; each game links to its MLB.com Gameday page.
+- **Posts:** X, Instagram and Facebook posts by teams, broadcasters, beat writers and MLB on the day of each game and the day after, read Nov. 29, 2026.
 - **The two-level noise model for pitch physics:** this repo's [Reliability Atlas](2026-reliability-atlas.md), re-estimated here on 2024–25.
 
 ---
