@@ -6,6 +6,7 @@ Newest first. One entry per working session: what was built, what was decided, w
 **Changed**
 - **Every pitch, every frame, read twice blind:** all 1,555 pitches of the 34 outings from MLB's per-pitch clips (823,173 frames stepped), plus game-day video and posts for exits, mound visits and what was said that day. The two reads agreed on 33 of 34 outings.
 - **Finding 8 rewritten:** 4 of the 17 true flags visibly left hurt and 4 more were flagged out loud that day (8 of 17 known or suspected on game day, up from 4); 9 looked normal on every frame. No delivery change in any outing on either read. The flag's value beyond game-day video is about 6%, 1.7 times the base rate (was 8%, 2.3 times).
+- **Then X, Instagram and Facebook** (game day and the next day, all 34 outings): one more true flag was known by the next day (Burch Smith, a reported cortisone shot), so 9 of 17 were known or suspected and 8 looked normal everywhere; three false alarms were flagged in words (a trainer visit, illness, a grip explanation).
 - `reports/outputs/il-video-every-pitch-2026.json` holds every outing's two reads and the game-day evidence; `tests/test_il_followup.py` checks the new table.
 
 ## 2026-11-28: Arozarena breakdown, a second independent read of all 41 swings
