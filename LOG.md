@@ -2,6 +2,14 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-11-29 (later): both video studies through three outside review passes before sending
+**Changed**
+- **IL early warning, finding 8:** one rule for "raised out loud" (health or velocity raised by broadcasters, manager, club or a beat writer, that day or the next), applied to all 34. Castillo and Pérez (June 5) moved in, Aleman's trainer visit moved out (game-day evidence ties it to a batter). The split is now 4 visibly hurt, 6 raised out loud, 7 quiet against 0, 3 and 14; per stint 4, 5 and 6 of 15.
+- **What the per-pitch video can and can't see:** my label-blind reads of every pitch called only 1 of the 17 true flags hurt; the exits happen between pitches. The reads are described as label-blind, not outcome-blind, and my two passes as consistency with myself.
+- **The quiet flags:** about 5 to 6% were followed by an arm stint (2.5% to 12% with the projection from 17 coded false alarms to 147 carried), probably a little above the 3.6% base rate but not confirmed. The earlier "real, and small" claim is gone.
+- **Fixed:** a parsing error that showed "release" as a delivery change in 19 outings (no read logged one); Statcast's first-versus-last release check is now saved (`scripts/il_video_statcast_check.py`); counts are computed in `scripts/il_video_summary.py`; sources now list Savant's per-pitch clips, MLB.com, Film Room, X, Instagram and Facebook.
+- **Arozarena:** "late" is now set by contact point within his own height band (2026 tally 3/7/11, 2025 0/3/3; unbanded 4/7/10 and 1/3/2 reported too); swing 9 and swing 15 overturn both reads, and the report says so. Added the ISO + EV90 and ISO-alone projections (.188 and .193; range now .169 to .188), competitive-swing bat speed on high fastballs (−2.6 mph, against −4.7 on all swings), the Savant leaderboard file behind the percentile table, and `scripts/arozarena_review_checks.py`. Corrected two counts (balls in play, pitches under 3 ft), the "up and in" summary line, and the swing figure's posture note.
+
 ## 2026-11-29: IL early warning, every pitch of the 34 flagged outings
 **Changed**
 - **Every pitch, every frame, read twice blind:** all 1,555 pitches of the 34 outings from MLB's per-pitch clips (823,173 frames stepped), plus game-day video and posts for exits, mound visits and what was said that day. The two reads agreed on 33 of 34 outings.
