@@ -94,9 +94,13 @@ def test_broadcast_sample_is_balanced_and_matches_the_table():
     yes = lambda g, k, v="yes": sum(1 for x in g if x[k] == v)  # noqa: E731
     assert (yes(t, "viewer_call"), yes(f, "viewer_call")) == (4, 0)
     assert (yes(t, "announcer_concern"), yes(f, "announcer_concern")) == (7, 2)
-    assert "| A viewer would think something was wrong: yes | 4 | 0 |" in REPORT
-    obvious = [x for x in t if x["viewer_call"] == "yes"]
-    assert all(x["days_to_il"] == 1 for x in obvious)
-    quiet = sorted(x["days_to_il"] for x in t if x["viewer_call"] != "yes")
-    assert len(quiet) == 13 and np.median(quiet) == 6 and "a median 6 days later" in REPORT
+    EP = json.loads((OUT / "il-video-every-pitch-2026.json").read_text())
+    assert EP["pitches"] == 1555 and f"{EP['frames_stepped']:,} frames stepped" in REPORT
+    o = EP["outings"]
+    cnt = lambda il, r: sum(1 for x in o if x["arm_il_within_14_days"] == il and x["game_day_read"] == r)  # noqa: E731
+    assert (cnt(True, "visibly hurt"), cnt(False, "visibly hurt")) == (4, 0)
+    assert "| He visibly left hurt (trainer, walked off) | 4 | 0 |" in REPORT
+    assert (cnt(True, "nothing on game-day video"), cnt(False, "nothing on game-day video")) == (8, 16)
+    quiet = sorted(x["days_to_il"] for x in o if x["arm_il_within_14_days"] and x["game_day_read"] in ("nothing on game-day video", "one reader: maybe"))
+    assert len(quiet) == 9 and np.median(quiet) == 6 and "a median 6 days later" in REPORT
     assert REPORT.count("mlb.com/gameday/") == 34
