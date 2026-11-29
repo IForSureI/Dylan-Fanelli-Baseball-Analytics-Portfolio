@@ -25,21 +25,30 @@ The calls, probabilities and bases below are not edited. These notes record fact
 - **Nov. 23, 2026, calls 1, 3 and 4 against my market board:** my [market board](2027-market-board.md) forecasts the same players with a different model (MLBTR's prediction moved by three-year WAR, age and role). At these calls' lines it gives 0.86 for Morejón (log: 0.55), 0.92 for Arozarena (0.65) and 0.48 for Rogers (0.60). The calls and probabilities here stay as written and are scored as written; the board is scored separately, so the two will show which forecast was better. The board explains why I still lean on this log's reliever line for buying decisions.
 - **Call 9, the changeup projection:** the whiff projection behind it was later scored on a season it never saw. It cut error 6.4% against a regressed baseline (4.9 to 8.0), a smaller edge than the 8.1% leave-one-out figure quoted when the call was made.
 - **Nov. 24, 2026, call 3 (Rogers):** he agreed with the Cubs on Nov. 23 to five years and $120M, $24.0M a year, pending a physical (MLB Trade Rumors, Nov. 23, 2026; ESPN, Nov. 23, 2026). That is under the $29.5M line, so the call will resolve no once the club announces it; I'll mark it then.
+- **Nov. 28, 2026, calls 2 and 3 resolve:** the Mets made Skubal's nine-year deal official on Nov. 25 ($450M, above my $365M line: call 2 is yes, at 0.40), and the Cubs announced Rogers' five-year deal on Nov. 27 ($120M, $24.0M a year, under my $29.5M line: call 3 is no, at 0.60). Both figures are MLB.com's from sources; neither club gave one (MLB.com, Nov. 26 and Nov. 27, 2026). Both calls were wrong-side leans, so each scores 0.36 on the Brier scale.
+- **Nov. 28, 2026, call 1 (Morejón):** he agreed with the Blue Jays on Nov. 28 to five years and $115M with a $15M signing bonus, $23.0M a year (MLB.com, Nov. 28, 2026, from a source; the club has not confirmed it). That is above the $18.0M line, so the call will resolve yes once the club announces it; I'll mark it then.
 - **Nov. 24, 2026, call 8 (Peralta), a correction to the basis:** the wOBA figures in its basis came from my own sum over the pitch files. Baseball Savant, which resolves the call, has him at .323 in 2026 (not .328) and .270 in 2025 (not .277), with the same xwOBA (.302 and .289; Savant's expected-statistics leaderboard, pulled Nov. 24, 2026). The claim (.320 or lower in 2027) and its 0.60 stand as written.
 - **Nov. 24, 2026, call 9:** the saved stuff-model run the bullpen memo now uses (Nov. 15) puts the changeup's projection at 49.6% and the gap at +12.9 points, against 48.9% and 15 points when the call was made. The claim stands as written.
 
 <!-- calls:start -->
 ## Score
 
-- **No call has resolved yet.** 15 open, 0 void. The contract calls resolve as the players sign; free agency opened after the World Series.
+- **Brier score:** 0.360 on 2 resolved calls (no-skill line 0.25; lower is better).
+- **Skill score:** -0.44 (1 − Brier / 0.25; above 0 beats always saying 0.5).
+- **Still open:** 13. **Void:** 0.
+
+| Stated probability | Calls | Average stated | Came true |
+|---|---|---|---|
+| 0.20-0.40 | 1 | 0.40 | 1.00 (95% 0.21-1.00) |
+| 0.40-0.60 | 1 | 0.60 | 0.00 (95% 0.00-0.79) |
 
 ## The calls
 
 | # | Category | Claim | Probability | Resolves by | Outcome |
 |---|---|---|---|---|---|
 | 1 | free-agent contract | Adrián Morejón (LHP, Padres in 2026, a free agent this winter) signs a major league contract of two or more guaranteed years with an average annual value above $18.0 million. | 0.55 | 2027-04-30 | open |
-| 2 | free-agent contract | Tarik Skubal (LHP, Dodgers since his deadline trade from Detroit, a free agent this winter) signs a contract guaranteeing more than $365 million in total. | 0.40 | 2027-04-30 | open |
-| 3 | free-agent contract | Trevor Rogers (LHP, Orioles in 2026, a free agent this winter) signs a contract of two or more guaranteed years with an average annual value above $29.5 million. | 0.60 | 2027-04-30 | open |
+| 2 | free-agent contract | Tarik Skubal (LHP, Dodgers since his deadline trade from Detroit, a free agent this winter) signs a contract guaranteeing more than $365 million in total. | 0.40 | 2027-04-30 | yes |
+| 3 | free-agent contract | Trevor Rogers (LHP, Orioles in 2026, a free agent this winter) signs a contract of two or more guaranteed years with an average annual value above $29.5 million. | 0.60 | 2027-04-30 | no |
 | 4 | free-agent contract | Randy Arozarena (OF, Mariners in 2026, a free agent this winter) signs a contract of two or more guaranteed years with an average annual value above $21.7 million. | 0.65 | 2027-04-30 | open |
 | 5 | free-agent contract | Jazz Chisholm Jr. (2B, Yankees in 2026, a free agent this winter) signs a contract guaranteeing more than $87 million in total. | 0.30 | 2027-04-30 | open |
 | 6 | performance | Randy Arozarena's 2027 wRC+ is 130 or lower (2026, Mariners: 151). | 0.70 | 2027-10-15 | open |
@@ -62,10 +71,12 @@ The calls, probabilities and bases below are not edited. These notes record fact
 **2. Tarik Skubal (LHP, Dodgers since his deadline trade from Detroit, a free agent this winter) signs a contract guaranteeing more than $365 million in total.** (0.40; `skubal-over-365m`)
 - **Basis:** I value him at seven years and $365M, my walk-away. In Kiley McDaniel's survey of 27 industry insiders (ESPN, via TSN, Oct. 2, 2026), 11 of the 27 guesses were above $365M and the median was $350M, so 11/27 = 0.41, rounded to 0.40. I value him a little above the industry's middle guess, with the May 2026 elbow procedure (loose bodies removed) already priced in.
 - **Resolves by:** 2027-04-30. Total guaranteed money in the signing club's official announcement, or in MLB.com's report if the club gives no figure. An extension with the Dodgers counts. If he has not signed by April 30, 2027 (a lockout included), the call is void.
+- **Outcome:** yes. Nine years, $450M with the Mets, made official by the club on Nov. 25, 2026; MLB.com gives the $450M from sources, since the club gave no figure (MLB.com, "Mets make the big splash, sign Skubal for 9 years, $450M," Nov. 26, 2026). Above $365M.
 
 **3. Trevor Rogers (LHP, Orioles in 2026, a free agent this winter) signs a contract of two or more guaranteed years with an average annual value above $29.5 million.** (0.60; `rogers-aav-29m`)
 - **Basis:** My walk-away is four years and $118M, $29.5M a year, after $10M off for the pick and pool money his expected qualifying offer costs. I stop at four years because he has one 30-start season in three (25, 18 and 30 starts in 2024-26, Statcast). Spotrac puts his market value near $32M a year (Baltimore Banner, Sept. 25, 2026), above my price at any length. The way this comes out no is a one-year deal, his qualifying offer included, or a longer deal that spreads the money thin. Judgment: a lean that someone pays more per year than I would.
 - **Resolves by:** 2027-04-30. AAV (guaranteed money over guaranteed years; player options and opt-outs at face value, club and mutual options only their buyouts), from the signing club's official announcement, or MLB.com's report if the club gives no figure. A one-year deal, an accepted qualifying offer included, resolves no. Unsigned by April 30, 2027 (a lockout included): void.
+- **Outcome:** no. Five years, $120M with the Cubs, $24.0M a year, announced by the club on Nov. 27, 2026; MLB.com gives the $120M from sources (MLB.com, "Cubs sign lefty Rogers to five-year deal as rotation revamp begins," Nov. 27, 2026). Under $29.5M.
 
 **4. Randy Arozarena (OF, Mariners in 2026, a free agent this winter) signs a contract of two or more guaranteed years with an average annual value above $21.7 million.** (0.65; `arozarena-aav-21m`)
 - **Basis:** I'd pay three years and $65M, $21.7M a year, after $10M off for the qualifying-offer pick: I project 2.6 WAR in 2027, down from 5.5 in 2026, because his 2026 wOBA ran about 35 points over his xwOBA. Public estimates run three to four years at $70-100M ($17.5-33M a year), and Bleacher Report (Oct. 7, 2026) cited a payday near $100M, so I expect the market to pay for the 151 wRC+ that call 6 discounts. The low end of those estimates (four years at $70M) and a one-year deal are the ways this comes out no. Judgment.

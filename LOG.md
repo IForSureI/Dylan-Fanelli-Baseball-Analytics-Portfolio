@@ -36,6 +36,29 @@ Newest first. One entry per working session: what was built, what was decided, w
 - **Tracking over the camera on timing.** By eye, his 2025 high-fastball misses looked later than 2026's; bat tracking on 305 swings says 2026's contact point was 3 inches deeper. That gap is about 2 ms, under one frame, so the report goes with the tracking.
 - **The conclusion and the projection are unchanged:** .169 to .180 ISO for 2027, and call 6 stands.
 
+## 2026-11-28: Morejón to Toronto; two prediction calls resolve; the board at 14 of 38
+**Scored: prediction log**
+- **Call 2 (Skubal over $365M) is yes; call 3 (Rogers above $29.5M a year) is no.** The Mets made Skubal's nine years and $450M official on Nov. 25; the Cubs announced Rogers' five years and $120M ($24.0M a year) on Nov. 27 (MLB.com, Nov. 26 and Nov. 27, 2026; both figures from sources, and MLB's transactions list both signings on Nov. 25). I leaned the wrong way on both (0.40 and 0.60), so the log opens at a Brier score of 0.360 on 2 of 15 calls, worse than the 0.25 no-skill line so far.
+- **Call 1 (Morejón above $18.0M a year)** waits on the club: he agreed with the Blue Jays on Nov. 28 to five years and $115M with a $15M signing bonus, $23.0M a year (MLB.com, Nov. 28, 2026, from a source; Toronto hasn't confirmed). It resolves yes once Toronto announces it.
+
+**Scored: market board** (MLB Trade Rumors' signing lines, pulled Nov. 28, 2026)
+
+  | Player | Deal | AAV | My call | MLBTR | Closer | My over/under |
+  |---|---|---|---|---|---|---|
+  | Adrián Morejón | Blue Jays, five years, $115M | $23.0M | $24.8M | $16.0M | mine | 0.95, signed above |
+  | Tyler Mahle | Braves, two years, $40M | $20.0M | $15.9M | $18.0M | MLBTR | 0.35, signed above |
+  | Nick Martinez | White Sox, two years, $44M | $22.0M | $20.1M | $21.0M | MLBTR | 0.45, signed above |
+  | Jazz Chisholm Jr. | Blue Jays, two years, $34.5M, second year an option | $17.25M | $25.5M | $20.0M | MLBTR | 0.80, signed below |
+  | Mauricio Dubón | Braves, three years, $30M | $10.0M | $9.3M | $9.0M | mine | 0.55, signed above |
+
+- **So far (14 of 38):** my average miss $3.37M against MLBTR's $2.70M; mine closer on 5 of 14; over/under Brier 0.253 (coin flip 0.250).
+- **Morejón is the board's best call yet:** $1.8M off against MLBTR's $7.0M. It is also the bullpen memo's outcome. My walk-away for the Rangers was four years, $64M; Toronto paid $115M over five, a record for a reliever, so the memo's no-bid above the walk-away is what a club following it would have done, and Abreu, the fallback, is still unsigned.
+- **Chisholm is scored as MLBTR writes it,** two years and $34.5M, by the board's rule (MLBTR's stated years and guarantee). MLB.com calls it "a one-year deal" (Nov. 28, 2026), so the second year is probably a club or mutual option. If MLBTR's line changes, the next pull revises it. Prediction-log call 5 waits on the club's announcement and its terms.
+- **Hiromi Itoh** signed with the Cubs, with no terms on MLBTR's line yet (ESPN, Nov. 27, 2026: terms not disclosed). I made no call on him.
+
+**Changed**
+- **A signing with no reported terms no longer stops the build.** The board's check lists any signing line it can't read; Itoh's has no terms because none have been reported. `market.TERMS_PENDING` names lines I've checked by hand, each with its source, and they stay unscored until MLBTR's line carries terms. Any other unreadable line still fails the test.
+
 ## 2026-11-27: The Levonas amateur report, my first public amateur sample
 **Added**
 - **[Chris Levonas (RHP, Wake Forest, 2027 draft)](reports/amateur/2027-draft-chris-levonas.md)**, with its [one page](reports/amateur/2027-draft-chris-levonas.pdf): OFP 55, a No. 3-4 starter if the fastball command gets to average, high-leverage reliever as the fallback; 1st round, picks 10-20, at full slot. Graded from public data only, with the look still needed written out. The README has a new "Amateur scouting" section for it, and the "What a club gets" row links it.

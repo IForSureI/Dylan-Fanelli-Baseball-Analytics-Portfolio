@@ -82,6 +82,10 @@ def test_scoring_rules_edge_cases():
 def test_every_signed_line_parses():
     assert mk.unparsed(mk.load(2026)["players"]) == []
     assert mk.unparsed([dict(name="X", signed="Signed with Mets for an undisclosed deal")]) == ["X"]
+    # a hand-checked line with terms still unreported is left out, and only while it lacks terms
+    assert mk.unparsed([dict(name="Hiromi Itoh", signed="Signed with Cubs")]) == []
+    assert mk.unparsed([dict(name="Hiromi Itoh", signed="Signed with Cubs for an undisclosed deal")]) == []
+    assert mk.unparsed([dict(name="Y", signed="Signed with Cubs")]) == ["Y"]
 
 
 def test_aav_prints_the_same_number_on_the_page_and_in_the_report():

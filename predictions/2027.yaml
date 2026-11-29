@@ -57,7 +57,9 @@ calls:
     Total guaranteed money in the signing club's official announcement, or in MLB.com's report if the club gives
     no figure. An extension with the Dodgers counts. If he has not signed by April 30, 2027 (a lockout included),
     the call is void.
-  outcome: null
+  outcome: true
+  note: >-
+    Nine years, $450M with the Mets, made official by the club on Nov. 25, 2026; MLB.com gives the $450M from sources, since the club gave no figure (MLB.com, "Mets make the big splash, sign Skubal for 9 years, $450M," Nov. 26, 2026). Above $365M.
 
 - id: rogers-aav-29m
   category: free-agent contract
@@ -76,7 +78,9 @@ calls:
     options only their buyouts), from the signing club's official announcement, or MLB.com's report if the club gives
     no figure. A one-year deal, an accepted qualifying offer included, resolves no. Unsigned by April 30, 2027 (a
     lockout included): void.
-  outcome: null
+  outcome: false
+  note: >-
+    Five years, $120M with the Cubs, $24.0M a year, announced by the club on Nov. 27, 2026; MLB.com gives the $120M from sources (MLB.com, "Cubs sign lefty Rogers to five-year deal as rotation revamp begins," Nov. 27, 2026). Under $29.5M.
 
 - id: arozarena-aav-21m
   category: free-agent contract

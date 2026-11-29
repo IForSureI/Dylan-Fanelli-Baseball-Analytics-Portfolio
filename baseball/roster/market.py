@@ -110,13 +110,23 @@ def signed_club(text: str) -> str | None:
 SIGNING_NOTES = {
     "Tarik Skubal": "agreed Nov. 22; official after physical",   # MLBTR, Nov. 22, 2026; MLB.com: pending a physical
     "Trevor Rogers": "agreed Nov. 23, after my calls; official after physical",   # MLBTR, Nov. 23, 2026, 9:50 PM CT; ESPN
+    "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026
+}
+
+
+# Signing lines checked by hand whose terms no reputable source has reported yet. Each stays unscored until
+# MLBTR's line carries years and money; the next pull picks them up. Remove an entry once its terms are public.
+TERMS_PENDING = {
+    "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026; MLBTR's line, Nov. 28: "Signed with Cubs"
 }
 
 
 def unparsed(players: list[dict]) -> list[str]:
     """Signing lines that name an MLB club but whose years or money can't be read. They would drop out of the
-    score silently, so `bb market score` lists them for a hand check."""
-    return [p["name"] for p in players if p.get("signed") and mlb_deal(p["signed"]) and None in actual_terms(p["signed"], QO_2026)]
+    score silently, so `bb market score` lists them for a hand check. A line already checked by hand and listed
+    in TERMS_PENDING is left out while its line still lacks terms."""
+    return [p["name"] for p in players if p.get("signed") and mlb_deal(p["signed"])
+            and None in actual_terms(p["signed"], QO_2026) and p.get("name") not in TERMS_PENDING]
 
 
 def actual_terms(text: str, qo: float) -> tuple[int | None, float | None]:
