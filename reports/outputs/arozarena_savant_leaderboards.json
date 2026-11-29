@@ -1,0 +1,388 @@
+{
+ "2025": {
+  "bt": [
+   {
+    "id": 668227,
+    "name": "Arozarena, Randy",
+    "swings_competitive": 1093,
+    "percent_swings_competitive": 0.9010717230008244,
+    "contact": 794,
+    "avg_bat_speed": 72.315898966,
+    "hard_swing_rate": 0.2973467520585544,
+    "squared_up_per_bat_contact": 0.3513853904282116,
+    "squared_up_per_swing": 0.2552607502287283,
+    "blast_per_bat_contact": 0.1851385390428211,
+    "blast_per_swing": 0.1344922232387923,
+    "swing_length": 7.443779296,
+    "swords": 20,
+    "batter_run_value": -13.71267817632998,
+    "whiffs": 299,
+    "whiff_per_swing": 0.2735590118938701,
+    "batted_ball_events": 385,
+    "batted_ball_event_per_swing": 0.3522415370539798
+   }
+  ],
+  "avg_bat_speed": [
+   72.316,
+   57,
+   268
+  ],
+  "swing_length": [
+   7.444,
+   60,
+   268
+  ],
+  "squared_up_per_swing": [
+   0.255,
+   48,
+   268
+  ],
+  "blast_per_swing": [
+   0.134,
+   73,
+   268
+  ],
+  "hard_swing_rate": [
+   0.297,
+   66,
+   268
+  ],
+  "swords": [
+   20.0,
+   66,
+   268
+  ],
+  "sp_avg_bat_speed": [
+   72.32,
+   57,
+   268
+  ],
+  "sp_swing_tilt": [
+   25.28,
+   2,
+   268
+  ],
+  "sp_attack_angle": [
+   8.67,
+   36,
+   268
+  ],
+  "sp_attack_direction": [
+   0.45,
+   69,
+   268
+  ],
+  "sp_ideal_attack_angle_rate": [
+   0.62,
+   91,
+   268
+  ],
+  "sp_avg_intercept_y_vs_plate": [
+   8.65,
+   91,
+   268
+  ],
+  "sp_avg_intercept_y_vs_batter": [
+   31.23,
+   56,
+   268
+  ],
+  "cu_pa": [
+   709.0,
+   98,
+   461
+  ],
+  "cu_k_percent": [
+   26.9,
+   75,
+   461
+  ],
+  "cu_bb_percent": [
+   9.0,
+   64,
+   461
+  ],
+  "cu_woba": [
+   0.332,
+   72,
+   461
+  ],
+  "cu_xwoba": [
+   0.327,
+   70,
+   461
+  ],
+  "cu_xba": [
+   0.227,
+   32,
+   461
+  ],
+  "cu_xslg": [
+   0.417,
+   63,
+   461
+  ],
+  "cu_barrel_batted_rate": [
+   11.5,
+   76,
+   461
+  ],
+  "cu_hard_hit_percent": [
+   50.6,
+   92,
+   461
+  ],
+  "cu_sweet_spot_percent": [
+   32.6,
+   34,
+   461
+  ],
+  "cu_z_swing_percent": [
+   62.5,
+   20,
+   461
+  ],
+  "cu_oz_swing_percent": [
+   25.3,
+   32,
+   461
+  ],
+  "cu_whiff_percent": [
+   29.7,
+   74,
+   461
+  ],
+  "cu_pull_percent": [
+   33.0,
+   15,
+   461
+  ],
+  "cu_groundballs_percent": [
+   42.6,
+   50,
+   461
+  ],
+  "cu_flyballs_percent": [
+   26.9,
+   53,
+   461
+  ],
+  "ev_avg_hit_speed": [
+   91.3,
+   81
+  ],
+  "ev_max_hit_speed": [
+   112.3,
+   64
+  ],
+  "ev_ev95percent": [
+   50.6,
+   91
+  ],
+  "ev_brl_percent": [
+   11.5,
+   73
+  ],
+  "ev_ev50": [
+   102.5,
+   80
+  ],
+  "ev_fbld": [
+   95.0,
+   73
+  ]
+ },
+ "2026": {
+  "bt": [
+   {
+    "id": 668227,
+    "name": "Arozarena, Randy",
+    "swings_competitive": 1097,
+    "percent_swings_competitive": 0.8999179655455292,
+    "contact": 828,
+    "avg_bat_speed": 70.866468997,
+    "hard_swing_rate": 0.2224247948951686,
+    "squared_up_per_bat_contact": 0.3454106280193236,
+    "squared_up_per_swing": 0.2607110300820419,
+    "blast_per_bat_contact": 0.1473429951690821,
+    "blast_per_swing": 0.1112123974475843,
+    "swing_length": 7.209332416,
+    "swords": 20,
+    "batter_run_value": -0.400981484663127,
+    "whiffs": 269,
+    "whiff_per_swing": 0.2452142206016408,
+    "batted_ball_events": 383,
+    "batted_ball_event_per_swing": 0.349134001823154
+   }
+  ],
+  "avg_bat_speed": [
+   70.866,
+   31,
+   262
+  ],
+  "swing_length": [
+   7.209,
+   38,
+   262
+  ],
+  "squared_up_per_swing": [
+   0.261,
+   60,
+   262
+  ],
+  "blast_per_swing": [
+   0.111,
+   55,
+   262
+  ],
+  "hard_swing_rate": [
+   0.222,
+   47,
+   262
+  ],
+  "swords": [
+   20.0,
+   66,
+   262
+  ],
+  "sp_avg_bat_speed": [
+   70.87,
+   31,
+   262
+  ],
+  "sp_swing_tilt": [
+   26.69,
+   6,
+   262
+  ],
+  "sp_attack_angle": [
+   7.86,
+   29,
+   262
+  ],
+  "sp_attack_direction": [
+   3.16,
+   89,
+   262
+  ],
+  "sp_ideal_attack_angle_rate": [
+   0.59,
+   84,
+   262
+  ],
+  "sp_avg_intercept_y_vs_plate": [
+   8.2,
+   90,
+   262
+  ],
+  "sp_avg_intercept_y_vs_batter": [
+   29.73,
+   36,
+   262
+  ],
+  "cu_pa": [
+   670.0,
+   94,
+   465
+  ],
+  "cu_k_percent": [
+   21.6,
+   43,
+   465
+  ],
+  "cu_bb_percent": [
+   10.1,
+   68,
+   465
+  ],
+  "cu_woba": [
+   0.379,
+   97,
+   465
+  ],
+  "cu_xwoba": [
+   0.348,
+   89,
+   465
+  ],
+  "cu_xba": [
+   0.258,
+   76,
+   465
+  ],
+  "cu_xslg": [
+   0.419,
+   71,
+   465
+  ],
+  "cu_barrel_batted_rate": [
+   8.1,
+   57,
+   465
+  ],
+  "cu_hard_hit_percent": [
+   43.5,
+   74,
+   465
+  ],
+  "cu_sweet_spot_percent": [
+   36.0,
+   71,
+   465
+  ],
+  "cu_z_swing_percent": [
+   63.3,
+   26,
+   465
+  ],
+  "cu_oz_swing_percent": [
+   30.6,
+   51,
+   465
+  ],
+  "cu_whiff_percent": [
+   26.3,
+   56,
+   465
+  ],
+  "cu_pull_percent": [
+   36.2,
+   29,
+   465
+  ],
+  "cu_groundballs_percent": [
+   48.5,
+   81,
+   465
+  ],
+  "cu_flyballs_percent": [
+   23.7,
+   31,
+   465
+  ],
+  "ev_avg_hit_speed": [
+   90.8,
+   82
+  ],
+  "ev_max_hit_speed": [
+   113.0,
+   80
+  ],
+  "ev_ev95percent": [
+   43.5,
+   71
+  ],
+  "ev_brl_percent": [
+   8.1,
+   55
+  ],
+  "ev_ev50": [
+   100.6,
+   67
+  ],
+  "ev_fbld": [
+   94.2,
+   71
+  ]
+ }
+}

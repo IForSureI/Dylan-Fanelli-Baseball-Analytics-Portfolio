@@ -1,6 +1,6 @@
 {
  "coded": "2026-11-28",
- "method": "Blind: coders saw the case list in shuffled order with no outcome and did not look up any pitcher.",
+ "method": "Label-blind: I coded from a case list in shuffled order with no outcome and did not look up any pitcher.",
  "cases": [
   {
    "case": 1,
@@ -623,7 +623,7 @@
    "delivery_change": "no",
    "viewer_call": "no",
    "confidence": "medium",
-   "summary": "Five innings with velocity steady; a liner knocked his glove off for the last out; no reaction.",
+   "summary": "Five innings with velocity steady; a liner knocked his glove off for the last out; no reaction. The full broadcast adds a 3rd-inning visit by the manager and a staff member after a comebacker; he stayed in.",
    "game_link": "https://www.mlb.com/gameday/822764"
   },
   {

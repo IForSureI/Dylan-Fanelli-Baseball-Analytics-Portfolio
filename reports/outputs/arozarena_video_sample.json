@@ -31,7 +31,8 @@
   "read_2_footdown_to_contact_ms": 150.0,
   "read_2_frames_looked_at": 99,
   "contact_point_pct_of_his_swings": 69,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 2,
@@ -65,7 +66,8 @@
   "read_2_footdown_to_contact_ms": 116.0,
   "read_2_frames_looked_at": 98,
   "contact_point_pct_of_his_swings": 39,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 35
  },
  {
   "swing": 3,
@@ -99,7 +101,8 @@
   "read_2_footdown_to_contact_ms": 200.0,
   "read_2_frames_looked_at": 92,
   "contact_point_pct_of_his_swings": 38,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 4,
@@ -133,7 +136,8 @@
   "read_2_footdown_to_contact_ms": null,
   "read_2_frames_looked_at": 96,
   "contact_point_pct_of_his_swings": 56,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 52
  },
  {
   "swing": 5,
@@ -167,7 +171,8 @@
   "read_2_footdown_to_contact_ms": 250.0,
   "read_2_frames_looked_at": 110,
   "contact_point_pct_of_his_swings": 66,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 6,
@@ -201,7 +206,8 @@
   "read_2_footdown_to_contact_ms": 133.0,
   "read_2_frames_looked_at": 104,
   "contact_point_pct_of_his_swings": 16,
-  "read": "late"
+  "read": "late",
+  "contact_point_pct_height_band": 14
  },
  {
   "swing": 7,
@@ -235,7 +241,8 @@
   "read_2_footdown_to_contact_ms": 158.0,
   "read_2_frames_looked_at": 125,
   "contact_point_pct_of_his_swings": 97,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 8,
@@ -269,7 +276,8 @@
   "read_2_footdown_to_contact_ms": 267.0,
   "read_2_frames_looked_at": 112,
   "contact_point_pct_of_his_swings": 4,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 9,
@@ -303,7 +311,8 @@
   "read_2_footdown_to_contact_ms": 216.0,
   "read_2_frames_looked_at": 118,
   "contact_point_pct_of_his_swings": 19,
-  "read": "late"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 28
  },
  {
   "swing": 10,
@@ -337,7 +346,8 @@
   "read_2_footdown_to_contact_ms": 467.0,
   "read_2_frames_looked_at": 120,
   "contact_point_pct_of_his_swings": 80,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 89
  },
  {
   "swing": 11,
@@ -371,7 +381,8 @@
   "read_2_footdown_to_contact_ms": 433.0,
   "read_2_frames_looked_at": 118,
   "contact_point_pct_of_his_swings": 13,
-  "read": "late"
+  "read": "late",
+  "contact_point_pct_height_band": 16
  },
  {
   "swing": 12,
@@ -405,7 +416,8 @@
   "read_2_footdown_to_contact_ms": 525.0,
   "read_2_frames_looked_at": 124,
   "contact_point_pct_of_his_swings": 3,
-  "read": "late"
+  "read": "late",
+  "contact_point_pct_height_band": 3
  },
  {
   "swing": 13,
@@ -439,7 +451,8 @@
   "read_2_footdown_to_contact_ms": 217.0,
   "read_2_frames_looked_at": 125,
   "contact_point_pct_of_his_swings": null,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 14,
@@ -473,7 +486,8 @@
   "read_2_footdown_to_contact_ms": 683.0,
   "read_2_frames_looked_at": 120,
   "contact_point_pct_of_his_swings": 23,
-  "read": "late"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 31
  },
  {
   "swing": 15,
@@ -507,7 +521,8 @@
   "read_2_footdown_to_contact_ms": 675.0,
   "read_2_frames_looked_at": 129,
   "contact_point_pct_of_his_swings": 59,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 56
  },
  {
   "swing": 16,
@@ -541,7 +556,8 @@
   "read_2_footdown_to_contact_ms": null,
   "read_2_frames_looked_at": 140,
   "contact_point_pct_of_his_swings": 63,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 76
  },
  {
   "swing": 17,
@@ -575,7 +591,8 @@
   "read_2_footdown_to_contact_ms": 216.0,
   "read_2_frames_looked_at": 123,
   "contact_point_pct_of_his_swings": 75,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 18,
@@ -609,7 +626,8 @@
   "read_2_footdown_to_contact_ms": 266.0,
   "read_2_frames_looked_at": 126,
   "contact_point_pct_of_his_swings": 66,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 19,
@@ -643,7 +661,8 @@
   "read_2_footdown_to_contact_ms": 158.0,
   "read_2_frames_looked_at": 127,
   "contact_point_pct_of_his_swings": 7,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 20,
@@ -677,7 +696,8 @@
   "read_2_footdown_to_contact_ms": null,
   "read_2_frames_looked_at": 135,
   "contact_point_pct_of_his_swings": 59,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 21,
@@ -711,7 +731,8 @@
   "read_2_footdown_to_contact_ms": 192.0,
   "read_2_frames_looked_at": 128,
   "contact_point_pct_of_his_swings": 72,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 22,
@@ -745,7 +766,8 @@
   "read_2_footdown_to_contact_ms": 267.0,
   "read_2_frames_looked_at": 96,
   "contact_point_pct_of_his_swings": 77,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 23,
@@ -779,7 +801,8 @@
   "read_2_footdown_to_contact_ms": 250.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 73,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 24,
@@ -813,7 +836,8 @@
   "read_2_footdown_to_contact_ms": 250.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 82,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 80
  },
  {
   "swing": 25,
@@ -847,7 +871,8 @@
   "read_2_footdown_to_contact_ms": 167.0,
   "read_2_frames_looked_at": 102,
   "contact_point_pct_of_his_swings": 19,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 26,
@@ -881,7 +906,8 @@
   "read_2_footdown_to_contact_ms": 183.0,
   "read_2_frames_looked_at": 122,
   "contact_point_pct_of_his_swings": 62,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 75
  },
  {
   "swing": 27,
@@ -915,7 +941,8 @@
   "read_2_footdown_to_contact_ms": 100.0,
   "read_2_frames_looked_at": 118,
   "contact_point_pct_of_his_swings": 36,
-  "read": "on time, mis-hit or wrong path"
+  "read": "on time, mis-hit or wrong path",
+  "contact_point_pct_height_band": 46
  },
  {
   "swing": 28,
@@ -949,7 +976,8 @@
   "read_2_footdown_to_contact_ms": 183.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 94,
-  "read": "fooled by spin or speed"
+  "read": "fooled by spin or speed",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 29,
@@ -983,7 +1011,8 @@
   "read_2_footdown_to_contact_ms": 117.0,
   "read_2_frames_looked_at": 98,
   "contact_point_pct_of_his_swings": 61,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 58
  },
  {
   "swing": 30,
@@ -1017,7 +1046,8 @@
   "read_2_footdown_to_contact_ms": 184.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 24,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 22
  },
  {
   "swing": 31,
@@ -1051,7 +1081,8 @@
   "read_2_footdown_to_contact_ms": 150.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 86,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 84
  },
  {
   "swing": 32,
@@ -1085,7 +1116,8 @@
   "read_2_footdown_to_contact_ms": 217.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 59,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 33,
@@ -1119,7 +1151,8 @@
   "read_2_footdown_to_contact_ms": 150.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 81,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 78
  },
  {
   "swing": 34,
@@ -1153,7 +1186,8 @@
   "read_2_footdown_to_contact_ms": 150.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 45,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 56
  },
  {
   "swing": 35,
@@ -1187,7 +1221,8 @@
   "read_2_footdown_to_contact_ms": 150.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": 44,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 36,
@@ -1221,7 +1256,8 @@
   "read_2_footdown_to_contact_ms": 150.0,
   "read_2_frames_looked_at": 110,
   "contact_point_pct_of_his_swings": 97,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 97
  },
  {
   "swing": 37,
@@ -1255,7 +1291,8 @@
   "read_2_footdown_to_contact_ms": 133.0,
   "read_2_frames_looked_at": 106,
   "contact_point_pct_of_his_swings": null,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": null
  },
  {
   "swing": 38,
@@ -1289,7 +1326,8 @@
   "read_2_footdown_to_contact_ms": 133.0,
   "read_2_frames_looked_at": 110,
   "contact_point_pct_of_his_swings": 40,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 36
  },
  {
   "swing": 39,
@@ -1323,7 +1361,8 @@
   "read_2_footdown_to_contact_ms": 150.0,
   "read_2_frames_looked_at": 110,
   "contact_point_pct_of_his_swings": 88,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 86
  },
  {
   "swing": 40,
@@ -1357,7 +1396,8 @@
   "read_2_footdown_to_contact_ms": 134.0,
   "read_2_frames_looked_at": 110,
   "contact_point_pct_of_his_swings": 80,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": 77
  },
  {
   "swing": 41,
@@ -1391,6 +1431,7 @@
   "read_2_footdown_to_contact_ms": 183.0,
   "read_2_frames_looked_at": 110,
   "contact_point_pct_of_his_swings": 36,
-  "read": "good swing"
+  "read": "good swing",
+  "contact_point_pct_height_band": null
  }
 ]

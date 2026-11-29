@@ -1,5 +1,5 @@
 {
- "method": "Every pitch of all 34 outings from Baseball Savant's per-pitch clips (1,555 clips, every frame stepped), read twice independently and blind; plus game-day video and posts (MLB.com, Film Room, X, team YouTube) for exits, mound visits and what was said that day. Plus game-day and next-day posts on X, Instagram and Facebook (all 34 outings).",
+ "method": "Every pitch of all 34 outings from Baseball Savant's per-pitch clips (1,555 clips, every frame stepped by script), read twice in two separate passes from a case list with no outcome label (label-blind, not outcome-blind: the first broadcast coding of these outings had been unblinded on Nov. 28); plus game-day video and posts (MLB.com, Film Room, the Stats API play log, team YouTube, X) for exits, mound visits and what was said that day, with a completion pass on 16 outings; plus game-day and next-day posts on X, Instagram and Facebook for all 34.",
  "pitches": 1555,
  "frames_stepped": 823173,
  "outings": [
@@ -41,7 +41,8 @@
      "exit": "nan"
     }
    },
-   "flagged_how": "his broadcasters discussed his diminished velocity and a possible dead arm before the game"
+   "flagged_how": "before the first pitch his broadcasters discussed his velocity in recent starts and a possible dead-arm phase",
+   "full_broadcast_note_reconciled": "The per-inning coding missed the 3rd-inning visit: a comebacker brought the manager and a staff member out and he stayed in. It doesn't change his read (already flagged in words)."
   },
   {
    "case": 10,
@@ -92,7 +93,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "Routine only: looked at glove (p3), hand to face/cap wipe (p19), short bend at waist (p17). No hand to arm. Pitch 22 had an ABS challenge (catcher and umpire in frame).",
@@ -130,7 +131,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "Hand to mouth/face after the strikeout on p8 (routine). Last pitch (13) was a hit; pitcher not shown after.",
@@ -168,7 +169,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "No arm shake, flex, grab, grimace, bending over or hand-checking seen in any after-pitch frame. Close-ups (p001, p015, p023, p026, p035, p044, p045, p071, p083, p086) show neutral face, arm raised only to call for/receive the ball.",
@@ -212,7 +213,7 @@
    "read2_discomfort": "p32 (inn2 ab13 p3, in-play out): a yellow-uniform player is on the ground near the first-base line, then the pitcher (back nameplate JUMP 61 confirmed on detail sheet) is bent over with hands toward knees and head down for about 1.5 s (f681-f771), then straightens and is seen smiling near the dugout",
    "game_day_exit": "left injured",
    "game_day_viewer_call": "maybe",
-   "game_day_said": "Kotsay (ATH mgr presser, MLB.com): he has been evaluated and has a right shoulder impingement, more clarity tomorrow; hopes it is fatigue and not injury.",
+   "game_day_said": "Kotsay (ATH manager presser, MLB.com): he has been evaluated and has a shoulder impingement, more clarity tomorrow; hopes it is fatigue and not injury. (The caption read gave 'right'; the club's own statement and the IL placement say left, his throwing shoulder.)",
    "game_day_completion_viewer_call": null,
    "game_day_read": "flagged in words that day or the next",
    "social": {
@@ -232,7 +233,8 @@
      "exit": "Title only: 'Mark Kotsay explains why Gage Jump left game early' (NBCSBA, Sep 13)"
     }
    },
-   "flagged_how": "his manager explained the early exit that night (shoulder)"
+   "flagged_how": "his manager explained the early exit that night (shoulder)",
+   "exit_note": "Left between innings after 44 pitches; nothing visible on camera."
   },
   {
    "case": 6,
@@ -283,7 +285,7 @@
    "first_pass_viewer_call": "maybe",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "No arm shake, grab, grimace or hand-checking seen. Close-ups (p002, p003, p014, p023, p033, p035, p066, p073) show him walking, rubbing ball, neutral face.",
@@ -309,7 +311,7 @@
      "exit": "Fan blog only: 'lasted only 2 2/3 innings'"
     }
    },
-   "flagged_how": "his broadcasters called his low early velocity a concern after recent starts"
+   "flagged_how": "the Texas broadcast and recap questioned his physical state ('at a minimum this guy's really tired', 'clearly something going on')"
   },
   {
    "case": 7,
@@ -322,7 +324,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "No arm shake, grab, grimace seen. p003 close-up shows glove near cap/head (looks like routine cap/hair adjustment); p012 face close-up neutral then mouth open as if talking/exhaling after a ball, no grimace.",
@@ -436,7 +438,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "unclear",
    "read1_discomfort": "no",
    "read2_discomfort": "No arm shake, no grabbing elbow/forearm/shoulder, no grimace visible, no bending over. Post-pitch walks, return throws and cap touches (p27,44,51) look routine. After the hits on p57 and p70 (runs scored) he stands still with glove raised toward his face (p70 f717), which looks like a reaction to th",
@@ -474,7 +476,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "unclear",
    "read1_discomfort": "no",
    "read2_discomfort": "p84 (inn5 ab39 pitch5, CH 82.8, foul, 2-2): right after the pitch he stands on one leg with the other knee lifted and lower leg kicked back (f216-f245) before walking back normally; looks like a frustration kick or leg shake, no hand to any body part. Elsewhere nothing: no arm shake, no hand to elbo",
@@ -482,7 +484,7 @@
    "game_day_viewer_call": "no",
    "game_day_said": "Weiss postgame: didn't think he had his best stuff but he found a way to get through 5. Broadcast: 'Perez goes 5 and it's on to the bullpen'.",
    "game_day_completion_viewer_call": "no",
-   "game_day_read": "nothing on game-day video or posts",
+   "game_day_read": "flagged in words that day or the next",
    "social": {
     "x": {
      "viewer_call": "no",
@@ -499,7 +501,8 @@
      "said_on_the_day": "Jun 5 recap: Pérez earned his 4th win (95th career), Braves 6-3 over Pirates. Jun 6 video (2:28, watched full, no captions): Pérez on the field in daylight breaking down his Friday start, relaxed and smiling",
      "exit": "nan"
     }
-   }
+   },
+   "flagged_how": "his broadcasters said his pitches were down about 2 mph early"
   },
   {
    "case": 20,
@@ -513,7 +516,7 @@
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
    "read1_delivery_change": "no",
-   "read2_delivery_change": "release",
+   "read2_delivery_change": "no",
    "read1_discomfort": "No shaking, grabbing, grimacing or bending seen after any pitch; close-ups at p8 (inn1 ab3 p3), p27 (inn2 ab15 p2), p39 (inn4 ab32 p2), p42 (inn4 ab33 p2) and p50 show him calm on the mound.",
    "read2_discomfort": "no",
    "game_day_exit": "removed mid-inning, routine",
@@ -666,7 +669,7 @@
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
    "read1_delivery_change": "no",
-   "read2_delivery_change": "release",
+   "read2_delivery_change": "no",
    "read1_discomfort": "No sign of discomfort in any clip. Longer looks at him after the pitch (p91 13-17 s standing on mound; p49, p58 replays) show relaxed posture.",
    "read2_discomfort": "no",
    "game_day_exit": "end of inning, normal",
@@ -703,7 +706,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "Face close-ups (p3, p5) neutral; walked the batter on 4 straight balls; after the last pitch (ground ball) he moves normally; no arm gesture.",
@@ -780,7 +783,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "No arm shake, grab, grimace seen in any after-pitch frame. p004 hit-by-pitch: the hurt/kneeling player is the batter, not the pitcher. p010 fielder slides at wall after catch (fielder, not pitcher).",
@@ -819,7 +822,7 @@
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
    "read1_delivery_change": "no",
-   "read2_delivery_change": "the",
+   "read2_delivery_change": "no",
    "read1_discomfort": "No sign of discomfort. Close-ups p1 (receiving ball) and p14 (12.4-14.6 s, raising glove for a new ball after a HR) show a neutral face. On p13 he comes off the mound in a fielding crouch and moves freely.",
    "read2_discomfort": "no",
    "game_day_exit": "removed mid-inning, routine",
@@ -933,7 +936,7 @@
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
    "read1_delivery_change": "no",
-   "read2_delivery_change": "release",
+   "read2_delivery_change": "no",
    "read1_discomfort": "No sign of discomfort. He walks around the mound normally between pitches. On p24 (run-scoring ball in play) he comes off the mound freely.",
    "read2_discomfort": "no",
    "game_day_exit": "left injured",
@@ -970,7 +973,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "Pitch 30 (inn2 ab17-1, foul): close-up shows him bent over at the waist, head down, ~1-2 s, then straightens; hands not visible and no touching of arm/elbow/shoulder. Seen once; every other pitch normal. Pitch 57: catcher down after ball in dirt; pitcher walks in normally.",
@@ -1047,7 +1050,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "Nothing seen on p1, p3, p4 (he walks around the mound relaxed). p2 and p5 were in play and the camera follows the ball, then shows opposing players/crowd, so he is out of frame after the follow-through",
@@ -1200,7 +1203,7 @@
    "first_pass_viewer_call": "no",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "No arm shaking, grabbing, grimace or looking at hand on any pitch. Inn 4 had a lot of balls (3 walks, several in the dirt) but he looks normal between pitches. Walked off normally after last pitch (61, strikeout).",
@@ -1208,7 +1211,7 @@
    "game_day_viewer_call": "no",
    "game_day_said": "Broadcast: Castillo 'living on the edge' with walks in the 4th; MLB.com recap: gave up 3 runs on 4 hits in 2 2/3 IP. Nothing physical mentioned.",
    "game_day_completion_viewer_call": "no",
-   "game_day_read": "nothing on game-day video or posts",
+   "game_day_read": "flagged in words that day or the next",
    "social": {
     "x": {
      "viewer_call": "no",
@@ -1225,7 +1228,8 @@
      "said_on_the_day": "nan",
      "exit": "nan"
     }
-   }
+   },
+   "flagged_how": "his broadcasters noted his velocity down from his usual 94-95 and his command off"
   },
   {
    "case": 23,
@@ -1276,7 +1280,7 @@
    "first_pass_viewer_call": "maybe",
    "every_pitch_read1_viewer_call": "no",
    "every_pitch_read2_viewer_call": "no",
-   "read1_delivery_change": "release",
+   "read1_delivery_change": "no",
    "read2_delivery_change": "no",
    "read1_discomfort": "no",
    "read2_discomfort": "Nothing seen. Right hand to cap/face at p3 (f320) and p20 (f275), which look like routine cap or face touches with the arm loose afterwards. Walks calmly after each pitch, including strikeouts p11, p17, p21",
@@ -1284,7 +1288,7 @@
    "game_day_viewer_call": "no",
    "game_day_said": "Nothing about Aleman. The injury in this game was Shawn Armstrong (calf, 8th inning); the bottom 6 injury delay was batter Jonathan Aranda.",
    "game_day_completion_viewer_call": "no",
-   "game_day_read": "flagged in words that day or the next",
+   "game_day_read": "nothing on game-day video or posts",
    "social": {
     "x": {
      "viewer_call": "nothing found",
@@ -1302,7 +1306,525 @@
      "exit": "nan"
     }
    },
-   "flagged_how": "a trainer came out after a walk; he stayed in and finished the inning"
+   "flagged_how": null,
+   "recode_note": "The first broadcast coding logged a trainer visit after a walk. The play log puts an injury delay in that half-inning; the two game-day searches tie it to a Rays batter but differ on which (Yandy Díaz, bent over at the plate after ball four, or Jonathan Aranda). Nothing that day mentions Aleman and he finished the inning, so the visit is not counted as his."
+  }
+ ],
+ "statcast_first_vs_last": {
+  "method": "first third vs last third of his fastballs in the outing; last minus first",
+  "outings": 34,
+  "by_metric": {
+   "arm_angle": {
+    "label": "arm angle (deg)",
+    "arm_il_mean": 0.791,
+    "false_alarm_mean": 0.787,
+    "diff": 0.004,
+    "p_perm": 0.997,
+    "n": [
+     17,
+     17
+    ]
+   },
+   "release_pos_z": {
+    "label": "release height (ft)",
+    "arm_il_mean": -0.005,
+    "false_alarm_mean": -0.018,
+    "diff": 0.013,
+    "p_perm": 0.633,
+    "n": [
+     17,
+     17
+    ]
+   },
+   "release_extension": {
+    "label": "extension (ft)",
+    "arm_il_mean": 0.025,
+    "false_alarm_mean": 0.036,
+    "diff": -0.012,
+    "p_perm": 0.717,
+    "n": [
+     17,
+     17
+    ]
+   },
+   "release_speed": {
+    "label": "velocity (mph)",
+    "arm_il_mean": -0.481,
+    "false_alarm_mean": -0.154,
+    "diff": -0.327,
+    "p_perm": 0.551,
+    "n": [
+     17,
+     17
+    ]
+   }
+  },
+  "per_outing": [
+   {
+    "case": 1,
+    "arm_il": true,
+    "fastballs": 36,
+    "arm_angle": 3.483,
+    "release_pos_z": 0.068,
+    "release_extension": -0.1,
+    "release_speed": 0.133
+   },
+   {
+    "case": 2,
+    "arm_il": true,
+    "fastballs": 18,
+    "arm_angle": -0.917,
+    "release_pos_z": -0.047,
+    "release_extension": 0.117,
+    "release_speed": -0.5
+   },
+   {
+    "case": 3,
+    "arm_il": true,
+    "fastballs": 16,
+    "arm_angle": -1.82,
+    "release_pos_z": -0.032,
+    "release_extension": -0.08,
+    "release_speed": -1.66
+   },
+   {
+    "case": 4,
+    "arm_il": false,
+    "fastballs": 36,
+    "arm_angle": -0.825,
+    "release_pos_z": -0.057,
+    "release_extension": 0.067,
+    "release_speed": -0.1
+   },
+   {
+    "case": 5,
+    "arm_il": false,
+    "fastballs": 12,
+    "arm_angle": 0.25,
+    "release_pos_z": -0.15,
+    "release_extension": 0.15,
+    "release_speed": 2.775
+   },
+   {
+    "case": 6,
+    "arm_il": true,
+    "fastballs": 11,
+    "arm_angle": 0.333,
+    "release_pos_z": -0.01,
+    "release_extension": 0.033,
+    "release_speed": -2.0
+   },
+   {
+    "case": 7,
+    "arm_il": true,
+    "fastballs": 12,
+    "arm_angle": 1.65,
+    "release_pos_z": 0.037,
+    "release_extension": 0.1,
+    "release_speed": -3.55
+   },
+   {
+    "case": 8,
+    "arm_il": false,
+    "fastballs": 5,
+    "arm_angle": -0.9,
+    "release_pos_z": 0.0,
+    "release_extension": 0.0,
+    "release_speed": -1.8
+   },
+   {
+    "case": 9,
+    "arm_il": true,
+    "fastballs": 39,
+    "arm_angle": 0.169,
+    "release_pos_z": -0.05,
+    "release_extension": 0.046,
+    "release_speed": 1.485
+   },
+   {
+    "case": 10,
+    "arm_il": true,
+    "fastballs": 38,
+    "arm_angle": 4.742,
+    "release_pos_z": 0.169,
+    "release_extension": 0.1,
+    "release_speed": -1.308
+   },
+   {
+    "case": 11,
+    "arm_il": false,
+    "fastballs": 7,
+    "arm_angle": 6.1,
+    "release_pos_z": 0.005,
+    "release_extension": 0.05,
+    "release_speed": 1.7
+   },
+   {
+    "case": 12,
+    "arm_il": false,
+    "fastballs": 40,
+    "arm_angle": -0.154,
+    "release_pos_z": 0.063,
+    "release_extension": -0.1,
+    "release_speed": -0.392
+   },
+   {
+    "case": 13,
+    "arm_il": false,
+    "fastballs": 3,
+    "arm_angle": -0.2,
+    "release_pos_z": -0.04,
+    "release_extension": -0.1,
+    "release_speed": 0.9
+   },
+   {
+    "case": 14,
+    "arm_il": true,
+    "fastballs": 51,
+    "arm_angle": 1.147,
+    "release_pos_z": 0.01,
+    "release_extension": 0.024,
+    "release_speed": -0.153
+   },
+   {
+    "case": 15,
+    "arm_il": true,
+    "fastballs": 8,
+    "arm_angle": 2.8,
+    "release_pos_z": -0.1,
+    "release_extension": 0.05,
+    "release_speed": 0.6
+   },
+   {
+    "case": 16,
+    "arm_il": false,
+    "fastballs": 61,
+    "arm_angle": 2.695,
+    "release_pos_z": 0.019,
+    "release_extension": 0.085,
+    "release_speed": 1.11
+   },
+   {
+    "case": 17,
+    "arm_il": false,
+    "fastballs": 9,
+    "arm_angle": -2.667,
+    "release_pos_z": -0.03,
+    "release_extension": 0.167,
+    "release_speed": 0.3
+   },
+   {
+    "case": 18,
+    "arm_il": true,
+    "fastballs": 15,
+    "arm_angle": -2.62,
+    "release_pos_z": -0.03,
+    "release_extension": -0.04,
+    "release_speed": -1.48
+   },
+   {
+    "case": 19,
+    "arm_il": true,
+    "fastballs": 36,
+    "arm_angle": 0.45,
+    "release_pos_z": -0.013,
+    "release_extension": -0.067,
+    "release_speed": -1.433
+   },
+   {
+    "case": 20,
+    "arm_il": false,
+    "fastballs": 26,
+    "arm_angle": 4.688,
+    "release_pos_z": 0.187,
+    "release_extension": 0.038,
+    "release_speed": 1.375
+   },
+   {
+    "case": 21,
+    "arm_il": false,
+    "fastballs": 11,
+    "arm_angle": 0.233,
+    "release_pos_z": -0.047,
+    "release_extension": 0.1,
+    "release_speed": -0.5
+   },
+   {
+    "case": 22,
+    "arm_il": true,
+    "fastballs": 60,
+    "arm_angle": -1.86,
+    "release_pos_z": -0.083,
+    "release_extension": 0.015,
+    "release_speed": -1.05
+   },
+   {
+    "case": 23,
+    "arm_il": false,
+    "fastballs": 26,
+    "arm_angle": 1.525,
+    "release_pos_z": 0.02,
+    "release_extension": 0.062,
+    "release_speed": -0.513
+   },
+   {
+    "case": 24,
+    "arm_il": false,
+    "fastballs": 52,
+    "arm_angle": -3.365,
+    "release_pos_z": -0.229,
+    "release_extension": 0.118,
+    "release_speed": -0.759
+   },
+   {
+    "case": 25,
+    "arm_il": false,
+    "fastballs": 4,
+    "arm_angle": 0.4,
+    "release_pos_z": -0.01,
+    "release_extension": 0.1,
+    "release_speed": 1.2
+   },
+   {
+    "case": 26,
+    "arm_il": true,
+    "fastballs": 41,
+    "arm_angle": 0.1,
+    "release_pos_z": -0.001,
+    "release_extension": -0.008,
+    "release_speed": 1.185
+   },
+   {
+    "case": 27,
+    "arm_il": true,
+    "fastballs": 16,
+    "arm_angle": 1.24,
+    "release_pos_z": 0.024,
+    "release_extension": 0.06,
+    "release_speed": 0.24
+   },
+   {
+    "case": 28,
+    "arm_il": true,
+    "fastballs": 5,
+    "arm_angle": 5.8,
+    "release_pos_z": 0.0,
+    "release_extension": 0.1,
+    "release_speed": 0.1
+   },
+   {
+    "case": 29,
+    "arm_il": true,
+    "fastballs": 1,
+    "arm_angle": 0.0,
+    "release_pos_z": 0.0,
+    "release_extension": 0.0,
+    "release_speed": 0.0
+   },
+   {
+    "case": 30,
+    "arm_il": false,
+    "fastballs": 8,
+    "arm_angle": 2.25,
+    "release_pos_z": 0.025,
+    "release_extension": 0.1,
+    "release_speed": -0.3
+   },
+   {
+    "case": 31,
+    "arm_il": false,
+    "fastballs": 6,
+    "arm_angle": 2.7,
+    "release_pos_z": 0.025,
+    "release_extension": -0.25,
+    "release_speed": -4.1
+   },
+   {
+    "case": 32,
+    "arm_il": false,
+    "fastballs": 63,
+    "arm_angle": 1.505,
+    "release_pos_z": -0.042,
+    "release_extension": 0.076,
+    "release_speed": -3.567
+   },
+   {
+    "case": 33,
+    "arm_il": true,
+    "fastballs": 18,
+    "arm_angle": -1.25,
+    "release_pos_z": -0.03,
+    "release_extension": 0.067,
+    "release_speed": 1.217
+   },
+   {
+    "case": 34,
+    "arm_il": false,
+    "fastballs": 31,
+    "arm_angle": -0.86,
+    "release_pos_z": -0.043,
+    "release_extension": -0.05,
+    "release_speed": 0.06
+   }
+  ]
+ },
+ "flagged_in_words_rule": "Flagged in words: on game day or the next day, his broadcasters, manager, club or a beat writer raised his health or his velocity or stuff as a concern, whatever explanation came with it. Visibly hurt: he left with a trainer or walked off after one came out. A trainer visit that game-day evidence ties to another player doesn't count.",
+ "summary": {
+  "per_flag": {
+   "arm_il": {
+    "visibly hurt": 4,
+    "flagged in words that day or the next": 6,
+    "nothing on game-day video or posts": 7
+   },
+   "false_alarm": {
+    "visibly hurt": 0,
+    "flagged in words that day or the next": 3,
+    "nothing on game-day video or posts": 14
+   }
+  },
+  "per_stint": {
+   "visibly hurt": 4,
+   "flagged in words that day or the next": 5,
+   "nothing on game-day video or posts": 6
+  },
+  "stints": 15,
+  "quiet_days_to_il": {
+   "values": [
+    2.0,
+    3.0,
+    6.0,
+    6.0,
+    7.0,
+    12.0,
+    13.0
+   ],
+   "median": 6.0
+  },
+  "fisher_visible_p": 0.103,
+  "fisher_quiet_p": 0.032,
+  "implied_all_flags": {
+   "false_alarms_by_role": {
+    "starter": 15,
+    "reliever": 132
+   },
+   "false_alarm_quiet_weighted": 127.2,
+   "quiet_flags": 134.2,
+   "quiet_true": 7,
+   "rate": 0.0522,
+   "wilson_lo": 0.0255,
+   "wilson_hi": 0.1039,
+   "base_rate": 0.0359,
+   "lift": 1.46,
+   "p_vs_base": 0.207
+  },
+  "implied_with_extrapolation_uncertainty": {
+   "median": 0.0582,
+   "lo": 0.0251,
+   "hi": 0.1192,
+   "p_rate_above_base": 0.883
+  },
+  "common_protocol": {
+   "arm_il": {
+    "visibly hurt": 4,
+    "flagged in words that day or the next": 5,
+    "nothing on game-day video or posts": 8
+   },
+   "quiet_rate": 0.0592,
+   "with_uncertainty": {
+    "median": 0.0658,
+    "lo": 0.0299,
+    "hi": 0.1295,
+    "p_rate_above_base": 0.942
+   }
+  },
+  "blind_reads_called_hurt": {
+   "arm_il_yes_both": 1,
+   "arm_il_any_maybe": 1,
+   "false_alarm_any_yes_or_maybe": 0
+  },
+  "clips": {
+   "pitches": 1555,
+   "usable_view": 1544,
+   "replay_or_wide": 11
+  }
+ },
+ "clips_without_pitcher_view": [
+  {
+   "case": 1,
+   "inning": 1,
+   "ab": 7,
+   "pitch": 1,
+   "note": "NOT ASSESSABLE - delivery and release covered by broadcast transition graphic (~f0-200); release frame is estimated only"
+  },
+  {
+   "case": 7,
+   "inning": 9,
+   "ab": 71,
+   "pitch": 4,
+   "note": "same from arm-cocked on; clip opens on a close-up and cuts to CF view at f175, so leg lift/foot strike not visible"
+  },
+  {
+   "case": 16,
+   "inning": 4,
+   "ab": 32,
+   "pitch": 2,
+   "note": "no CF view (whole pitch shown from behind home plate through the netting; pitcher small in background); delivery looks o"
+  },
+  {
+   "case": 17,
+   "inning": 8,
+   "ab": 80,
+   "pitch": 1,
+   "note": "release not visible: team bumper wipe covers the delivery up to ~3.3s; follow-through looks same as others"
+  },
+  {
+   "case": 20,
+   "inning": 1,
+   "ab": 2,
+   "pitch": 1,
+   "note": "no CF pitcher view; clip shows catcher close-up and wide outfield shots only"
+  },
+  {
+   "case": 20,
+   "inning": 3,
+   "ab": 22,
+   "pitch": 2,
+   "note": "only a wide outfield/infield shot; pitcher not on CF view"
+  },
+  {
+   "case": 26,
+   "inning": 1,
+   "ab": 1,
+   "pitch": 2,
+   "note": "delivery only from high camera behind mound after a team bumper; no CF close view; looks same as other deliveries"
+  },
+  {
+   "case": 26,
+   "inning": 3,
+   "ab": 20,
+   "pitch": 1,
+   "note": "no CF view; whole clip from high camera behind home plate, pitcher small; delivery looks same as others at that size"
+  },
+  {
+   "case": 27,
+   "inning": 8,
+   "ab": 56,
+   "pitch": 1,
+   "note": "delivery NOT visible: clip opens on outfield/crowd shot 0-3.0s, MLB/Tigers bumper 3.1-3.8s, CF view returns at 3.84s wit"
+  },
+  {
+   "case": 27,
+   "inning": 8,
+   "ab": 58,
+   "pitch": 9,
+   "note": "delivery to release shown only in a wide high-outfield-angle shot (0-3.17s); CF view starts at 3.17s already in follow-t"
+  },
+  {
+   "case": 34,
+   "inning": 4,
+   "ab": 23,
+   "pitch": 1,
+   "note": "NOT VISIBLE - broadcast shows a crowd/sponsor promo segment during the pitch; CF view only from ~4.5 s (after the pitch)"
   }
  ]
 }

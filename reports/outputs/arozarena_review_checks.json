@@ -1,0 +1,852 @@
+{
+ "reference": {
+  "what": "for fastballs: his 2025 and 2026 regular-season swings at four-seamers, sinkers and cutters with a Statcast contact point, pooled",
+  "n": 1303,
+  "n_by_season": {
+   "2025": 672,
+   "2026": 631
+  },
+  "late_threshold_in": 18.9,
+  "saved_pct_reproduced": 22,
+  "sample_fastballs_with_contact_point": 22
+ },
+ "late_rule": "a failed fastball swing in the deepest quarter of his fastball swings in the same height band (above 3.0 ft, or at or below it), 2025 and 2026 pooled",
+ "late_height_band": {
+  "2025": [],
+  "2026": [
+   6,
+   11,
+   12
+  ]
+ },
+ "late_pooled_no_band": {
+  "2025": [
+   14
+  ],
+  "2026": [
+   6,
+   9,
+   11,
+   12
+  ]
+ },
+ "late_own_season_no_band": {
+  "2025": [
+   14
+  ],
+  "2026": [
+   6,
+   9,
+   11,
+   12
+  ]
+ },
+ "late_threshold_in_by_band": {
+  "above_3ft": 16.3,
+  "at_or_below_3ft": 19.7
+ },
+ "height_band_n": {
+  "above_3ft": 305,
+  "at_or_below_3ft": 998
+ },
+ "agreement_all_fastballs": {
+  "read_1": {
+   "k": 17,
+   "n": 22
+  },
+  "read_2": {
+   "k": 18,
+   "n": 22
+  }
+ },
+ "agreement_failed_fastballs": {
+  "read_1": {
+   "k": 7,
+   "n": 12
+  },
+  "read_2": {
+   "k": 8,
+   "n": 12
+  }
+ },
+ "overturned_both_reads_late": [
+  9,
+  15
+ ],
+ "projection_iso_ev90": {
+  "ev90_2026": 104.4,
+  "iso_2026": 0.203,
+  "iso_2027": 0.188,
+  "p_match": 0.35
+ },
+ "projection_iso_alone": {
+  "iso_2027": 0.193,
+  "p_match": 0.4
+ },
+ "cv_error_train": {
+  "ISO": 0.0397,
+  "ISO + barrel rate": 0.039,
+  "ISO + 90th-pct EV": 0.0396,
+  "ISO + barrel rate + 90th-pct EV": 0.0392
+ },
+ "woba_pitch_level": {
+  "2025": {
+   "woba": 0.341,
+   "pa_denominator": 706,
+   "game_types_in_file": [
+    "R"
+   ],
+   "savant_leaderboard": 0.332
+  },
+  "2026": {
+   "woba": 0.389,
+   "pa_denominator": 667,
+   "game_types_in_file": [
+    "R"
+   ],
+   "savant_leaderboard": 0.379
+  }
+ },
+ "non_fastball_reference": {
+  "what": "his 2025 and 2026 regular-season swings at breaking balls and offspeed pitches with a Statcast contact point, pooled",
+  "n": 1119,
+  "reproduced": 17,
+  "of": 17
+ },
+ "high_fastball_bat_speed": {
+  "2025": {
+   "all_swings": {
+    "n": 157,
+    "mean": 69.1
+   },
+   "competitive": {
+    "n": 143,
+    "mean": 70.9
+   },
+   "two_strikes": {
+    "n": 86,
+    "mean": 68.7
+   },
+   "fewer_strikes": {
+    "n": 71,
+    "mean": 69.5
+   },
+   "season_competitive_mean": 72.3
+  },
+  "2026": {
+   "all_swings": {
+    "n": 148,
+    "mean": 64.4
+   },
+   "competitive": {
+    "n": 120,
+    "mean": 68.3
+   },
+   "two_strikes": {
+    "n": 76,
+    "mean": 64.4
+   },
+   "fewer_strikes": {
+    "n": 72,
+    "mean": 64.3
+   },
+   "season_competitive_mean": 70.9
+  }
+ },
+ "hr_clip_drops": {
+  "counts": {
+   "no center-field pitch view found": {
+    "total": 4,
+    "2025": 4
+   },
+   "pitch view found, no measurement (view under a second, or no clean shoulder rotation)": {
+    "total": 38,
+    "2026": 13,
+    "2025": 16,
+    "2024": 9
+   },
+   "batter under 110 pixels tall, not tracked": {
+    "total": 8,
+    "2026": 3,
+    "2025": 5
+   }
+  },
+  "clips": [
+   {
+    "play_id": "3216add9-1755-3ed1-9208-6179dfcc233d",
+    "season": 2025,
+    "drop_reason": "no center-field pitch view found"
+   },
+   {
+    "play_id": "e9d1468d-66a1-3dfe-a880-d549eade4923",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "2061bd50-2c6e-33a7-8515-1dc932fc1731",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "e887a468-0696-330e-a797-9ab97d522efc",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "05b78b7e-a6cc-368e-961b-ce4ad3271b68",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "2df09216-64a8-3a41-9f6b-525fc37e0d66",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "327100d4-7ce8-342f-b015-addddd0c6036",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "eb08f099-fc55-3142-ad3a-19eb4f6dd244",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "ee545233-5411-3731-8ea1-e91ae6618cac",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "d24cbb36-759e-331c-a334-28f6236bf949",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "369d7ca7-9e53-3ac0-afd9-fc56839bcb08",
+    "season": 2026,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "0f3813a6-b5f4-388a-92bd-1034b67198d2",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "d7cefdd2-213a-3f25-95e2-5d87f02fc60b",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "5ab34057-d5b8-3e53-ac6e-c0c1231a736b",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "85f9a753-5279-30ac-a459-9bf8c26d1fb2",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "ad46537c-4f16-34ed-8669-a36fa3bf9426",
+    "season": 2026,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "f82afd74-d345-3508-8b24-60f21c3daa01",
+    "season": 2025,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "aa449e20-ef30-3345-b80d-872f0942fa4b",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "628164f8-321b-335b-a754-8547dab8236e",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "f17980fe-861e-3642-87d2-e972791390ce",
+    "season": 2025,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "1dc988cf-3c42-351d-b92e-b12f5fe4d593",
+    "season": 2025,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "654beabe-8916-4b07-86b2-74a83b7e097f",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "3d0de796-21a9-3fde-95d1-b3f3a1ca6e8b",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "d1f083ec-71a1-35e9-b5e0-4a43c71b7f17",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "ca12fe54-e59e-3d2d-a90c-4e8148d83f01",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "c0811d3d-7b89-310b-981a-7f40f4e69100",
+    "season": 2025,
+    "drop_reason": null
+   },
+   {
+    "play_id": "17bd6029-b124-3859-b3c3-f3496c0ff44f",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "b85c7d59-029a-393c-b38d-84b50b02f4ab",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "9fc7564e-0bef-3fd4-9d5c-05dd6bcec6a7",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "11a98f57-568c-3676-897c-0bd6b13063df",
+    "season": 2026,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "6cb50c87-1be9-385d-b3aa-b2f5763a922a",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "2960f939-d8ef-3719-834f-2b192c37cb31",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "e257eb01-4a1a-36cd-9e4c-c775c4847eaf",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "99ca735f-2c62-46bb-b024-ff3d99ab7aa1",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "fd3d81cb-52e9-4eb5-81c0-4647fb635557",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "7dd2ff62-8435-4907-bd42-afdabd33888f",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "6792570e-30cc-3cf8-8eae-37031c149fdc",
+    "season": 2025,
+    "drop_reason": "no center-field pitch view found"
+   },
+   {
+    "play_id": "2e18fd24-5407-37c8-99ec-233a0d5cd920",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "7776d5e7-a16d-4fe0-abcb-b3d76e683d0a",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "4cddebca-c4e7-45db-a3ac-223cf951dd3f",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "ea7972b9-a045-4ba6-9dc1-9296b22d707c",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "acd239fd-c271-408f-bd03-39d3ad331532",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "8b7f2596-6b59-4d59-94ed-7020a0f16777",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "0eda6ee3-ac57-41ff-b5e1-95a1b0202eab",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "47d314fc-e732-47a7-b52e-f946fe45236f",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "e9d5d222-67d6-387a-9385-6400411a3358",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "e3b49f33-14e9-3127-a419-ec92c1329579",
+    "season": 2025,
+    "drop_reason": "no center-field pitch view found"
+   },
+   {
+    "play_id": "5668cd3a-e414-4495-a89e-4ad6abbfb77d",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "ca388738-1d93-3c7d-8fc4-c8fefe8b2734",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "520586f6-762b-3e26-aae7-bc35bc6f1e05",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "3fafaed0-6a48-38a1-9bb3-da2cf5b1e1e4",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "ac7ab4d4-3dc0-3bcd-ae78-352c38503a0c",
+    "season": 2025,
+    "drop_reason": "no center-field pitch view found"
+   },
+   {
+    "play_id": "a513dfbb-bb64-3e61-afb6-df8609094de2",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "3db8a033-4433-3858-a55b-2ff07dd6507d",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "1526c912-ef2e-3a42-a2e8-e6ee63b181d2",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "e6b98316-41f7-35f4-ab2b-e59636e36999",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "48a1570d-2a98-3cd7-8bd6-930a81ab339d",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "baa7dc6c-e0ab-3e9d-995f-02e11c7c51a2",
+    "season": 2025,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "db3aec7a-62e3-3490-a407-e41eca92c440",
+    "season": 2025,
+    "drop_reason": "batter under 110 pixels tall, not tracked"
+   },
+   {
+    "play_id": "be808a3e-c2ba-3021-916b-5373b60e12df",
+    "season": 2026,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "13d07c20-3447-3b02-9642-afe55d114ffe",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "876980bb-59ee-49cd-9ce6-f4381f1e47c9",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "07f27ef2-1d19-4da7-8cc3-c9c598eab2a0",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "219f095f-5398-4208-822e-e9385ef44b18",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "97e4251a-c7b4-4fdb-9f9d-ad2b47bc0d45",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "4de636dc-a210-4a25-96a9-cc64ec3d0e4c",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "12f79f59-d649-4edb-b81e-5fa23a0b34ca",
+    "season": 2024,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "0cbaabcf-c891-4f50-a91c-60d0692ef4ca",
+    "season": 2024,
+    "drop_reason": null
+   },
+   {
+    "play_id": "5d7cba6d-43bc-362e-9744-69a4fd711ade",
+    "season": 2025,
+    "drop_reason": null
+   },
+   {
+    "play_id": "76d254f5-00c8-3a28-99ef-0572815e47e5",
+    "season": 2025,
+    "drop_reason": "pitch view found, no measurement (view under a second, or no clean shoulder rotation)"
+   },
+   {
+    "play_id": "e3fd4fb3-a8e0-35a1-9946-a7c63585f8f3",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "fbed1b3a-ae2d-3d95-bca9-a88735c3e5d8",
+    "season": 2026,
+    "drop_reason": null
+   },
+   {
+    "play_id": "2be506df-e90b-41b6-8553-f2d2e3a8825c",
+    "season": 2024,
+    "drop_reason": null
+   }
+  ]
+ },
+ "swings": [
+  {
+   "swing": 2,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 2.31,
+   "intercept_in": 23.0,
+   "pct_pooled": 39,
+   "pct_own_season": 46,
+   "pct_height_band": 35,
+   "saved_pct": 39,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 4,
+   "season": 2026,
+   "failure": false,
+   "plate_z": 2.1,
+   "intercept_in": 26.8,
+   "pct_pooled": 56,
+   "pct_own_season": 62,
+   "pct_height_band": 52,
+   "saved_pct": 56,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 6,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 2.27,
+   "intercept_in": 15.8,
+   "pct_pooled": 16,
+   "pct_own_season": 20,
+   "pct_height_band": 14,
+   "saved_pct": 16,
+   "read_1_late": true,
+   "read_2_late": true,
+   "final_late": true
+  },
+  {
+   "swing": 9,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 3.18,
+   "intercept_in": 16.8,
+   "pct_pooled": 19,
+   "pct_own_season": 24,
+   "pct_height_band": 28,
+   "saved_pct": 19,
+   "read_1_late": true,
+   "read_2_late": true,
+   "final_late": false
+  },
+  {
+   "swing": 10,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 3.29,
+   "intercept_in": 33.2,
+   "pct_pooled": 80,
+   "pct_own_season": 83,
+   "pct_height_band": 89,
+   "saved_pct": 80,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 11,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 3.09,
+   "intercept_in": 14.0,
+   "pct_pooled": 13,
+   "pct_own_season": 17,
+   "pct_height_band": 16,
+   "saved_pct": 13,
+   "read_1_late": true,
+   "read_2_late": false,
+   "final_late": true
+  },
+  {
+   "swing": 12,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 2.98,
+   "intercept_in": 6.5,
+   "pct_pooled": 3,
+   "pct_own_season": 4,
+   "pct_height_band": 3,
+   "saved_pct": 3,
+   "read_1_late": true,
+   "read_2_late": true,
+   "final_late": true
+  },
+  {
+   "swing": 14,
+   "season": 2025,
+   "failure": true,
+   "plate_z": 3.13,
+   "intercept_in": 18.2,
+   "pct_pooled": 23,
+   "pct_own_season": 17,
+   "pct_height_band": 31,
+   "saved_pct": 23,
+   "read_1_late": true,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 15,
+   "season": 2025,
+   "failure": true,
+   "plate_z": 2.81,
+   "intercept_in": 27.6,
+   "pct_pooled": 59,
+   "pct_own_season": 54,
+   "pct_height_band": 56,
+   "saved_pct": 59,
+   "read_1_late": true,
+   "read_2_late": true,
+   "final_late": false
+  },
+  {
+   "swing": 16,
+   "season": 2025,
+   "failure": true,
+   "plate_z": 3.42,
+   "intercept_in": 28.7,
+   "pct_pooled": 63,
+   "pct_own_season": 58,
+   "pct_height_band": 76,
+   "saved_pct": 63,
+   "read_1_late": true,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 24,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 2.92,
+   "intercept_in": 34.2,
+   "pct_pooled": 82,
+   "pct_own_season": 85,
+   "pct_height_band": 80,
+   "saved_pct": 82,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 26,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 3.33,
+   "intercept_in": 28.5,
+   "pct_pooled": 62,
+   "pct_own_season": 67,
+   "pct_height_band": 75,
+   "saved_pct": 62,
+   "read_1_late": true,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 27,
+   "season": 2026,
+   "failure": true,
+   "plate_z": 3.36,
+   "intercept_in": 21.9,
+   "pct_pooled": 36,
+   "pct_own_season": 43,
+   "pct_height_band": 46,
+   "saved_pct": 36,
+   "read_1_late": false,
+   "read_2_late": true,
+   "final_late": false
+  },
+  {
+   "swing": 29,
+   "season": 2026,
+   "failure": false,
+   "plate_z": 2.48,
+   "intercept_in": 28.4,
+   "pct_pooled": 61,
+   "pct_own_season": 66,
+   "pct_height_band": 58,
+   "saved_pct": 61,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 30,
+   "season": 2026,
+   "failure": false,
+   "plate_z": 2.83,
+   "intercept_in": 18.7,
+   "pct_pooled": 24,
+   "pct_own_season": 30,
+   "pct_height_band": 22,
+   "saved_pct": 24,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 31,
+   "season": 2026,
+   "failure": false,
+   "plate_z": 2.56,
+   "intercept_in": 35.8,
+   "pct_pooled": 86,
+   "pct_own_season": 88,
+   "pct_height_band": 84,
+   "saved_pct": 86,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 33,
+   "season": 2026,
+   "failure": false,
+   "plate_z": 2.67,
+   "intercept_in": 33.3,
+   "pct_pooled": 81,
+   "pct_own_season": 84,
+   "pct_height_band": 78,
+   "saved_pct": 81,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 34,
+   "season": 2026,
+   "failure": false,
+   "plate_z": 3.24,
+   "intercept_in": 24.4,
+   "pct_pooled": 45,
+   "pct_own_season": 53,
+   "pct_height_band": 56,
+   "saved_pct": 45,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 36,
+   "season": 2025,
+   "failure": false,
+   "plate_z": 1.66,
+   "intercept_in": 43.9,
+   "pct_pooled": 97,
+   "pct_own_season": 97,
+   "pct_height_band": 97,
+   "saved_pct": 97,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 38,
+   "season": 2025,
+   "failure": false,
+   "plate_z": 1.9,
+   "intercept_in": 23.1,
+   "pct_pooled": 40,
+   "pct_own_season": 33,
+   "pct_height_band": 36,
+   "saved_pct": 40,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 39,
+   "season": 2025,
+   "failure": false,
+   "plate_z": 1.53,
+   "intercept_in": 36.5,
+   "pct_pooled": 88,
+   "pct_own_season": 86,
+   "pct_height_band": 86,
+   "saved_pct": 88,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  },
+  {
+   "swing": 40,
+   "season": 2025,
+   "failure": false,
+   "plate_z": 2.78,
+   "intercept_in": 33.0,
+   "pct_pooled": 80,
+   "pct_own_season": 77,
+   "pct_height_band": 77,
+   "saved_pct": 80,
+   "read_1_late": false,
+   "read_2_late": false,
+   "final_late": false
+  }
+ ]
+}
