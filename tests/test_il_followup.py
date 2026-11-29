@@ -95,13 +95,45 @@ def test_broadcast_sample_is_balanced_and_matches_the_table():
     assert (yes(t, "viewer_call"), yes(f, "viewer_call")) == (4, 0)
     assert (yes(t, "announcer_concern"), yes(f, "announcer_concern")) == (7, 2)
     EP = json.loads((OUT / "il-video-every-pitch-2026.json").read_text())
-    assert EP["pitches"] == 1555 and f"{EP['frames_stepped']:,} frames stepped" in REPORT
+    assert EP["pitches"] == 1555 and EP["frames_stepped"] == 823173 and "all 823,173 frames" in REPORT
+    assert len(EP["clips_without_pitcher_view"]) == 11 and EP["summary"]["clips"]["usable_view"] == 1544
+    assert "1,544 had a usable view" in REPORT and "The other 11 were replays or wide shots" in REPORT
     o = EP["outings"]
     cnt = lambda il, r: sum(1 for x in o if x["arm_il_within_14_days"] == il and x["game_day_read"] == r)  # noqa: E731
+    said, nothing = "flagged in words that day or the next", "nothing on game-day video or posts"
     assert (cnt(True, "visibly hurt"), cnt(False, "visibly hurt")) == (4, 0)
+    assert (cnt(True, said), cnt(False, said)) == (6, 3) and (cnt(True, nothing), cnt(False, nothing)) == (7, 14)
     assert "| He visibly left hurt (trainer, walked off) | 4 | 0 |" in REPORT
-    nothing = "nothing on game-day video or posts"
-    assert (cnt(True, nothing), cnt(False, nothing)) == (8, 14)
+    assert "raised out loud that day or the next | 6 | 3 |" in REPORT and "| Nothing on game-day video or posts | 7 | 14 |" in REPORT
     quiet = sorted(x["days_to_il"] for x in o if x["arm_il_within_14_days"] and x["game_day_read"] == nothing)
-    assert len(quiet) == 8 and np.median(quiet) == 6.5 and "a median 6.5 days later" in REPORT
+    assert len(quiet) == 7 and np.median(quiet) == 6.0 and "a median 6 days later (2 to 13)" in REPORT
+    # no read logged a delivery change; the only non-"no" values are second-read "unclear"s
+    vals = [x[k] for x in o for k in ("read1_delivery_change", "read2_delivery_change")]
+    assert set(vals) <= {"no", "unclear"} and vals.count("unclear") == 4 and "Four second-pass reads (four outings)" in REPORT
+    S = EP["summary"]
+    assert S["per_stint"] == {"visibly hurt": 4, said: 5, nothing: 6} and S["stints"] == 15
+    assert "4 visibly hurt, 5 raised out loud, 6 quiet" in REPORT
+    assert S["fisher_visible_p"] == 0.103 and S["fisher_quiet_p"] == 0.032
+    im = S["implied_all_flags"]
+    assert im["false_alarms_by_role"] == {"starter": 15, "reliever": 132} and round(im["quiet_flags"]) == 134
+    assert round(100 * im["rate"]) == 5 and round(100 * im["wilson_lo"]) == 3 and round(100 * im["wilson_hi"]) == 10
+    assert im["lift"] == 1.46 and im["p_vs_base"] == 0.207
+    assert "About 7 of 134 quiet flags" in REPORT and "1.5 times the 3.6% base rate" in REPORT
+    u = S["implied_with_extrapolation_uncertainty"]
+    assert (round(100 * u["median"]), round(100 * u["lo"], 1), round(100 * u["hi"])) == (6, 2.5, 12) and round(100 * u["p_rate_above_base"]) == 88
+    assert "about 6% (2.5% to 12%)" in REPORT and "about an 88% chance" in REPORT
+    cp = S["common_protocol"]
+    assert cp["arm_il"] == {"visibly hurt": 4, said: 5, nothing: 8} and "4 / 5 / 8" in REPORT
+    assert round(100 * cp["with_uncertainty"]["median"], 1) == 6.6 and "about 6.6% (3% to 13%)" in REPORT
+    b = S["blind_reads_called_hurt"]
+    assert (b["arm_il_yes_both"], b["false_alarm_any_yes_or_maybe"]) == (1, 0)
+    assert "| Called hurt on both label-blind reads of every pitch (yes, yes) | 1 | 0 |" in REPORT
+    assert "outcome-blind reads" not in REPORT and "label-blind, not outcome-blind" in REPORT
+    assert "17 pitchers" not in REPORT and "(15 pitchers)" in REPORT
+    st = EP["statcast_first_vs_last"]["by_metric"]
+    assert round(st["arm_angle"]["arm_il_mean"], 2) == 0.79 and round(st["arm_angle"]["false_alarm_mean"], 2) == 0.79
+    assert round(st["release_speed"]["arm_il_mean"], 2) == -0.48 and round(st["release_speed"]["false_alarm_mean"], 2) == -0.15
+    assert st["release_speed"]["p_perm"] == 0.551 and "| Velocity | −0.48 mph | −0.15 mph | 0.55 |" in REPORT
+    assert round(st["arm_angle"]["p_perm"], 2) == 1.0 and round(st["release_pos_z"]["p_perm"], 2) == 0.63 and round(st["release_extension"]["p_perm"], 2) == 0.72
+    assert "real, and small" not in REPORT and "look normal on TV" not in REPORT
     assert REPORT.count("mlb.com/gameday/") == 34

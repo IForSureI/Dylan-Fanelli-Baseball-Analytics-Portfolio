@@ -95,10 +95,103 @@ def test_video_sample_is_complete_and_linked():
     assert REPORT.count("sporty-videos?playId=") == 41
     fails = [x for x in v if x["read"] != "good swing"]
     by = lambda yr, r: sum(1 for x in fails if x["season"] == yr and x["read"] == r)  # noqa: E731
-    assert (by(2026, "late"), by(2026, "fooled by spin or speed"), by(2026, "on time, mis-hit or wrong path")) == (4, 7, 10)
-    assert (by(2025, "late"), by(2025, "fooled by spin or speed"), by(2025, "on time, mis-hit or wrong path")) == (1, 3, 2)
-    assert "| Late on velocity | 1 | 4 |" in REPORT
+    assert (by(2026, "late"), by(2026, "fooled by spin or speed"), by(2026, "on time, mis-hit or wrong path")) == (3, 7, 11)
+    assert (by(2025, "late"), by(2025, "fooled by spin or speed"), by(2025, "on time, mis-hit or wrong path")) == (0, 3, 3)
+    assert "| Late on a fastball, by Statcast's contact point | 0 | 3 |" in REPORT
     # two independent reads: 32 of 41 in the same category before the disagreements were settled
     same = sum(1 for x in v if x["read_1"].split(",")[0][:5] == x["read_2"].split(",")[0][:5])
     assert same == 32 and "32 of the 41" in REPORT
     assert sum(x["second_angle"] for x in v) == 5
+
+
+RC = json.loads((OUT / "arozarena_review_checks.json").read_text())
+V = {x["swing"]: x for x in json.loads((OUT / "arozarena_video_sample.json").read_text())}
+
+
+def test_late_rule_reference_and_agreement():
+    ref = RC["reference"]
+    assert ref["n"] == 1303 and "all 1,303 fastball swings in one pool, deeper than 18.9 inches" in REPORT
+    assert ref["saved_pct_reproduced"] == ref["sample_fastballs_with_contact_point"] == 22
+    band, th = RC["height_band_n"], RC["late_threshold_in_by_band"]
+    assert (band["above_3ft"], th["above_3ft"]) == (305, 16.3) and "(305 swings; deepest quarter deeper than 16.3 inches)" in REPORT
+    assert (band["at_or_below_3ft"], th["at_or_below_3ft"]) == (998, 19.7) and "(998; deeper than 19.7 inches)" in REPORT
+    # the height band is the rule; without it (pooled or per season) swings 9 and 14 would also be late
+    assert RC["late_height_band"] == {"2025": [], "2026": [6, 11, 12]}
+    assert RC["late_pooled_no_band"] == RC["late_own_season_no_band"] == {"2025": [14], "2026": [6, 9, 11, 12]}
+    assert sorted(x["swing"] for x in V.values() if x["read"] == "late") == [6, 11, 12]
+    assert all(V[s]["contact_point_pct_height_band"] < 25 and V[s]["failure"] for s in (6, 11, 12))
+    assert "All three late calls (6, 11, 12) are misses" in REPORT
+    assert RC["overturned_both_reads_late"] == [9, 15]
+    assert (V[9]["contact_point_pct_height_band"], V[15]["contact_point_pct_height_band"]) == (28, 56)
+    assert "28th and 56th percentiles of their band" in REPORT
+    assert V[30]["read"] == "good swing" and V[30]["contact_point_pct_height_band"] == 22 and "22nd percentile of its band" in REPORT
+    a, f = RC["agreement_all_fastballs"], RC["agreement_failed_fastballs"]
+    assert (a["read_1"], a["read_2"]) == ({"k": 17, "n": 22}, {"k": 18, "n": 22})
+    assert (f["read_1"], f["read_2"]) == ({"k": 7, "n": 12}, {"k": 8, "n": 12})
+    assert "matched the rule on 17 (77%) and the second on 18 (82%); on the 12 of those he missed or mis-hit, 7 and 8" in REPORT
+    nf = RC["non_fastball_reference"]
+    assert nf["n"] == 1119 and nf["reproduced"] == nf["of"] == 17 and "his 1,119 swings at those pitches" in REPORT
+
+
+def test_projection_range_includes_the_ev90_model():
+    pr = RC["projection_iso_ev90"]
+    assert pr["iso_2027"] == 0.188 and pr["p_match"] == 0.35
+    assert "| ISO + 90th-percentile exit velocity, fit on 2024 to 2025 pairs | .188 | 35% |" in REPORT
+    assert "**.169 to .188**" in REPORT and "about a 19-35% chance" in REPORT
+    b = json.loads((OUT / "bat_power_summary.json").read_text())
+    assert f"| .{round(b['cv_train']['ISO + barrel rate + 90th-pct EV'] * 1e4):04d} |" in REPORT
+
+
+def test_sample_counts_in_the_text():
+    mis = [s for s, x in V.items() if x["season"] == 2026 and x["read"] == "on time, mis-hit or wrong path"]
+    bip = [s for s in mis if V[s]["result"] not in ("foul", "swinging_strike", "strikeout")]
+    assert len(mis) == 11 and bip == [23, 24, 25, 26, 27] and "Five of the eleven 2026 mis-hit" in REPORT
+    high = [9, 10, 11, 12, 13, 24, 26, 27]
+    assert [s for s in high if V[s]["plate_z"] < 3.0] == [12, 24] and "two sit just under 3.0 ft, 12 and 24" in REPORT
+    # the second read's foot-down times on these swings are not usable, and the report says so
+    r2 = [V[s]["read_2_footdown_to_contact_ms"] for s in (10, 12, 14, 15)]
+    assert min(r2) == 467 and max(r2) == 683 and "467 to 683 ms" in REPORT
+    assert "pitch him up (fastballs above 3 ft)" in REPORT and "up and in, and" not in REPORT
+    assert "the 2026 failures were 3/7/11 of 21 (picked by group, so kinds, not frequencies; without the height band" in REPORT
+    assert "Without the height band in the late rule the tallies are 4/7/10 and 1/3/2" in REPORT
+    assert V[13]["contact_point_pct_of_his_swings"] is None and V[13]["read"] != "late" and V[13]["failure"]
+    assert "swing 13, a 2026 miss with no bat-tracking record, is on time by both reads, by eye" in REPORT
+    assert "reviewed frame by frame on MLB.TV" not in REPORT and "40 came from MLB.TV" in REPORT
+    import re
+    assert not re.search(r"\b(\d*[02-9])?[123]th\b", REPORT) and "| 3rd / 3rd |" in REPORT
+
+
+def test_high_fastball_bat_speed_splits():
+    h = RC["high_fastball_bat_speed"]
+    assert (h["2025"]["all_swings"]["mean"], h["2026"]["all_swings"]["mean"]) == (69.1, 64.4)
+    assert (h["2025"]["season_competitive_mean"], h["2026"]["season_competitive_mean"]) == (72.3, 70.9)  # Savant's
+    c = h["2025"]["competitive"], h["2026"]["competitive"]
+    assert f"| Bat speed, competitive swings | {c[0]['mean']} mph ({c[0]['n']}) | {c[1]['mean']} mph ({c[1]['n']}) | -2.6 |" in REPORT
+    assert (h["2025"]["fewer_strikes"]["mean"], h["2026"]["fewer_strikes"]["mean"]) == (69.5, 64.3)
+    assert (h["2025"]["two_strikes"]["mean"], h["2026"]["two_strikes"]["mean"]) == (68.7, 64.4)
+
+
+def test_home_run_dropouts_and_leaderboard_file():
+    c = RC["hr_clip_drops"]["counts"]
+    assert c["no center-field pitch view found"] == {"total": 4, "2025": 4}
+    assert c["batter under 110 pixels tall, not tracked"] == {"total": 8, "2025": 5, "2026": 3}
+    assert c["pitch view found, no measurement (view under a second, or no clean shoulder rotation)"] == \
+        {"total": 38, "2024": 9, "2025": 16, "2026": 13}
+    assert len(RC["hr_clip_drops"]["clips"]) == 73 and "38 had a pitch view and a big enough batter" in REPORT
+    lb = json.loads((OUT / "arozarena_savant_leaderboards.json").read_text())
+    assert lb["2026"]["cu_woba"] == [0.379, 97, 465] and lb["2025"]["cu_woba"] == [0.332, 72, 461]
+    assert lb["2025"]["swing_length"][0] == 7.444 and "| 7.44 ft | 7.21 ft | -0.23 |" in REPORT
+    for y, col in (("2025", "| .332 | 72nd |"), ("2026", "| .379 | 97th |")):
+        assert col in REPORT, y
+
+
+def test_iso_alone_and_woba_checks():
+    assert RC["projection_iso_alone"] == {"iso_2027": 0.193, "p_match": 0.4}
+    assert "| ISO alone, fit on 2024 to 2025 pairs | .193 | 40% |" in REPORT
+    cv = RC["cv_error_train"]
+    assert min(cv.values()) == 0.039 and max(cv.values()) == 0.0397 and "(.0390 to .0397) are effectively tied" in REPORT
+    w = RC["woba_pitch_level"]
+    assert (w["2025"]["savant_leaderboard"], w["2026"]["savant_leaderboard"]) == (0.332, 0.379)
+    assert w["2026"]["woba"] != 0.384 and w["2026"]["game_types_in_file"] == ["R"]   # the log's .384 isn't reproducible
+    assert "I can't reproduce those from the files I have now" in REPORT and ".389" not in REPORT
+    assert "4.7 mph slower across all swings, 2.6 on competitive ones" in REPORT
