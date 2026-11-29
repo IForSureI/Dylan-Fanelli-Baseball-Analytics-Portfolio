@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-11-29: IL early warning, every pitch of the 34 flagged outings
+**Changed**
+- **Every pitch, every frame, read twice blind:** all 1,555 pitches of the 34 outings from MLB's per-pitch clips (823,173 frames stepped), plus game-day video and posts for exits, mound visits and what was said that day. The two reads agreed on 33 of 34 outings.
+- **Finding 8 rewritten:** 4 of the 17 true flags visibly left hurt and 4 more were flagged out loud that day (8 of 17 known or suspected on game day, up from 4); 9 looked normal on every frame. No delivery change in any outing on either read. The flag's value beyond game-day video is about 6%, 1.7 times the base rate (was 8%, 2.3 times).
+- `reports/outputs/il-video-every-pitch-2026.json` holds every outing's two reads and the game-day evidence; `tests/test_il_followup.py` checks the new table.
+
 ## 2026-11-28: Arozarena breakdown, a second independent read of all 41 swings
 **Changed**
 - **Every swing read twice.** The second read used every frame of MLB's 60 fps clip of each pitch (92 to 140 frames a swing, cropped to the hitter, with foot and contact close-ups) without seeing the first. The two reads agreed on 32 of 41 (78%, kappa 0.70).
