@@ -51,6 +51,26 @@ Newest first. One entry per working session: what was built, what was decided, w
 - **Tracking over the camera on timing.** By eye, his 2025 high-fastball misses looked later than 2026's; bat tracking on 305 swings says 2026's contact point was 3 inches deeper. That gap is about 2 ms, under one frame, so the report goes with the tracking.
 - **The conclusion and the projection are unchanged:** .169 to .180 ISO for 2027, and call 6 stands.
 
+## 2026-11-29: Toronto announces Morejón and Chisholm; four prediction calls resolved; the board at 20 of 38
+**Scored: prediction log**
+- **Call 1 (Morejón above $18.0M a year) is yes; call 5 (Chisholm over $87M) is no.** The Blue Jays announced both on Nov. 29 (MLB.com, Nov. 29, 2026): Morejón five years and $115M, $23.0M a year; Chisholm one year and $18.5M with a $16M player option for 2028, $34.5M with the option at face value. I had them at 0.55 and 0.30, both on the right side. With Skubal and Rogers, 4 of 15 have resolved: Brier 0.253, at the no-skill line.
+
+**Scored: market board** (MLB Trade Rumors' signing lines, pulled Nov. 29, 2026)
+
+  | Player | Deal | AAV | My call | MLBTR | Closer | My over/under |
+  |---|---|---|---|---|---|---|
+  | Seiya Suzuki | Padres, five years, $110M | $22.0M | $33.2M | $26.25M | MLBTR | 0.80, signed below |
+  | Michael King | Padres, four years, $108M, opt-out after year two | $27.0M | $26.4M | $23.0M | mine | 0.70, signed above |
+  | Luis Arraez | Yankees, three years, $45M | $15.0M | $17.3M | $16.0M | MLBTR | 0.60, signed below |
+  | Shota Imanaga | Rangers, three years, $51M | $17.0M | $18.4M | $20.0M | mine | 0.40, signed below |
+  | Alex Vesia | Mets, three years, $39M | $13.0M | $16.2M | $13.0M | MLBTR | 0.75, at MLBTR's number (counts as not above) |
+  | Bryan Abreu | Padres, three years, $37.5M | $12.5M | $15.4M | $11.0M | MLBTR | 0.85, signed above |
+
+- **So far (20 of 38):** my average miss $3.44M against MLBTR's $2.58M; mine closer on 7 of 20; over/under Brier 0.269 (coin flip 0.250). Suzuki is my worst miss ($11.2M): the extra fifth year spread his money thinner than either of us called.
+- **Ty France** agreed with the Padres; no terms have been reported (The Athletic, Nov. 29, 2026). He is a called player, so he is scored once MLBTR's line carries terms; until then he sits in `market.TERMS_PENDING`.
+- **Correction to last night's entry:** Chisholm's second year is a player option, not a club or mutual one (MLB.com, Nov. 29, 2026). The board's two years and $34.5M stand under its rule.
+- **The bullpen memo's two targets are both gone:** Morejón to Toronto, and Abreu, the fallback, to San Diego at $12.5M a year. The memo's dated post-Dec. 1 update will say what that leaves the Rangers.
+
 ## 2026-11-28: Morejón to Toronto; two prediction calls resolve; the board at 14 of 38
 **Scored: prediction log**
 - **Call 2 (Skubal over $365M) is yes; call 3 (Rogers above $29.5M a year) is no.** The Mets made Skubal's nine years and $450M official on Nov. 25; the Cubs announced Rogers' five years and $120M ($24.0M a year) on Nov. 27 (MLB.com, Nov. 26 and Nov. 27, 2026; both figures from sources, and MLB's transactions list both signings on Nov. 25). I leaned the wrong way on both (0.40 and 0.60), so the log opens at a Brier score of 0.360 on 2 of 15 calls, worse than the 0.25 no-skill line so far.

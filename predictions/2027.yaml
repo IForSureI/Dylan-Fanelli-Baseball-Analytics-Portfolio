@@ -40,7 +40,9 @@ calls:
     options only their buyouts), from the signing club's official announcement, or MLB.com's report of the deal if
     the club gives no figure. A one-year deal, an accepted qualifying offer included, resolves no. If he has not
     signed a major league contract by April 30, 2027 (a lockout included), the call is void.
-  outcome: null
+  outcome: true
+  note: >-
+    Five years, $115M with a $15M signing bonus, $23.0M a year, announced by the Blue Jays on Nov. 29, 2026 (MLB.com, "Blue Jays continue spree, add Morejon on 5-year, $115 million deal," Nov. 29, 2026). Above $18.0M.
 
 - id: skubal-over-365m
   category: free-agent contract
@@ -116,7 +118,9 @@ calls:
     Total guaranteed money in the signing club's official announcement, or in MLB.com's report if the club gives
     no figure. Accepting a qualifying offer counts as one year and $23.15M. Unsigned by April 30, 2027 (a lockout
     included): void.
-  outcome: null
+  outcome: false
+  note: >-
+    One year and $18.5M with a $16M player option for 2028 ($1.5M buyout), announced by the Blue Jays on Nov. 29, 2026: $34.5M with the player option at face value, $20M guaranteed if he declines it (MLB.com, "Jazz, Blue Jays agree to one-year deal with player option for '28," Nov. 29, 2026; the $20M breakdown from a source). Under $87M.
 
 # ---------------------------------------------------------------- performance (breakouts and regressions)
 # wOBA calls: projection = next-season wOBA line (baseball/predictions.py, NEXT_SEASON_WOBA) on 2025 and 2026

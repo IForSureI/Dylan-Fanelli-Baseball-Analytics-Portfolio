@@ -69,33 +69,33 @@ So the edge is in one big miss, not in the typical player. MLBTR's worst miss la
 ## The board
 
 <!-- board:start -->
-**Score so far (14 of 38 signed):** AAV error mine $3.4M vs MLBTR $2.7M; mine closer on 5; over/under Brier 0.253 (a coin flip scores 0.250).
+**Score so far (20 of 38 signed):** AAV error mine $3.4M vs MLBTR $2.6M; mine closer on 7; over/under Brier 0.269 (a coin flip scores 0.250).
 
 | # | Player | MLBTR's call (Nov. 2) | MLBTR AAV | My AAV | P(beats MLBTR AAV) | WAR (5/4/3 average), age | Signed | Result |
 |---|---|---|---|---|---|---|---|---|
 | 2 | Trevor Rogers | Five years, $115MM | $23.0M | $29.0M | 0.80 | 2.8, 28 | Signed with Cubs for five years, $120MM (agreed Nov. 23, after my calls; official after physical) | $24.0M AAV; MLBTR closer |
 | 3 | Freddy Peralta | Five years, $110MM | $22.0M | $24.6M | 0.65 | 2.8, 30 | Signed with Orioles for five years, $125MM | $25.0M AAV; mine closer |
-| 4 | Seiya Suzuki | Four years, $105MM | $26.25M | $33.2M | 0.80 | 3.9, 31 |  |  |
+| 4 | Seiya Suzuki | Four years, $105MM | $26.25M | $33.2M | 0.80 | 3.9, 31 | Signed with Padres for five years, $110MM | $22.0M AAV; MLBTR closer |
 | 5 | Randy Arozarena | Four years, $100MM | $25.0M | $33.0M | 0.80 | 4.1, 31 |  |  |
-| 6 | Michael King | Four years, $92MM | $23.0M | $26.4M | 0.70 | 3.2, 31 |  |  |
+| 6 | Michael King | Four years, $92MM | $23.0M | $26.4M | 0.70 | 3.2, 31 | Signed with Padres for four years, $108MM. Includes opt-out after second year | $27.0M AAV; mine closer |
 | 8 | Adrián Morejón | Five years, $80MM | $16.0M | $24.8M | 0.95 | 1.9 (RP), 27 | Signed with Blue Jays for five years, $115MM | $23.0M AAV; mine closer |
 | 11 | Brandon Lowe | Three years, $69MM | $23.0M | $27.5M | 0.70 | 3.4, 31 |  |  |
 | 14 | Tyler Mahle | Three years, $54MM | $18.0M | $15.9M | 0.35 | 1.4, 31 | Signed with Braves for two years, $40MM | $20.0M AAV; MLBTR closer |
-| 15 | Luis Arraez | Three years, $48MM | $16.0M | $17.3M | 0.60 | 1.9, 29 |  |  |
+| 15 | Luis Arraez | Three years, $48MM | $16.0M | $17.3M | 0.60 | 1.9, 29 | Signed with Yankees for three years, $45MM | $15.0M AAV; MLBTR closer |
 | 16 | Clay Holmes | Three years, $45MM | $15.0M | $12.7M | 0.30 | 1.7, 33 |  |  |
 | 17 | Ian Happ | Three years, $45MM | $15.0M | $18.6M | 0.75 | 3.4, 31 |  |  |
 | 18 | Kevin Gausman | Two years, $44MM | $22.0M | $16.9M | 0.20 | 2.1, 35 | Signed with Tigers for one year, $25MM | $25.0M AAV; MLBTR closer |
 | 19 | Nick Martinez | Two years, $42MM | $21.0M | $20.1M | 0.45 | 3.3, 35 | Signed with White Sox for two years, $44MM | $22.0M AAV; MLBTR closer |
 | 20 | Jazz Chisholm Jr. | Two years, $40MM (with an opt-out) | $20.0M | $25.5M | 0.80 | 2.8, 28 | Signed with Blue Jays for two years, $34.5MM. Second year is an option | $17.25M AAV; MLBTR closer |
-| 21 | Shota Imanaga | Two years, $40MM | $20.0M | $18.4M | 0.40 | 2.1, 32 |  |  |
+| 21 | Shota Imanaga | Two years, $40MM | $20.0M | $18.4M | 0.40 | 2.1, 32 | Signed with Rangers for three years, $51MM | $17.0M AAV; mine closer |
 | 22 | Foster Griffin | Three years, $39MM | $13.0M | $12.5M | 0.45 | 1.4, 30 | Signed with Guardians for three years, $48MM | $16.0M AAV; MLBTR closer |
-| 23 | Ty France | Two years, $32MM | $16.0M | $16.0M | 0.50 | 2.1, 31 |  |  |
+| 23 | Ty France | Two years, $32MM | $16.0M | $16.0M | 0.50 | 2.1, 31 | Signed with Padres (agreed Nov. 29; terms not disclosed) |  |
 | 25 | Casey Mize | Two years, $28MM (opt-out) | $14.0M | $13.5M | 0.45 | 1.2, 29 |  |  |
 | 26 | Michael Soroka | Two years, $26MM (opt-out) | $13.0M | $13.6M | 0.55 | 1.3, 28 |  |  |
-| 27 | Alex Vesia | Two years, $26MM | $13.0M | $16.2M | 0.75 | 1.4 (RP), 30 |  |  |
+| 27 | Alex Vesia | Two years, $26MM | $13.0M | $16.2M | 0.75 | 1.4 (RP), 30 | Signed with Mets for three years, $39MM | $13.0M AAV; MLBTR closer |
 | 28 | Nick Pivetta | Two years, $26MM | $13.0M | $12.5M | 0.45 | 2.5, 33 |  |  |
 | 30 | David Peterson | Two years, $24MM | $12.0M | $11.2M | 0.40 | 1.2, 30 | Signed with Rockies for two years, $32MM | $16.0M AAV; MLBTR closer |
-| 32 | Bryan Abreu | Two years, $22MM (opt-out) | $11.0M | $15.4M | 0.85 | 1.7 (RP), 29 |  |  |
+| 32 | Bryan Abreu | Two years, $22MM (opt-out) | $11.0M | $15.4M | 0.85 | 1.7 (RP), 29 | Signed with Padres for three years, $37.5MM | $12.5M AAV; MLBTR closer |
 | 33 | Carson Kelly | Two years, $20MM | $10.0M | $10.5M | 0.55 | 2.1, 31 |  |  |
 | 34 | Daulton Varsho | Two years, $20MM | $10.0M | $12.2M | 0.75 | 2.4, 29 |  |  |
 | 37 | Mauricio Dubón | Two years, $18MM | $9.0M | $9.3M | 0.55 | 1.9, 31 | Signed with Braves for three years, $30MM | $10.0M AAV; mine closer |

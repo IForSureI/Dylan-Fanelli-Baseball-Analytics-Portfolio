@@ -111,6 +111,7 @@ SIGNING_NOTES = {
     "Tarik Skubal": "agreed Nov. 22; official after physical",   # MLBTR, Nov. 22, 2026; MLB.com: pending a physical
     "Trevor Rogers": "agreed Nov. 23, after my calls; official after physical",   # MLBTR, Nov. 23, 2026, 9:50 PM CT; ESPN
     "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026
+    "Ty France": "agreed Nov. 29; terms not disclosed",   # The Athletic, Nov. 29, 2026
 }
 
 
@@ -118,6 +119,7 @@ SIGNING_NOTES = {
 # MLBTR's line carries years and money; the next pull picks them up. Remove an entry once its terms are public.
 TERMS_PENDING = {
     "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026; MLBTR's line, Nov. 28: "Signed with Cubs"
+    "Ty France": "agreed Nov. 29; terms not disclosed",   # The Athletic (Will Sammon), Nov. 29, 2026; MLBTR's line, Nov. 29: "Signed with Padres"
 }
 
 

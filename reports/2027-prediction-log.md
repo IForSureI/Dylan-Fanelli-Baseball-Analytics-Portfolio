@@ -25,6 +25,7 @@ The calls, probabilities and bases below are not edited. These notes record fact
 - **Nov. 23, 2026, calls 1, 3 and 4 against my market board:** my [market board](2027-market-board.md) forecasts the same players with a different model (MLBTR's prediction moved by three-year WAR, age and role). At these calls' lines it gives 0.86 for Morejón (log: 0.55), 0.92 for Arozarena (0.65) and 0.48 for Rogers (0.60). The calls and probabilities here stay as written and are scored as written; the board is scored separately, so the two will show which forecast was better. The board explains why I still lean on this log's reliever line for buying decisions.
 - **Call 9, the changeup projection:** the whiff projection behind it was later scored on a season it never saw. It cut error 6.4% against a regressed baseline (4.9 to 8.0), a smaller edge than the 8.1% leave-one-out figure quoted when the call was made.
 - **Nov. 24, 2026, call 3 (Rogers):** he agreed with the Cubs on Nov. 23 to five years and $120M, $24.0M a year, pending a physical (MLB Trade Rumors, Nov. 23, 2026; ESPN, Nov. 23, 2026). That is under the $29.5M line, so the call will resolve no once the club announces it; I'll mark it then.
+- **Nov. 29, 2026, calls 1 and 5 resolve:** the Blue Jays announced both deals on Nov. 29. Morejón: five years and $115M with a $15M signing bonus, $23.0M a year, above my $18.0M line, so call 1 is yes (at 0.55). Chisholm: one year and $18.5M with a $16M player option for 2028, $34.5M with the option at face value (the log's rule for player options), far under my $87M line, so call 5 is no (at 0.30). Both from MLB.com, Nov. 29, 2026. Four of 15 have resolved, with a Brier score of 0.253, about the no-skill line.
 - **Nov. 28, 2026, calls 2 and 3 resolve:** the Mets made Skubal's nine-year deal official on Nov. 25 ($450M, above my $365M line: call 2 is yes, at 0.40), and the Cubs announced Rogers' five-year deal on Nov. 27 ($120M, $24.0M a year, under my $29.5M line: call 3 is no, at 0.60). Both figures are MLB.com's from sources; neither club gave one (MLB.com, Nov. 26 and Nov. 27, 2026). Both calls were wrong-side leans, so each scores 0.36 on the Brier scale.
 - **Nov. 28, 2026, call 1 (Morejón):** he agreed with the Blue Jays on Nov. 28 to five years and $115M with a $15M signing bonus, $23.0M a year (MLB.com, Nov. 28, 2026, from a source; the club has not confirmed it). That is above the $18.0M line, so the call will resolve yes once the club announces it; I'll mark it then.
 - **Nov. 24, 2026, call 8 (Peralta), a correction to the basis:** the wOBA figures in its basis came from my own sum over the pitch files. Baseball Savant, which resolves the call, has him at .323 in 2026 (not .328) and .270 in 2025 (not .277), with the same xwOBA (.302 and .289; Savant's expected-statistics leaderboard, pulled Nov. 24, 2026). The claim (.320 or lower in 2027) and its 0.60 stand as written.
@@ -33,24 +34,24 @@ The calls, probabilities and bases below are not edited. These notes record fact
 <!-- calls:start -->
 ## Score
 
-- **Brier score:** 0.360 on 2 resolved calls (no-skill line 0.25; lower is better).
-- **Skill score:** -0.44 (1 − Brier / 0.25; above 0 beats always saying 0.5).
-- **Still open:** 13. **Void:** 0.
+- **Brier score:** 0.253 on 4 resolved calls (no-skill line 0.25; lower is better).
+- **Skill score:** -0.01 (1 − Brier / 0.25; above 0 beats always saying 0.5).
+- **Still open:** 11. **Void:** 0.
 
 | Stated probability | Calls | Average stated | Came true |
 |---|---|---|---|
-| 0.20-0.40 | 1 | 0.40 | 1.00 (95% 0.21-1.00) |
-| 0.40-0.60 | 1 | 0.60 | 0.00 (95% 0.00-0.79) |
+| 0.20-0.40 | 2 | 0.35 | 0.50 (95% 0.09-0.91) |
+| 0.40-0.60 | 2 | 0.57 | 0.50 (95% 0.09-0.91) |
 
 ## The calls
 
 | # | Category | Claim | Probability | Resolves by | Outcome |
 |---|---|---|---|---|---|
-| 1 | free-agent contract | Adrián Morejón (LHP, Padres in 2026, a free agent this winter) signs a major league contract of two or more guaranteed years with an average annual value above $18.0 million. | 0.55 | 2027-04-30 | open |
+| 1 | free-agent contract | Adrián Morejón (LHP, Padres in 2026, a free agent this winter) signs a major league contract of two or more guaranteed years with an average annual value above $18.0 million. | 0.55 | 2027-04-30 | yes |
 | 2 | free-agent contract | Tarik Skubal (LHP, Dodgers since his deadline trade from Detroit, a free agent this winter) signs a contract guaranteeing more than $365 million in total. | 0.40 | 2027-04-30 | yes |
 | 3 | free-agent contract | Trevor Rogers (LHP, Orioles in 2026, a free agent this winter) signs a contract of two or more guaranteed years with an average annual value above $29.5 million. | 0.60 | 2027-04-30 | no |
 | 4 | free-agent contract | Randy Arozarena (OF, Mariners in 2026, a free agent this winter) signs a contract of two or more guaranteed years with an average annual value above $21.7 million. | 0.65 | 2027-04-30 | open |
-| 5 | free-agent contract | Jazz Chisholm Jr. (2B, Yankees in 2026, a free agent this winter) signs a contract guaranteeing more than $87 million in total. | 0.30 | 2027-04-30 | open |
+| 5 | free-agent contract | Jazz Chisholm Jr. (2B, Yankees in 2026, a free agent this winter) signs a contract guaranteeing more than $87 million in total. | 0.30 | 2027-04-30 | no |
 | 6 | performance | Randy Arozarena's 2027 wRC+ is 130 or lower (2026, Mariners: 151). | 0.70 | 2027-10-15 | open |
 | 7 | performance | Jarren Duran's 2027 wRC+ is 90 or higher (2026, Red Sox: 69). | 0.70 | 2027-10-15 | open |
 | 8 | performance | Freddy Peralta's 2027 wOBA allowed is .320 or lower (2026, Mets and Rays: .328). | 0.60 | 2027-10-15 | open |
@@ -67,6 +68,7 @@ The calls, probabilities and bases below are not edited. These notes record fact
 **1. Adrián Morejón (LHP, Padres in 2026, a free agent this winter) signs a major league contract of two or more guaranteed years with an average annual value above $18.0 million.** (0.55; `morejon-aav-18m`)
 - **Basis:** The bullpen memo (Oct. 13, updated Oct. 18) puts my walk-away at four years and $72M, $18.0M a year, and reads the reliever market line's prediction interval as his four-year price: a 47% chance it lands at or below $72M ($18.0M a year), so 53% above, rounded to 0.55. Public guesses run from a rival executive's four years and $60M ($15M a year; Pat Ragazzo, FanSided, Sept. 9) to Dennis Lin of The Athletic saying he "could attract nine-figure offers," which I read secondhand (J.P. Hoornstra, Padres On SI, Oct. 10); my number sits between them.
 - **Resolves by:** 2027-04-30. AAV (guaranteed money over guaranteed years; player options and opt-outs at face value, club and mutual options only their buyouts), from the signing club's official announcement, or MLB.com's report of the deal if the club gives no figure. A one-year deal, an accepted qualifying offer included, resolves no. If he has not signed a major league contract by April 30, 2027 (a lockout included), the call is void.
+- **Outcome:** yes. Five years, $115M with a $15M signing bonus, $23.0M a year, announced by the Blue Jays on Nov. 29, 2026 (MLB.com, "Blue Jays continue spree, add Morejon on 5-year, $115 million deal," Nov. 29, 2026). Above $18.0M.
 
 **2. Tarik Skubal (LHP, Dodgers since his deadline trade from Detroit, a free agent this winter) signs a contract guaranteeing more than $365 million in total.** (0.40; `skubal-over-365m`)
 - **Basis:** I value him at seven years and $365M, my walk-away. In Kiley McDaniel's survey of 27 industry insiders (ESPN, via TSN, Oct. 2, 2026), 11 of the 27 guesses were above $365M and the median was $350M, so 11/27 = 0.41, rounded to 0.40. I value him a little above the industry's middle guess, with the May 2026 elbow procedure (loose bodies removed) already priced in.
@@ -85,6 +87,7 @@ The calls, probabilities and bases below are not edited. These notes record fact
 **5. Jazz Chisholm Jr. (2B, Yankees in 2026, a free agent this winter) signs a contract guaranteeing more than $87 million in total.** (0.30; `chisholm-over-87m`)
 - **Basis:** I'd pay four years and $87M, which I think is at or above the market. In Mark Feinsand's Oct. 11, 2026 piece on MLB.com, an executive gave three to four years near $20M a year ($60-80M) and questioned the qualifying offer, and Feinsand raised a one-year deal; his reported ask is eight to 10 years at $35M. Judgment: a deal near the ask is the only route above $87M.
 - **Resolves by:** 2027-04-30. Total guaranteed money in the signing club's official announcement, or in MLB.com's report if the club gives no figure. Accepting a qualifying offer counts as one year and $23.15M. Unsigned by April 30, 2027 (a lockout included): void.
+- **Outcome:** no. One year and $18.5M with a $16M player option for 2028 ($1.5M buyout), announced by the Blue Jays on Nov. 29, 2026: $34.5M with the player option at face value, $20M guaranteed if he declines it (MLB.com, "Jazz, Blue Jays agree to one-year deal with player option for '28," Nov. 29, 2026; the $20M breakdown from a source). Under $87M.
 
 ### Performance calls
 

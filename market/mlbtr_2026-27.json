@@ -3,7 +3,7 @@
  "source": "https://www.mlbtraderumors.com/2026/11/2026-27-top-50-free-agents-with-predictions.html",
  "published": "2026-11-02",
  "war_source": "Baseball-Reference WAR files (war_daily_bat.txt, war_daily_pitch.txt)",
- "pulled": "2026-11-28",
+ "pulled": "2026-11-29",
  "players": [
   {
    "rank": 1,
@@ -58,7 +58,7 @@
    "name": "Seiya Suzuki",
    "pos": "OF",
    "mlbtr": "Four years, $105MM",
-   "signed": "",
+   "signed": "Signed with Padres for five years, $110MM",
    "bref_id": "suzukse01",
    "age": 31.0,
    "war": [
@@ -67,7 +67,7 @@
     3.53
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-29"
   },
   {
    "rank": 5,
@@ -90,7 +90,7 @@
    "name": "Michael King",
    "pos": "RHP",
    "mlbtr": "Four years, $92MM",
-   "signed": "",
+   "signed": "Signed with Padres for four years, $108MM. Includes opt-out after second year",
    "bref_id": "kingmi01",
    "age": 31.0,
    "war": [
@@ -99,7 +99,7 @@
     4.07
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-29"
   },
   {
    "rank": 7,
@@ -220,7 +220,7 @@
    "name": "Luis Arraez",
    "pos": "2B/1B",
    "mlbtr": "Three years, $48MM",
-   "signed": "",
+   "signed": "Signed with Yankees for three years, $45MM",
    "bref_id": "arraelu01",
    "age": 29.0,
    "war": [
@@ -229,7 +229,7 @@
     1.07
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-29"
   },
   {
    "rank": 16,
@@ -316,7 +316,7 @@
    "name": "Shota Imanaga",
    "pos": "LHP",
    "mlbtr": "Two years, $40MM",
-   "signed": "",
+   "signed": "Signed with Rangers for three years, $51MM",
    "bref_id": "imanash01",
    "age": 32.0,
    "war": [
@@ -325,7 +325,7 @@
     3.01
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-29"
   },
   {
    "rank": 22,
@@ -348,7 +348,7 @@
    "name": "Ty France",
    "pos": "1B",
    "mlbtr": "Two years, $32MM",
-   "signed": "",
+   "signed": "Signed with Padres",
    "bref_id": "francty01",
    "age": 31.0,
    "war": [
@@ -357,7 +357,7 @@
     -0.63
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-29"
   },
   {
    "rank": 24,
@@ -412,7 +412,7 @@
    "name": "Alex Vesia",
    "pos": "LHP",
    "mlbtr": "Two years, $26MM",
-   "signed": "",
+   "signed": "Signed with Mets for three years, $39MM",
    "bref_id": "vesiaal01",
    "age": 30.0,
    "war": [
@@ -421,7 +421,7 @@
     1.77
    ],
    "reliever": true,
-   "first_seen": null
+   "first_seen": "2026-11-29"
   },
   {
    "rank": 28,
@@ -492,7 +492,7 @@
    "name": "Bryan Abreu",
    "pos": "RHP",
    "mlbtr": "Two years, $22MM (opt-out)",
-   "signed": "",
+   "signed": "Signed with Padres for three years, $37.5MM",
    "bref_id": "abreubr01",
    "age": 29.0,
    "war": [
@@ -501,7 +501,7 @@
     1.76
    ],
    "reliever": true,
-   "first_seen": null
+   "first_seen": "2026-11-29"
   },
   {
    "rank": 33,
