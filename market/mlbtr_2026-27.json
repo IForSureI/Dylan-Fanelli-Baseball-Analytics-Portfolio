@@ -3,7 +3,7 @@
  "source": "https://www.mlbtraderumors.com/2026/11/2026-27-top-50-free-agents-with-predictions.html",
  "published": "2026-11-02",
  "war_source": "Baseball-Reference WAR files (war_daily_bat.txt, war_daily_pitch.txt)",
- "pulled": "2026-11-29",
+ "pulled": "2026-11-30",
  "players": [
   {
    "rank": 1,
@@ -236,7 +236,7 @@
    "name": "Clay Holmes",
    "pos": "RHP",
    "mlbtr": "Three years, $45MM",
-   "signed": "",
+   "signed": "Signed with Dodgers for two years, $34MM",
    "bref_id": "holmecl01",
    "age": 33.0,
    "war": [
@@ -245,7 +245,7 @@
     0.62
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-30"
   },
   {
    "rank": 17,
@@ -524,7 +524,7 @@
    "name": "Daulton Varsho",
    "pos": "CF",
    "mlbtr": "Two years, $20MM",
-   "signed": "",
+   "signed": "Signed with Phillies for one year, $12MM",
    "bref_id": "varshda01",
    "age": 29.0,
    "war": [
@@ -533,7 +533,7 @@
     4.83
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-30"
   },
   {
    "rank": 35,
@@ -629,7 +629,7 @@
    "name": "Paul Blackburn",
    "pos": "RHP",
    "mlbtr": "Two years, $15MM",
-   "signed": "",
+   "signed": "Signed with Yankees for two years, $12MM",
    "bref_id": "blackpa01",
    "age": 32.0,
    "war": [
@@ -638,14 +638,14 @@
     0.47
    ],
    "reliever": true,
-   "first_seen": null
+   "first_seen": "2026-11-30"
   },
   {
    "rank": 42,
    "name": "Steven Okert",
    "pos": "LHP",
    "mlbtr": "Two years, $14MM",
-   "signed": "",
+   "signed": "Signed with Twins for one year, $7MM",
    "bref_id": "okertst01",
    "age": 34.0,
    "war": [
@@ -654,7 +654,7 @@
     -0.22
    ],
    "reliever": true,
-   "first_seen": null
+   "first_seen": "2026-11-30"
   },
   {
    "rank": 43,
@@ -726,7 +726,7 @@
    "name": "Matthew Boyd",
    "pos": "LHP",
    "mlbtr": "One year, $13MM",
-   "signed": "",
+   "signed": "Signed with Rays for one year, $13MM",
    "bref_id": "boydma01",
    "age": 35.0,
    "war": [
@@ -735,7 +735,7 @@
     0.67
    ],
    "reliever": false,
-   "first_seen": null
+   "first_seen": "2026-11-30"
   },
   {
    "rank": 48,

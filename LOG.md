@@ -51,6 +51,22 @@ Newest first. One entry per working session: what was built, what was decided, w
 - **Tracking over the camera on timing.** By eye, his 2025 high-fastball misses looked later than 2026's; bat tracking on 305 swings says 2026's contact point was 3 inches deeper. That gap is about 2 ms, under one frame, so the report goes with the tracking.
 - **The conclusion and the projection are unchanged:** .169 to .180 ISO for 2027, and call 6 stands.
 
+## 2026-11-30: Five more signed; the board at 25 of 38
+**Scored: market board** (MLB Trade Rumors' signing lines, pulled Nov. 30, 2026)
+
+  | Player | Deal | AAV | My call | MLBTR | Closer | My over/under |
+  |---|---|---|---|---|---|---|
+  | Clay Holmes | Dodgers, two years, $34M | $17.0M | $12.7M | $15.0M | MLBTR | 0.30, signed above |
+  | Daulton Varsho | Phillies, one year, $12M | $12.0M | $12.2M | $10.0M | mine | 0.75, signed above |
+  | Paul Blackburn | Yankees, two years, $12M | $6.0M | $8.8M | $7.5M | MLBTR | 0.70, signed below |
+  | Steven Okert | Twins, one year, $7M | $7.0M | $7.5M | $7.0M | MLBTR | 0.60, at MLBTR's number (counts as not above) |
+  | Matthew Boyd | Rays, one year, $13M | $13.0M | $9.6M | $13.0M | MLBTR | 0.15, at MLBTR's number (counts as not above) |
+
+- **So far (25 of 38):** my average miss $3.20M against MLBTR's $2.28M; mine closer on 8 of 25; over/under Brier 0.272 (coin flip 0.250). MLBTR hit Okert and Boyd to the dollar. Ty France's terms are still unreported.
+
+**Fixed**
+- **Arozarena breakdown:** the opening line had lost its subject in the Nov. 30 edit ("Read twice frame by frame..."); it now reads "I read 41 of his swings, mostly failures, twice frame by frame...". Nothing else in the line changed.
+
 ## 2026-11-29: Toronto announces Morejón and Chisholm; four prediction calls resolved; the board at 20 of 38
 **Scored: prediction log**
 - **Call 1 (Morejón above $18.0M a year) is yes; call 5 (Chisholm over $87M) is no.** The Blue Jays announced both on Nov. 29 (MLB.com, Nov. 29, 2026): Morejón five years and $115M, $23.0M a year; Chisholm one year and $18.5M with a $16M player option for 2028, $34.5M with the option at face value. I had them at 0.55 and 0.30, both on the right side. With Skubal and Rogers, 4 of 15 have resolved: Brier 0.253, at the no-skill line.

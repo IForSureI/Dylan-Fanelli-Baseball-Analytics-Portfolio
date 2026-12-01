@@ -14,7 +14,7 @@
 - **For a club:** Price the 2024-25 hitter, pitch him up (fastballs above 3 ft), and make the high fastball the development ask. The video names the move behind each number, and I state what the camera can't show.
 <!-- /portfolio:glance -->
 
-Read twice frame by frame (the first pass on MLB.TV's archived broadcasts for 40 of them, the second on Baseball Savant's per-pitch clips), and a pitch-by-pitch split of his 2025 and 2026 seasons. Data: Statcast pitch and bat-tracking data 2024-26 via Baseball Savant (pulled Nov. 23 and Nov. 27, 2026); MLB.TV archived game broadcasts; Baseball Savant's per-pitch video clips; MLB's highlight clips of all 73 of his 2024-26 home runs (MLB Stats API content feed, 1280x720 at 59.94 frames a second).
+I read 41 of his swings, mostly failures, twice frame by frame (the first pass on MLB.TV's archived broadcasts for 40 of them, the second on Baseball Savant's per-pitch clips), and a pitch-by-pitch split of his 2025 and 2026 seasons. Data: Statcast pitch and bat-tracking data 2024-26 via Baseball Savant (pulled Nov. 23 and Nov. 27, 2026); MLB.TV archived game broadcasts; Baseball Savant's per-pitch video clips; MLB's highlight clips of all 73 of his 2024-26 home runs (MLB Stats API content feed, 1280x720 at 59.94 frames a second).
 
 **The question:** Arozarena posted a 151 wRC+ in 2026 and is one of this winter's top free agents. My [prediction log](2027-prediction-log.md) says his 2027 wRC+ will be 130 or lower (call 6, 0.70), and my [market board](2027-market-board.md) has him at $33.0M a year against MLB Trade Rumors' $25.0M. Did something change that a club should pay for?
 
