@@ -51,6 +51,14 @@ Newest first. One entry per working session: what was built, what was decided, w
 - **Tracking over the camera on timing.** By eye, his 2025 high-fastball misses looked later than 2026's; bat tracking on 305 swings says 2026's contact point was 3 inches deeper. That gap is about 2 ms, under one frame, so the report goes with the tracking.
 - **The conclusion and the projection are unchanged:** .169 to .180 ISO for 2027, and call 6 stands.
 
+## 2026-12-01: Ty France's terms; the board at 26 of 38
+**Scored: market board** (MLB Trade Rumors' signing line, pulled Dec. 1, 2026)
+- **Ty France:** Padres, six years and $45M, with a player option after each year, $7.5M a year. Under the board's rule a player option's years count as MLBTR states them. My call and MLBTR's were both $16.0M, so it is a tie and counts for neither side; my over/under was 0.50. He agreed Nov. 29, so his first-seen date stands.
+- **So far (26 of 38):** my average miss $3.41M against MLBTR's $2.52M; mine closer on 8 of 26; over/under Brier 0.271 (coin flip 0.250).
+
+**Fixed**
+- **Signing lines that cite a source:** MLBTR's France line ends with a linked source, and reading the page left a bare "(" at the end of the line. The pull now drops it (`market._signing_line`, with a test). France also comes off the list of signings awaiting terms.
+
 ## 2026-11-30: Five more signed; the board at 25 of 38
 **Scored: market board** (MLB Trade Rumors' signing lines, pulled Nov. 30, 2026)
 

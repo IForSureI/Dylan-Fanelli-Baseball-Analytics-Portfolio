@@ -69,7 +69,7 @@ So the edge is in one big miss, not in the typical player. MLBTR's worst miss la
 ## The board
 
 <!-- board:start -->
-**Score so far (25 of 38 signed):** AAV error mine $3.2M vs MLBTR $2.3M; mine closer on 8; over/under Brier 0.272 (a coin flip scores 0.250).
+**Score so far (26 of 38 signed):** AAV error mine $3.4M vs MLBTR $2.5M; mine closer on 8; over/under Brier 0.271 (a coin flip scores 0.250).
 
 | # | Player | MLBTR's call (Nov. 2) | MLBTR AAV | My AAV | P(beats MLBTR AAV) | WAR (5/4/3 average), age | Signed | Result |
 |---|---|---|---|---|---|---|---|---|
@@ -89,7 +89,7 @@ So the edge is in one big miss, not in the typical player. MLBTR's worst miss la
 | 20 | Jazz Chisholm Jr. | Two years, $40MM (with an opt-out) | $20.0M | $25.5M | 0.80 | 2.8, 28 | Signed with Blue Jays for two years, $34.5MM. Second year is an option | $17.25M AAV; MLBTR closer |
 | 21 | Shota Imanaga | Two years, $40MM | $20.0M | $18.4M | 0.40 | 2.1, 32 | Signed with Rangers for three years, $51MM | $17.0M AAV; mine closer |
 | 22 | Foster Griffin | Three years, $39MM | $13.0M | $12.5M | 0.45 | 1.4, 30 | Signed with Guardians for three years, $48MM | $16.0M AAV; MLBTR closer |
-| 23 | Ty France | Two years, $32MM | $16.0M | $16.0M | 0.50 | 2.1, 31 | Signed with Padres (agreed Nov. 29; terms not disclosed) |  |
+| 23 | Ty France | Two years, $32MM | $16.0M | $16.0M | 0.50 | 2.1, 31 | Signed with Padres for six years, $45MM. Includes “includes player option after each year & ability for team to lock him in for multiple years if he declines certain options” | $7.5M AAV; tie |
 | 25 | Casey Mize | Two years, $28MM (opt-out) | $14.0M | $13.5M | 0.45 | 1.2, 29 |  |  |
 | 26 | Michael Soroka | Two years, $26MM (opt-out) | $13.0M | $13.6M | 0.55 | 1.3, 28 |  |  |
 | 27 | Alex Vesia | Two years, $26MM | $13.0M | $16.2M | 0.75 | 1.4 (RP), 30 | Signed with Mets for three years, $39MM | $13.0M AAV; MLBTR closer |

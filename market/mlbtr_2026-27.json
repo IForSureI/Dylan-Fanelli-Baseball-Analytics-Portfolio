@@ -3,7 +3,7 @@
  "source": "https://www.mlbtraderumors.com/2026/11/2026-27-top-50-free-agents-with-predictions.html",
  "published": "2026-11-02",
  "war_source": "Baseball-Reference WAR files (war_daily_bat.txt, war_daily_pitch.txt)",
- "pulled": "2026-11-30",
+ "pulled": "2026-12-01",
  "players": [
   {
    "rank": 1,
@@ -348,7 +348,7 @@
    "name": "Ty France",
    "pos": "1B",
    "mlbtr": "Two years, $32MM",
-   "signed": "Signed with Padres",
+   "signed": "Signed with Padres for six years, $45MM. Includes “includes player option after each year & ability for team to lock him in for multiple years if he declines certain options”",
    "bref_id": "francty01",
    "age": 31.0,
    "war": [
@@ -357,7 +357,8 @@
     -0.63
    ],
    "reliever": false,
-   "first_seen": "2026-11-29"
+   "first_seen": "2026-11-29",
+   "revised": "2026-12-01"
   },
   {
    "rank": 24,

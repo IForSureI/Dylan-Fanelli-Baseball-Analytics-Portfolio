@@ -111,7 +111,6 @@ SIGNING_NOTES = {
     "Tarik Skubal": "agreed Nov. 22; official after physical",   # MLBTR, Nov. 22, 2026; MLB.com: pending a physical
     "Trevor Rogers": "agreed Nov. 23, after my calls; official after physical",   # MLBTR, Nov. 23, 2026, 9:50 PM CT; ESPN
     "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026
-    "Ty France": "agreed Nov. 29; terms not disclosed",   # The Athletic, Nov. 29, 2026
 }
 
 
@@ -119,7 +118,6 @@ SIGNING_NOTES = {
 # MLBTR's line carries years and money; the next pull picks them up. Remove an entry once its terms are public.
 TERMS_PENDING = {
     "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026; MLBTR's line, Nov. 28: "Signed with Cubs"
-    "Ty France": "agreed Nov. 29; terms not disclosed",   # The Athletic (Will Sammon), Nov. 29, 2026; MLBTR's line, Nov. 29: "Signed with Padres"
 }
 
 
@@ -144,6 +142,12 @@ def actual_terms(text: str, qo: float) -> tuple[int | None, float | None]:
     return terms(text)
 
 
+def _signing_line(line: str) -> str:
+    """A signing line as MLBTR prints it, without the opening parenthesis of a source link the tag split cut off
+    ('... certain options" (' + '<a>per Kevin Acee</a>)' leaves a bare '(' at the end of the line)."""
+    return re.sub(r"\s*\(\s*$", "", line.strip())
+
+
 def parse_list(page: str, season: int) -> list[dict]:
     """The 50 entries of an MLBTR top-50 page: rank, name, position, MLBTR's call, the signing line if any,
     and the Baseball-Reference id where the entry links one."""
@@ -162,7 +166,7 @@ def parse_list(page: str, season: int) -> list[dict]:
         seen.add(rank)
         signed = re.search(r"(?im)^\s*((?:Signed|Re-signed|Accepted|Agreed)[^\n]*)", m.group(5))
         rows.append(dict(rank=rank, name=m.group(2).strip(), pos=m.group(3).strip(), mlbtr=m.group(4).strip(),
-                         signed=signed.group(1).strip() if signed else "", bref_id=links.get(rank)))
+                         signed=_signing_line(signed.group(1)) if signed else "", bref_id=links.get(rank)))
     if len(rows) != 50:
         raise ValueError(f"{season}: parsed {len(rows)} entries, expected 50")
     return [dict(r, season=season, published=published) for r in sorted(rows, key=lambda r: r["rank"])]

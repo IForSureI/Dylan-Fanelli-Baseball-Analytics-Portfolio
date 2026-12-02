@@ -79,6 +79,12 @@ def test_scoring_rules_edge_cases():
     assert r["n"] == 1 and r["ties"] == 1 and r["closer"] == 0 and r["mlbtr_closer"] == 0 and r["brier"] == 0.25
 
 
+def test_signing_line_drops_a_cut_source_link():
+    assert mk._signing_line('Signed with Padres for six years, $45MM. Includes options (') == "Signed with Padres for six years, $45MM. Includes options"
+    assert mk._signing_line("Signed with Mets for three years, $39MM") == "Signed with Mets for three years, $39MM"
+    assert mk._signing_line("Signed with Mets (opt-out after 2027)") == "Signed with Mets (opt-out after 2027)"
+
+
 def test_every_signed_line_parses():
     assert mk.unparsed(mk.load(2026)["players"]) == []
     assert mk.unparsed([dict(name="X", signed="Signed with Mets for an undisclosed deal")]) == ["X"]
