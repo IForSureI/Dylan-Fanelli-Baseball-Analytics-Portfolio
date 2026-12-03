@@ -110,14 +110,14 @@ def signed_club(text: str) -> str | None:
 SIGNING_NOTES = {
     "Tarik Skubal": "agreed Nov. 22; official after physical",   # MLBTR, Nov. 22, 2026; MLB.com: pending a physical
     "Trevor Rogers": "agreed Nov. 23, after my calls; official after physical",   # MLBTR, Nov. 23, 2026, 9:50 PM CT; ESPN
-    "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026
+    "Hiromi Itoh": "agreed Nov. 27; terms reported Dec. 2",   # ESPN, Nov. 27, 2026; MLBTR's line, Dec. 2, 2026
 }
 
 
 # Signing lines checked by hand whose terms no reputable source has reported yet. Each stays unscored until
 # MLBTR's line carries years and money; the next pull picks them up. Remove an entry once its terms are public.
-TERMS_PENDING = {
-    "Hiromi Itoh": "agreed Nov. 27; terms not disclosed",   # ESPN, Nov. 27, 2026; MLBTR's line, Nov. 28: "Signed with Cubs"
+TERMS_PENDING: dict[str, str] = {
+    # Hiromi Itoh was here from Nov. 28 until MLBTR's line carried his terms on Dec. 2 (one year, $8MM).
 }
 
 

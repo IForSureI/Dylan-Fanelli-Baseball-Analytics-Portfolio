@@ -85,10 +85,11 @@ def test_signing_line_drops_a_cut_source_link():
     assert mk._signing_line("Signed with Mets (opt-out after 2027)") == "Signed with Mets (opt-out after 2027)"
 
 
-def test_every_signed_line_parses():
+def test_every_signed_line_parses(monkeypatch):
     assert mk.unparsed(mk.load(2026)["players"]) == []
     assert mk.unparsed([dict(name="X", signed="Signed with Mets for an undisclosed deal")]) == ["X"]
     # a hand-checked line with terms still unreported is left out, and only while it lacks terms
+    monkeypatch.setitem(mk.TERMS_PENDING, "Hiromi Itoh", "agreed Nov. 27; terms not disclosed")
     assert mk.unparsed([dict(name="Hiromi Itoh", signed="Signed with Cubs")]) == []
     assert mk.unparsed([dict(name="Hiromi Itoh", signed="Signed with Cubs for an undisclosed deal")]) == []
     assert mk.unparsed([dict(name="Y", signed="Signed with Cubs")]) == ["Y"]

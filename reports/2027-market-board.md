@@ -69,7 +69,7 @@ So the edge is in one big miss, not in the typical player. MLBTR's worst miss la
 ## The board
 
 <!-- board:start -->
-**Score so far (26 of 38 signed):** AAV error mine $3.4M vs MLBTR $2.5M; mine closer on 8; over/under Brier 0.271 (a coin flip scores 0.250).
+**Score so far (28 of 38 signed):** AAV error mine $3.4M vs MLBTR $2.6M; mine closer on 10; over/under Brier 0.266 (a coin flip scores 0.250).
 
 | # | Player | MLBTR's call (Nov. 2) | MLBTR AAV | My AAV | P(beats MLBTR AAV) | WAR (5/4/3 average), age | Signed | Result |
 |---|---|---|---|---|---|---|---|---|
@@ -91,9 +91,9 @@ So the edge is in one big miss, not in the typical player. MLBTR's worst miss la
 | 22 | Foster Griffin | Three years, $39MM | $13.0M | $12.5M | 0.45 | 1.4, 30 | Signed with Guardians for three years, $48MM | $16.0M AAV; MLBTR closer |
 | 23 | Ty France | Two years, $32MM | $16.0M | $16.0M | 0.50 | 2.1, 31 | Signed with Padres for six years, $45MM. Includes “includes player option after each year & ability for team to lock him in for multiple years if he declines certain options” | $7.5M AAV; tie |
 | 25 | Casey Mize | Two years, $28MM (opt-out) | $14.0M | $13.5M | 0.45 | 1.2, 29 |  |  |
-| 26 | Michael Soroka | Two years, $26MM (opt-out) | $13.0M | $13.6M | 0.55 | 1.3, 28 |  |  |
+| 26 | Michael Soroka | Two years, $26MM (opt-out) | $13.0M | $13.6M | 0.55 | 1.3, 28 | Signed with Brewers for one year, $16.5MM | $16.5M AAV; mine closer |
 | 27 | Alex Vesia | Two years, $26MM | $13.0M | $16.2M | 0.75 | 1.4 (RP), 30 | Signed with Mets for three years, $39MM | $13.0M AAV; MLBTR closer |
-| 28 | Nick Pivetta | Two years, $26MM | $13.0M | $12.5M | 0.45 | 2.5, 33 |  |  |
+| 28 | Nick Pivetta | Two years, $26MM | $13.0M | $12.5M | 0.45 | 2.5, 33 | Signed with Nationals for one year, $10MM | $10.0M AAV; mine closer |
 | 30 | David Peterson | Two years, $24MM | $12.0M | $11.2M | 0.40 | 1.2, 30 | Signed with Rockies for two years, $32MM | $16.0M AAV; MLBTR closer |
 | 32 | Bryan Abreu | Two years, $22MM (opt-out) | $11.0M | $15.4M | 0.85 | 1.7 (RP), 29 | Signed with Padres for three years, $37.5MM | $12.5M AAV; MLBTR closer |
 | 33 | Carson Kelly | Two years, $20MM | $10.0M | $10.5M | 0.55 | 2.1, 31 |  |  |
@@ -124,7 +124,7 @@ No call from me (signed before Nov. 23, or no MLB record):
 - 29. Evan Phillips: signed before the board; Signed with Braves for three years, $35MM.
 - 31. Jake Bauers: signed before the board; Signed with Red Sox for four years, $58MM.
 - 35. Emilio Pagán: signed before the board; Signed with Tigers for one year, $11.5MM.
-- 36. Hiromi Itoh: no MLB record; Signed with Cubs (agreed Nov. 27; terms not disclosed).
+- 36. Hiromi Itoh: no MLB record; Signed with Cubs for one year, $8MM (agreed Nov. 27; terms reported Dec. 2).
 - 45. Jonathan Loáisiga: signed before the board; Signed with Yankees for two years, $19MM.
 <!-- board:end -->
 

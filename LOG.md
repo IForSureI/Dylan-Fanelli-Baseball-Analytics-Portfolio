@@ -2,6 +2,11 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-02 (later): market board, Soroka and Pivetta signed (28 of 38)
+**Changed**
+- **New signings before the lockout:** Michael Soroka with the Brewers (one year, $16.5M) and Nick Pivetta with the Nationals (one year, $10M). My call was closer on both. Hiromi Itoh's line now carries terms (Cubs, one year, $8M), so he is off the terms-pending list. He was never a call, because he has no MLB record.
+- **Score (28 of 38):** my average AAV miss is $3.36M against MLBTR's $2.57M, mine is closer on 10, and the over/under Brier is 0.266. The packet's board is rebuilt; its labs are unchanged.
+
 ## 2026-12-02: the Dec. 1 deadline, written into the pieces that ran up to it
 **Changed**
 - **Outcome sections (as of Dec. 2):** the Skenes memo, and the Smith and Varland arbitration briefs. The agreement expired Dec. 1 and MLB locked out the players Dec. 2. No Skenes extension was signed. Smith and Varland were tendered and are unsettled, and arbitration is on hold. Varland qualified as a Super Two at the 2.133 cutoff. Nothing above the new sections was edited.
