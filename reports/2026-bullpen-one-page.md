@@ -28,6 +28,8 @@
 
 **The ask.** Approve the offer, the walk-away and the medical review now that he has declined the offer, and aim to sign before the labor agreement expires on Dec. 1. A lockout is expected on Dec. 2 and would stop free-agent talks.
 
+**Update, Dec. 2, 2026.** The agreement expired with no deal and MLB locked out the players at 12:01 a.m. ET Dec. 2 (MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026). Morejón signed with Toronto on Nov. 29 for five years and $115M, and Abreu with San Diego on Nov. 30 for three years and $37.5M, both before the deadline (MLB Stats API transactions, read Dec. 3, 2026; terms from MLB Trade Rumors' free-agent tracker, read Dec. 1, 2026). Both deals are above my walk-aways, so the ask above is closed. The rest is left as written.
+
 <!-- portfolio:footer -->
 ---
 <sub>[← Portfolio](../README.md) &nbsp;|&nbsp; Part of: [Bullpen memo](2026-bullpen-acquisition-memo.md)</sub>

@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-02: the Dec. 1 deadline, written into the pieces that ran up to it
+**Changed**
+- **Outcome sections (as of Dec. 2):** the Skenes memo, and the Smith and Varland arbitration briefs. The agreement expired Dec. 1 and MLB locked out the players Dec. 2. No Skenes extension was signed. Smith and Varland were tendered and are unsettled, and arbitration is on hold. Varland qualified as a Super Two at the 2.133 cutoff. Nothing above the new sections was edited.
+- **Skubal's $50M AAV is the new pitcher record,** so the Skenes memo's believability check now reads 8-28% above the record, not 25-50%. The band doesn't move.
+- **Dated notes on the pages written toward Dec. 1:** README rows, the bullpen memo and the one-page, Morejón's report, Torres' evaluation and the draft memo. Morejón signed with Toronto (5 years, $115M, Nov. 29), Abreu with San Diego (3 years, $37.5M, Nov. 30) and Torres with Philadelphia (1 year, $12M, Dec. 1), all before the lockout.
+
 ## 2026-11-29 (later): both video studies through three outside review passes before sending
 **Changed**
 - **IL early warning, finding 8:** one rule for "raised out loud" (health or velocity raised by broadcasters, manager, club or a beat writer, that day or the next), applied to all 34. Castillo and Pérez (June 5) moved in, Aleman's trainer visit moved out (game-day evidence ties it to a batter). The split is now 4 visibly hurt, 6 raised out loud, 7 quiet against 0, 3 and 14; per stint 4, 5 and 6 of 15.

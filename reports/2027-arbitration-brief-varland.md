@@ -282,6 +282,16 @@ uv run pytest tests/test_arbitration_varland.py   # the Varland case checked by 
    - **The comp set.** On the recent market alone the walk point rises to $3.89M, above the midpoint, and I'd settle near $3.85M.
    - **The official Super Two cutoff.** If it came in above 2.163, he wouldn't be eligible at all.
 
+## Outcome (as of Dec. 2, 2026)
+Everything above was written Oct. 20 and is left as written. This is what happened.
+- **He's a Super Two.** The cutoff was set at 2.133 years of service (MLB Trade Rumors, Anthony Franco, Oct. 28, 2026, reporting ESPN's Kiley McDaniel). That's below the 2.163 above which question 8 said he wouldn't be eligible. ESPN listed him among the Super Two eligibles (ESPN, Nov. 5, 2026).
+- **Tendered.** Toronto's only non-tender at the Nov. 20 deadline was Davis Schneider, so Varland was tendered (MLB.com, "Non-tendered MLB free agents 2026-2027," Nov. 21, 2026).
+- **No settlement.** No agreement was reported through Dec. 2, and the MLB Stats API shows no transaction for him (MLB Stats API transactions, read Dec. 3, 2026).
+- **No new agreement.** The 2022-26 agreement expired at 11:59 p.m. ET on Dec. 1 with no new deal, and MLB locked out the players at 12:01 a.m. ET on Dec. 2, with no further meetings planned (MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026).
+- **The arbitration calendar is frozen.** During the lockout clubs can't sign major-league free agents, negotiate extensions, trade 40-man players, or talk with players; salary arbitration hearings and the major-league Rule 5 Draft are on hold (MLB.com (Anthony Castrovince), "FAQ on CBA negotiations between MLB and MLBPA," Dec. 2, 2026). No settlement can happen during the lockout, and no exchange date is set (ESPN, Nov. 5, 2026).
+- **One proposal that touches settling:** MLB's framework gives players who settle without a hearing a 5% bonus, centrally funded (MLB.com (Anthony Castrovince), "FAQ on CBA negotiations between MLB and MLBPA," Dec. 2, 2026). If it's adopted as proposed, a settlement at $3.7-3.8M would pay him about $3.89-3.99M without changing the club's cost (my inference).
+- **What it means for the recommendation:** file at $3.65M, settle at $3.7-3.8M, try the case above $3.8M. All of it stands. Question 7's free-agency point holds whatever happens to the 2027 calendar. The settlement just waits for the lockout to end.
+
 ---
 © 2026 Dylan Fanelli. All rights reserved. See [LICENSE](../LICENSE).
 

@@ -33,6 +33,7 @@
 - **Walk away** above $17M a year or at any third guaranteed year.
 - **Value:** 1.50 WAR projected for 2027, worth $29.6M over two years at one price of a win; $25.0-34.2M with fielding two runs either side of his Statcast level.
 - **Timing:** the agreement expires Dec. 1 and a lockout would freeze signings, so the offer goes in November.
+  - **Update, Dec. 2, 2026:** Torres signed with Philadelphia for one year and $12M; the Phillies announced it Dec. 1, before the deadline (MLB Trade Rumors, Anthony Franco, Dec. 1, 2026). That's one year, under the two years and $28-32M I'd have offered. The agreement expired Dec. 1 and MLB locked out the players Dec. 2 (MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026). The evaluation is left as written.
 - **Role:** an average regular at second base (50) if the bat speed comes back; a bat-first part-time second baseman and DH (45) if it doesn't. OFP 50. Risk: moderate to high, all of it health and bat speed.
 
 **What the model found about swing decisions (league study).**

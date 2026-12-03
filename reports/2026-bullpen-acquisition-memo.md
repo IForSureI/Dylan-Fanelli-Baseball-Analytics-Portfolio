@@ -25,6 +25,12 @@
 
 ## Decision summary
 
+**Update, Dec. 2, 2026: the deadline passed and both targets signed elsewhere.**
+- **The facts:** Morejón signed with Toronto on Nov. 29 for five years and $115M, and Abreu with San Diego on Nov. 30 for three years and $37.5M, both before the deadline (MLB Stats API transactions, read Dec. 3, 2026; terms from MLB Trade Rumors' free-agent tracker, read Dec. 1, 2026). The 2022-26 agreement expired at 11:59 p.m. ET on Dec. 1 with no new deal, and MLB locked out the players at 12:01 a.m. ET on Dec. 2, with no further meetings planned (MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026).
+- **Against the bid:** both deals are above my walk-aways. Morejón's $23M a year is well over $16.0M a year for four years ($64M), and Abreu's three guaranteed years are over the two-year, $25M ceiling. Under this memo's own rule the Rangers let both go.
+- **What's left:** Fairbanks wasn't checked here. The rest of the market waits on a new agreement, because free-agent signings are frozen (MLB.com (Anthony Castrovince), "FAQ on CBA negotiations between MLB and MLBPA," Dec. 2, 2026).
+- **What didn't change:** the grades, projections, market line and prices below. They're left as written.
+
 **Update, Nov. 24, 2026: I had the pick overvalued, so the walk-away is $64M, not $60M.**
 - **The error:** the house pick values came from a column of my draft table that floors each season's value at zero. A bust season can't go below zero there, so the table runs high. The unfloored column (`market_all`, every draft weighted equally) puts pick 55 at about $6.7M after its 2026 slot, not $10.1M.
 - **The new cost:** the pick and $0.5M of pool are worth about $7.2M in present value, not $10.6M. That takes $2.06M a year off the $18.1M walk-away, so **the walk-away with the QO is about $16.0M a year: four years, $64M.** The opening offer stays at $60M.
@@ -33,7 +39,7 @@
 
 **Update, Nov. 18, 2026: Morejón declined the qualifying offer.**
 - **The facts:** he turned down the Padres' one-year, $23.15M qualifying offer on Nov. 17 and is a free agent (MLB.com, AJ Cassavell, Nov. 17, 2026; NBC Sports, Nov. 17, 2026). The Padres get a pick after the fourth round of the 2027 draft if he signs elsewhere (MLB.com, Nov. 17, 2026).
-- **What it does to the bid:** nothing new. The Nov. 14 numbers below already assumed he'd have the offer attached: four years, $60M, and no higher. The "if he accepts" branch is off; the bid is live until the agreement expires Dec. 1.
+- **What it does to the bid:** nothing new. The Nov. 14 numbers below already assumed he'd have the offer attached: four years, $60M, and no higher. The "if he accepts" branch is off; the bid is live until the agreement expires Dec. 1. *(Dec. 2, 2026: he signed with Toronto Nov. 29, before the deadline; see the Dec. 2 update above.)*
 
 **Update, Nov. 14, 2026: Morejón has a qualifying offer, so the walk-away is $60M.**
 - **The facts:** the Padres made Morejón a $23.15M qualifying offer on Nov. 2, one of eight in the league (AP, Nov. 2, 2026). He has until 4 p.m. ET on Nov. 17 to accept (CBS Sports, Nov. 2, 2026). No decision was reported as of Nov. 14.
@@ -91,7 +97,7 @@
 - **A club decision that 2027 wins near the wild-card line are worth more than the market rate:** raise the walk-away. At $80M we'd land him about 62% of the time, at a market-rate cost of about $6.6M in present value.
 - **A club medical review of any of them** (not public, not in this memo).
 
-**Ask.** Approve the offer and the walk-away now that he has declined the qualifying offer (Nov. 17). Before that, the ask was ahead of his Nov. 17 decision (the first version asked for approval by the qualifying-offer deadline, which passed Nov. 2). Sign before the agreement expires December 1 at 11:59 p.m. ET. A lockout is expected to start Dec. 2 (MLB Trade Rumors, Nov. 12, 2026).
+**Ask.** Approve the offer and the walk-away now that he has declined the qualifying offer (Nov. 17). Before that, the ask was ahead of his Nov. 17 decision (the first version asked for approval by the qualifying-offer deadline, which passed Nov. 2). Sign before the agreement expires December 1 at 11:59 p.m. ET. A lockout is expected to start Dec. 2 (MLB Trade Rumors, Nov. 12, 2026). *Dec. 2, 2026: it did, at 12:01 a.m. ET; Morejón (Toronto, Nov. 29) and Abreu (San Diego, Nov. 30) had already signed elsewhere (MLB.com, Dec. 2, 2026; MLB Stats API).*
 - **Why that date:** MLB's lockout memo ends free-agent negotiations and trades: "No free agent negotiations. No trades." (Bleacher Nation's summary of the memo, Brett Taylor, Oct. 8, 2026).
 - **Last winter's timing doesn't help:** the top relievers signed December 9-11 (Díaz: AP, Dec. 9, 2025; Suarez: amNY, Dec. 11, 2025), and a lockout would take that window away.
 
@@ -641,7 +647,7 @@ The mapping is 50 + 10z of the percentile, to the nearest 5 (Method).
    - **Open:** four years, $60M (2027-30), with a 2031 club option. Use part of it as a signing bonus paid before December 1 to win a close bid.
    - **Walk away:** above four years and $64M (corrected Nov. 24; it was $60M). He carries a qualifying offer as of Nov. 2 (without it the walk-away was $72M). No fifth guaranteed year, no opt-out.
    - **The odds:** expect to land him about one time in three (33% at $64M).
-   - **He declined the offer on Nov. 17,** so the bid is live until the agreement expires Dec. 1.
+   - **He declined the offer on Nov. 17,** so the bid is live until the agreement expires Dec. 1. *(Dec. 2, 2026: he signed with Toronto on Nov. 29, before it expired.)*
 2. **If his price passes the walk-away, sign Abreu.**
    - **Open:** two years, $18M, with a 2029 club option.
    - **Walk away:** above two years and $25M.
@@ -655,7 +661,7 @@ The mapping is 50 + 10z of the percentile, to the nearest 5 (Method).
 - **The qualifying offer (made Nov. 2, declined Nov. 17):** it lowers Morejón's walk-away by about $8M nominal, to $64M (corrected Nov. 24; $12M to $60M from Oct. 18; first version $6.7M).
 - **The club's view of 2027 wins:** valuing them above the market raises the walk-away. Each step's price and odds are in section 4.
 - **New information:** a club medical review of any of the three, or a winter look at Abreu's delivery (team data, outside this public memo).
-- **The labor outcome:** if a lockout starts December 2 with Morejón unsigned, the decision moves to whenever free agency reopens, under rules nobody has yet.
+- **The labor outcome:** if a lockout starts December 2 with Morejón unsigned, the decision moves to whenever free agency reopens, under rules nobody has yet. *(Dec. 2, 2026: the lockout started, but Morejón had signed with Toronto on Nov. 29, so this branch never came up.)*
 
 **What changed after the review pass.**
 - **Ranking:** unchanged.

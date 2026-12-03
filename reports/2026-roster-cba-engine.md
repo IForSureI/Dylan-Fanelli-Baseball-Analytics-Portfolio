@@ -10,6 +10,7 @@
 **At a glance**
 
 - **The question:** Should the Pirates extend Paul Skenes before the CBA expires on Dec. 1?
+- **What happened (Dec. 2, 2026):** no extension before the deadline; the agreement expired and MLB locked out the players Dec. 2, which bars extension talks (MLB.com, Dec. 2, 2026). The analysis below was written before the deadline; see [Outcome](#outcome-as-of-dec-2-2026).
 - **The answer:** Open at about \$200M in present value. Walk away above about \$215M on FanGraphs' tiered price of a win, or about \$200M on one flat price. Priced under both possible rule sets; the injury and cap odds are scenarios. The tax engine reproduces 2025 luxury-tax bills within \$1 for eight of nine clubs.
 - **For a club:** A payroll and service-time engine checked against real tax bills, and an extension price that holds up under the next agreement.
 <!-- /portfolio:glance -->
@@ -38,7 +39,7 @@
   - **What that means for the opening offer (about $200M):**
     - It pays off for the club unless the chance of MLB's plan passing as proposed is above about 60% (at a 20% injury chance).
     - It sits at the player's current-rules floor and above his floor under MLB's plan.
-- **Why before December 1:**
+- **Why before December 1** (written before the deadline; no extension was signed, and MLB locked out the players Dec. 2; see [Outcome](#outcome-as-of-dec-2-2026)):
   - The agreement expires at 11:59 p.m. ET on December 1. MLB's October memo to clubs says a lockout ends all contact with 40-man players.
   - A deal signed now is priced under known rules and isn't exposed to any new limits on extensions.
   - Its signing bonus is the one piece of pay a stoppage doesn't stop.
@@ -521,6 +522,18 @@ uv run pytest tests/test_roster_service.py tests/test_roster_money.py
   - Skubal: AP via WTOP, Feb. 2026
   - Guerrero: CBS Sports (Matt Snyder), Apr. 9, 2025
 - **2025-26 offseason dates:** Detroit Tigers On SI, offseason calendar (undated, fall 2025).
+
+## Outcome (as of Dec. 2, 2026)
+Everything above was written before the Dec. 1 deadline and is left as written. This is what happened.
+- **No new agreement.** The 2022-26 agreement expired at 11:59 p.m. ET on Dec. 1 with no new deal, and MLB locked out the players at 12:01 a.m. ET on Dec. 2, with no further meetings planned (MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026).
+- **What the lockout freezes:** During the lockout clubs can't sign major-league free agents, negotiate extensions, trade 40-man players, or talk with players; salary arbitration hearings and the major-league Rule 5 Draft are on hold (MLB.com (Anthony Castrovince), "FAQ on CBA negotiations between MLB and MLBPA," Dec. 2, 2026).
+- **Skenes:** no extension was announced before the deadline. The Pirates and MLB.com reported none through Dec. 2, and the MLB Stats API shows no transaction for him (MLB Stats API transactions, read Dec. 3, 2026).
+  - **Against the recommendation:** the memo's call, sign before Dec. 1 at about $200M in present value, wasn't taken. I don't know whether an offer was made.
+  - **Where that leaves the club:** the memo's "if he says no" branch. The Pirates keep three years of control, and no extension can even be discussed until a new agreement is signed.
+- **The rule sets are still both live.** MLB's December framework phases in a $258.2M cap and a $180.2M floor in 2028 (MLB.com (Anthony Castrovince), "FAQ on CBA negotiations between MLB and MLBPA," Dec. 2, 2026). So the cap branch the memo priced is still on the table. I priced it on the June 2026 plan and haven't run the December numbers through the engine; the 25% weight on it still has no source.
+- **The record check, updated (Nov. 25):** Tarik Skubal's nine-year, $450M deal with the Mets is now the largest pitcher contract, at $50M a year. The Mets made it official Nov. 25, and MLB.com gives the $450M from sources (MLB.com, "Mets make the big splash, sign Skubal for 9 years, $450M," Nov. 26, 2026). MLB Trade Rumors reported a $45M signing bonus and $30M deferred (MLB Trade Rumors, Nov. 22, 2026).
+  - **What it does to the check:** the record AAV moves from Scherzer's $43.3M to $50M, before any discount for the deferral. The model's $64M a year for 2030-34 is now 28% above the record, not 48%; in 2026 dollars ($54M) it is 8% above. "25-50% above any pitcher contract" now reads about 8-28%. The comps check and the extension band don't change.
+- **What didn't change:** the tax engine's check against the 2025 bills, the service-time rules and the price band. They're the 2022-26 rules, which still govern until a new agreement replaces them.
 
 ---
 © 2026 Dylan Fanelli. All rights reserved. See [LICENSE](../LICENSE).

@@ -50,7 +50,7 @@ I built a draft model on draft-year and career NCAA lines, summer wood-bat lines
 ## 3. Where did the 2026 bonus money go?
 - 23 of 30 clubs went over their pool, and 17 finished within half a point of the 5% line.
 - Clubs paid \$8.62M in tax. None crossed 5%, so in practice the pool is the assigned pool times 1.05, and the last 5% costs \$1.75 per dollar.
-- These are the 2026 rules. The collective bargaining agreement expires Dec. 1, 2026, and the pool formula, the 75% tax, the 5% line and the \$150,000 exemption for rounds 11-20 may change for the 2027 draft.
+- These are the 2026 rules. The collective bargaining agreement expires Dec. 1, 2026, and the pool formula, the 75% tax, the 5% line and the \$150,000 exemption for rounds 11-20 may change for the 2027 draft. *Update, Dec. 2, 2026: the agreement expired with no deal and MLB locked out the players (MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026), so the 2027 draft rules aren't set yet.*
 
 ## 4. What do amateur pitch shapes look like to a big-league model?
 I pulled 590,044 Hawk-Eye pitches from 1,874 amateur games at pro parks (MLB Draft League, Appalachian League, college events, 2024-2026) and scored them with my physics-only expected-whiff model trained on the 2026 MLB season.

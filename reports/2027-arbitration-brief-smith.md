@@ -401,6 +401,15 @@ uv run pytest tests/test_arbitration.py          # 19 tests, arithmetic checked 
     - **The plan:** make the $5.0M offer before December 1. The tender deadline is expected around November 20.
     - **Why sign early:** a signed deal is fixed under the old rules, whatever the next agreement does to arbitration. MLB floated a WAR formula in 2021 and is open to "a new framework" now.
 
+## Outcome (as of Dec. 2, 2026)
+Everything above was written Oct. 18 and is left as written. This is what happened.
+- **Tendered.** Cleveland's only non-tender at the Nov. 20 deadline (5 p.m. ET) was David Fry, so Smith was tendered (MLB.com, "Non-tendered MLB free agents 2026-2027," Nov. 21, 2026).
+- **No settlement.** No agreement was reported through Dec. 2, and the MLB Stats API shows no transaction for him (MLB Stats API transactions, read Dec. 3, 2026). I don't know whether the $5.0M offer was made before Dec. 1.
+- **No new agreement.** The 2022-26 agreement expired at 11:59 p.m. ET on Dec. 1 with no new deal, and MLB locked out the players at 12:01 a.m. ET on Dec. 2, with no further meetings planned (MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026).
+- **The arbitration calendar is frozen.** During the lockout clubs can't sign major-league free agents, negotiate extensions, trade 40-man players, or talk with players; salary arbitration hearings and the major-league Rule 5 Draft are on hold (MLB.com (Anthony Castrovince), "FAQ on CBA negotiations between MLB and MLBPA," Dec. 2, 2026). The club can't settle with him during the lockout. ESPN had reported on Nov. 5 that it wasn't clear when salaries would be exchanged or hearings scheduled (ESPN, Nov. 5, 2026). The 2022 precedent in question 10 above (exchange March 22, hearings into June) is the nearest guide.
+- **One proposal that touches settling:** MLB's framework gives arbitration-eligible players who settle without a hearing a 5% bonus, centrally funded (MLB.com (Anthony Castrovince), "FAQ on CBA negotiations between MLB and MLBPA," Dec. 2, 2026). If it's adopted as proposed, a settlement at $5.0-5.1M would pay him about $5.25-5.36M. That's my inference: the bonus doesn't come from the club, so the club's cost and its walk point are unchanged, but settling gets more attractive to the player.
+- **What it means for the recommendation:** file at $4.65M, settle at $5.0-5.1M, try the case above $5.1M. All of it stands on the record as written. What changed is the timing: the settlement can't happen until the lockout ends, and the case may be heard under new rules.
+
 ---
 © 2026 Dylan Fanelli. All rights reserved. See [LICENSE](../LICENSE).
 
