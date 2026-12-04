@@ -1,0 +1,36 @@
+name: statcast
+version: "1.0.0"
+config-version: 2
+profile: statcast
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages", "logs"]
+
+vars:
+  # Physical limits, the same as baseball/pipeline/validate.py RANGES. Staging nulls a value outside its limit and
+  # flags the pitch, so the range tests on staging and the marts hold strictly.
+  release_speed_min: 20
+  release_speed_max: 110
+  spin_rate_min: 0
+  spin_rate_max: 4000
+  plate_x_min: -6
+  plate_x_max: 6
+  plate_z_min: -3
+  plate_z_max: 10
+  extension_min: 2
+  extension_max: 10
+
+models:
+  statcast:
+    # Views and full tables only: BigQuery's sandbox allows no DML, so no incremental MERGE models.
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

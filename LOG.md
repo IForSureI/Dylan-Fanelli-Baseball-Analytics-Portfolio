@@ -2,6 +2,24 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-03: a daily Statcast pipeline (Airflow, dbt, DuckDB or BigQuery)
+**Built**
+- **`pipeline/` and `baseball/pipeline/`:** one game date per run, through five stages:
+  - extract from Savant and the MLB Stats API, landing the file untouched with a SHA-256 manifest
+  - validate
+  - load, replacing that date's partition
+  - `dbt build` over staging, intermediate and marts, with tests on every model, plus source freshness
+  - a run report and a `run_log` row
+- **Two ways to run it:** an Airflow 3.4 DAG (retries with backoff, timeouts, catchup for backfills, a manual date via params) and `bb pipeline run --date [--to]`, which run the same stage functions. DuckDB by default; BigQuery with `GCP_PROJECT` and application-default credentials, using WRITE_TRUNCATE load jobs to the date's partition, so nothing needs DML and it fits the sandbox.
+- **Data-quality checks** with a warning level and a failure level: schema, games against the schedule, nulls, physical ranges, duplicate pitch keys. On all 626 regular-season and postseason days of 2024-26 the failure levels stop none and the warnings flag 21 (`scripts/pipeline_dq_backtest.py`).
+- **Two saved fixture days** (Sept. 27, 2026: 3,928 pitches, 14 games; Dec. 1, 2026: none) keep tests, CI, `make demo` and the Docker demo offline.
+- **Tests:** 15 in `tests/test_pipeline.py`, with the fixture day's mart numbers pinned. 4 in `tests/test_pipeline_dag.py`, which run under Airflow, including a full `dag.test()` of the fixture day. A new CI workflow runs the dbt build, the Airflow tests and a Docker build.
+- **dbt docs** published at `docs/dbt/`. Terraform for the BigQuery datasets, with the sandbox's 60-day expiration stated.
+
+**Learned**
+- **Savant's export names the batter in `player_name`** unless the request says `player_type=pitcher`. The first fixture pull had hitters at the top of the whiff list.
+- **Single thresholds were too tight.** They would have stopped 21 real days (tracking outages, and the 18-inning World Series Game 3), so I split the checks into warn and fail levels.
+
 ## 2026-12-02 (later): market board, Soroka and Pivetta signed (28 of 38)
 **Changed**
 - **New signings before the lockout:** Michael Soroka with the Brewers (one year, $16.5M) and Nick Pivetta with the Nationals (one year, $10M). My call was closer on both. Hiromi Itoh's line now carries terms (Cubs, one year, $8M), so he is off the terms-pending list. He was never a call, because he has no MLB record.

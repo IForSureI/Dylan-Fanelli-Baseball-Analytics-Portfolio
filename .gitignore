@@ -37,3 +37,7 @@ node_modules/
 *_cache/
 *.mp4
 *.mov
+
+# dbt build folders (pipeline/)
+pipeline/dbt/target/
+pipeline/dbt/logs/

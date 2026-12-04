@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: pitcher_game
+    description: One row per pitcher per game. Whiff rate is whiffs per swing; CSW and zone rate are per pitch.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination: [pitcher_id, game_pk]
+    columns:
+      - name: pitcher_id
+        data_tests: [not_null]
+      - name: game_pk
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_statcast__games')
+                field: game_pk
+      - name: pitches
+        data_tests:
+          - range_between: {arguments: {min_value: 1, max_value: 200}}
+      - name: whiff_rate
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 1}}
+      - name: csw_rate
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 1}}
+      - name: fastball_velo
+        data_tests:
+          - range_between: {arguments: {min_value: 20, max_value: 110}}
+
+  - name: pitch_type_daily
+    description: League-wide shape and results by pitch type and day. Movement in inches.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination: [game_date, pitch_type]
+    columns:
+      - name: pitch_type
+        data_tests: [not_null]
+      - name: avg_velo
+        data_tests:
+          - range_between: {arguments: {min_value: 20, max_value: 110}}
+      - name: avg_spin
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 4000}}
+      - name: whiff_rate
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 1}}
+
+  - name: league_baselines
+    description: One row per day with the league's baseline rates.
+    columns:
+      - name: game_date
+        data_tests: [unique, not_null]
+      - name: games
+        data_tests:
+          - range_between: {arguments: {min_value: 1, max_value: 20}}
+      - name: ff_velo
+        data_tests:
+          - range_between: {arguments: {min_value: 85, max_value: 100}}
+      - name: whiff_rate
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 1}}
