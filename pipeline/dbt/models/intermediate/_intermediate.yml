@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_pitches__outcomes
+    description: Staged pitches with swing, whiff, called-strike, CSW, in-zone and in-play flags and a pitch family.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination: [game_pk, at_bat_number, pitch_number]
+    columns:
+      - name: is_swing
+        data_tests: [not_null]
+      - name: is_whiff
+        data_tests: [not_null]
+      - name: pitch_family
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['fastball', 'breaking', 'offspeed', 'other']

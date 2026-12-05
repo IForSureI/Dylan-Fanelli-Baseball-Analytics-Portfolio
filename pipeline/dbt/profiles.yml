@@ -1,0 +1,17 @@
+# Both targets read their settings from the environment; nothing secret is kept here.
+statcast:
+  target: "{{ env_var('DBT_TARGET', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: "{{ env_var('PIPELINE_DUCKDB', '../../data/pipeline/statcast.duckdb') }}"
+      threads: 4
+    bigquery:
+      type: bigquery
+      method: oauth            # application-default credentials: gcloud auth application-default login
+      project: "{{ env_var('GCP_PROJECT', 'unset') }}"
+      dataset: "{{ env_var('BQ_DATASET', 'statcast') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4
+      job_execution_timeout_seconds: 600
+      job_retries: 2

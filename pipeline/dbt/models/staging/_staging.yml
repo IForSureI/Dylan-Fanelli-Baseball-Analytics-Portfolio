@@ -1,0 +1,90 @@
+version: 2
+
+models:
+  - name: stg_statcast__pitches
+    description: >
+      Typed, renamed and deduplicated Statcast pitches (one row per game_pk + at_bat_number + pitch_number; the
+      latest load wins). Velocity, spin, extension and plate location outside physical limits are set to null and
+      the pitch is flagged in is_tracking_outlier.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination: [game_pk, at_bat_number, pitch_number]
+    columns:
+      - name: game_pk
+        data_tests: [not_null]
+      - name: game_date
+        data_tests: [not_null]
+      - name: at_bat_number
+        data_tests: [not_null]
+      - name: pitch_number
+        data_tests: [not_null]
+      - name: pitcher_id
+        data_tests: [not_null]
+      - name: batter_id
+        data_tests: [not_null]
+      - name: game_type
+        description: R regular season; F, D, L, W the postseason rounds.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['R', 'F', 'D', 'L', 'W']
+      - name: pitch_type
+        description: Statcast's pitch classification. Null when the pitch wasn't classified (mostly untracked pitches).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['FF', 'SI', 'FC', 'SL', 'ST', 'SV', 'CU', 'KC', 'CS', 'CH', 'FS', 'FO', 'SC', 'KN', 'EP',
+                         'FA', 'PO', 'IN', 'AB', 'UN']
+      - name: description
+        description: The pitch result as Statcast records it.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ball', 'called_strike', 'swinging_strike', 'swinging_strike_blocked', 'foul', 'foul_tip',
+                         'foul_bunt', 'missed_bunt', 'bunt_foul_tip', 'hit_into_play', 'hit_by_pitch',
+                         'blocked_ball', 'pitchout', 'foul_pitchout', 'swinging_pitchout', 'automatic_ball',
+                         'automatic_strike', 'intent_ball']
+      - name: release_speed
+        description: Release speed (mph), null outside 20-110.
+        data_tests:
+          - range_between: {arguments: {min_value: 20, max_value: 110}}
+      - name: spin_rate
+        description: Release spin rate (rpm), null outside 0-4000.
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 4000}}
+      - name: extension
+        description: Release extension (ft), null outside 2-10.
+        data_tests:
+          - range_between: {arguments: {min_value: 2, max_value: 10}}
+      - name: plate_x
+        description: Horizontal plate location (ft from the middle of the plate, catcher's view), null outside -6 to 6.
+        data_tests:
+          - range_between: {arguments: {min_value: -6, max_value: 6}}
+      - name: plate_z
+        description: Height at the plate (ft), null outside -3 to 10.
+        data_tests:
+          - range_between: {arguments: {min_value: -3, max_value: 10}}
+      - name: horz_break_in
+        description: Horizontal movement (in., pfx_x x 12).
+      - name: induced_vert_break_in
+        description: Induced vertical break (in., pfx_z x 12).
+      - name: balls
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 3}}
+      - name: strikes
+        data_tests:
+          - range_between: {arguments: {min_value: 0, max_value: 2}}
+      - name: is_tracking_outlier
+        description: True when any tracked value fell outside its physical limit and was nulled.
+        data_tests: [not_null]
+
+  - name: stg_statcast__games
+    description: One row per game in the data.
+    columns:
+      - name: game_pk
+        data_tests: [unique, not_null]
+      - name: pitches
+        data_tests:
+          - range_between: {arguments: {min_value: 1}}

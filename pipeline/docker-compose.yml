@@ -1,0 +1,32 @@
+# Local Airflow with the statcast_daily DAG. From the repo root:
+#   docker compose -f pipeline/docker-compose.yml up --build        (UI on http://localhost:8080)
+# Airflow standalone prints the admin password in the log on first start.
+# PIPELINE_FIXTURE=1 makes every run use the saved fixtures (no network); leave it unset to pull from Savant.
+# For BigQuery, set GCP_PROJECT and mount application-default credentials (see the commented lines).
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: pipeline/Dockerfile
+      args:
+        GIT_SHA: "${GIT_SHA:-unknown}"   # make airflow-up passes the checked-out commit
+    image: statcast-pipeline:local
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      PIPELINE_FIXTURE: "${PIPELINE_FIXTURE:-0}"
+      GCP_PROJECT: "${GCP_PROJECT:-}"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "True"
+      # GOOGLE_APPLICATION_CREDENTIALS: /home/airflow/.config/gcloud/application_default_credentials.json
+    volumes:
+      - pipeline-data:/opt/airflow/pipeline-data
+      # - ~/.config/gcloud:/home/airflow/.config/gcloud:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  pipeline-data:

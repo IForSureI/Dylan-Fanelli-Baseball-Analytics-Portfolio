@@ -708,9 +708,41 @@ def cmd_grade(a: argparse.Namespace) -> None:
         print("A starting point: override it with a stated reason.")
 
 
+def _pipeline(args) -> None:
+    """bb pipeline run --date D [--to D2] [--fixture]: the same stages the Airflow DAG runs, in one process."""
+    from datetime import date, timedelta
+
+    from baseball.pipeline import config, stages
+
+    s = config.settings(args.home)
+    start = date.fromisoformat(args.date)
+    end = date.fromisoformat(args.to) if args.to else start
+    failed = []
+    d = start
+    while d <= end:   # a backfill is one run per date, oldest first; a failed date doesn't stop the others
+        try:
+            r = stages.run_day(s, d.isoformat(), fixture=args.fixture, skip_dbt=args.skip_dbt)
+            print(f"{d}: {r.status}, {r.rows_loaded} rows loaded" + (f"; report {r.report}" if r.report else ""))
+        except stages.DataQualityError as e:
+            failed.append(d.isoformat())
+            print(f"{d}: FAILED data-quality checks ({e}); report {s.reports_dir / f'dq-{d}.md'}")
+        d += timedelta(days=1)
+    if failed:
+        raise SystemExit(1)
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="bb", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    pl = sub.add_parser("pipeline", help="the daily Statcast pipeline (extract, validate, load, dbt, run report)")
+    pl.add_argument("action", choices=["run"])
+    pl.add_argument("--date", required=True, help="game date, YYYY-MM-DD")
+    pl.add_argument("--to", help="last date of a backfill range (inclusive)")
+    pl.add_argument("--fixture", action="store_true", help="use the saved fixture in pipeline/fixtures (no network)")
+    pl.add_argument("--skip-dbt", action="store_true", help="land and load only")
+    pl.add_argument("--home", help="pipeline folder (default $PIPELINE_HOME or data/pipeline)")
+    pl.set_defaults(func=_pipeline)
 
     p = sub.add_parser("pull", help="pull a pitcher-season from Statcast into the warehouse")
     p.add_argument("last"); p.add_argument("first"); p.add_argument("season", type=int)

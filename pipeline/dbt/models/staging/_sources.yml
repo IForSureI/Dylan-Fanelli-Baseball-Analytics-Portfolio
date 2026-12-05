@@ -1,0 +1,24 @@
+version: 2
+
+sources:
+  - name: statcast_raw
+    description: >
+      Baseball Savant's Statcast search export, one game date per load, every column kept as text. Written by
+      baseball/pipeline/load.py; the untouched download is in the landing folder (raw/game_date=YYYY-MM-DD/).
+    schema: "{{ env_var('BQ_DATASET', 'statcast') ~ '_raw' if target.type == 'bigquery' else 'raw' }}"
+    loaded_at_field: _loaded_at
+    freshness:
+      warn_after: {count: 36, period: hour}
+      error_after: {count: 72, period: hour}
+    tables:
+      - name: statcast_pitches
+        description: One row per pitch as Savant published it, partitioned by game_date.
+        columns:
+          - name: game_date
+            description: Game date (partition key).
+            tests: [not_null]
+          - name: game_pk
+            tests: [not_null]
+          - name: _loaded_at
+            description: When the pipeline loaded the row (UTC).
+            tests: [not_null]
