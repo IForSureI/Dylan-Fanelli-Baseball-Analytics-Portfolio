@@ -19,7 +19,7 @@
 - **Out of sample:** every parameter of the first study (noise model, month curve, the three forecasting models, the alert threshold) is fit on 2024–25 only. 2026 is the test.
 - **Observational:** a velocity drop and an IL placement can share a cause the data can't see. Nothing here says a drop causes an injury.
 
-*Written 2026-11-15; updated 2026-11-24 after a separate review pass; rerun and extended 2026-11-28 (the injury-wording and pitch-clock fixes, the run-up, two new signals, repeat flags and the broadcast study); finding 8 rebuilt Nov. 29 (every pitch of the 34 outings, game-day posts, two review passes); Dylan Fanelli; Data: Statcast via Baseball Savant, 2,141,219 regular-season pitches, 7,288 games, 62,361 pitcher outings, 1,310 pitchers; MLB Stats API transactions 2023–26; Baseball Savant per-pitch video, MLB.TV, MLB.com and Film Room video, and X, Instagram and Facebook posts (finding 8); Code: `baseball/health/il_warning.py` (`bb il-warning 2026`), `baseball/health/il_followup.py`, `scripts/il_figures.py`, `scripts/il_video_summary.py`, `scripts/il_video_statcast_check.py`; Saved outputs: [`il-warning-2026.json`](outputs/il-warning-2026.json), [`il-followup-2026.json`](outputs/il-followup-2026.json), [`il-video-coding-2026.json`](outputs/il-video-coding-2026.json), [`il-video-every-pitch-2026.json`](outputs/il-video-every-pitch-2026.json); Builds on [the Reliability Atlas](2026-reliability-atlas.md)*
+*Written 2026-11-15; updated 2026-11-24 after a separate review pass; rerun and extended 2026-11-28 (the injury-wording and pitch-clock fixes, the run-up, two new signals, repeat flags and the broadcast study); finding 8 rebuilt Nov. 29 (every pitch of the 34 outings, game-day posts, two review passes); finding 9, the survival model, added Dec. 4; Dylan Fanelli; Data: Statcast via Baseball Savant, 2,141,219 regular-season pitches, 7,288 games, 62,361 pitcher outings, 1,310 pitchers; MLB Stats API transactions 2023–26; Baseball Savant per-pitch video, MLB.TV, MLB.com and Film Room video, and X, Instagram and Facebook posts (finding 8); Code: `baseball/health/il_warning.py` (`bb il-warning 2026`), `baseball/health/il_followup.py`, `scripts/il_figures.py`, `scripts/il_video_summary.py`, `scripts/il_video_statcast_check.py`, `baseball/health/il_survival.py` (`bb il-survival 2026`); Saved outputs: [`il-warning-2026.json`](outputs/il-warning-2026.json), [`il-survival-2026.json`](outputs/il-survival-2026.json), [`il-followup-2026.json`](outputs/il-followup-2026.json), [`il-video-coding-2026.json`](outputs/il-video-coding-2026.json), [`il-video-every-pitch-2026.json`](outputs/il-video-every-pitch-2026.json); Builds on [the Reliability Atlas](2026-reliability-atlas.md)*
 
 ## Why public data, and what this can't see
 
@@ -352,6 +352,85 @@ The question I could only answer with video: when the 2 mph flag fires, could so
 | 34 | 2026-05-23 | Grant Holmes | starter | 2.2 | no arm IL within 14 days | Came back from a rain delay, finished five innings with 10 strikeouts. | nothing on game-day video or posts | no, no | [Gameday](https://www.mlb.com/gameday/824920) |
 </details>
 
+### 9. The same question as a survival model (added Dec. 4)
+
+The models above treat every outing as its own yes-or-no trial: an arm IL placement in the next 14 days or not. A medical staff thinks about it the other way round: given what we know after tonight, how likely is he to go down before he pitches again? That is a time-to-event question, so I refit the study as a discrete-time hazard. It uses the same outings, the same inputs, 2024–25 to fit and 2026 to score, and it leaves every number above as it was.
+
+**How it's built** (`baseball/health/il_survival.py`, `bb il-survival 2026`)
+- **One row per scored outing, as an interval:** it starts on the outing's date and ends at his next outing, 14 days later or the last day of the regular season, whichever comes first. If an arm IL placement takes effect inside it, that's the event and the interval stops there. If a non-arm placement takes effect first, he leaves the risk set for another reason, and the interval is censored at that date. Every input is known by the end of the outing, and each new outing brings new inputs (time-varying covariates in counting-process form).
+- **The model:** complementary log-log with the interval's length as an offset, so P(event) = 1 − exp(−daily hazard × days). The month terms let the hazard rise and fall over a season. Standard errors are clustered by pitcher.
+- **Three versions:** the baseline (role, age, IL history, pitches, outing length against his norm, rest, month: the naive model's inputs); the baseline plus the 2.0 mph flag; and the baseline plus every velocity, spin, ride and release drop.
+- **Sample:** 36,613 intervals on 2024–25 (913 pitchers, 137,261 pitcher-days, 339 arm placements) and 18,631 on 2026 (176 arm placements). The 2026 intervals ended at the next outing 17,378 times, after 14 days with no outing 383 times, at the season's end 558 times and at a non-arm placement 136 times.
+- **Scoring on 2026:** the 14-day risk after each outing, holding the daily hazard at that outing's level, against what happened. The outcome is the same as the first study's: an arm placement within 14 days. Scored outings are the 16,549 whose 14 days fit inside the season and weren't cut short by a non-arm placement first. They hold 639 outings followed by an arm placement, from 173 stints. The other 2,082 are left out because their outcome isn't known. Keeping only the late-season outings that ended in a placement would pick rows by their outcome.
+
+**What the hazard says, fit on 2024–25**
+- **The 2 mph flag:** in the interval after a flagged outing, the daily hazard of an arm placement is 6.87 (4.14 to 11.40) times that after an unflagged one. Only 331 of the 36,613 training intervals carry the flag, so the hazard is high but the flag is rare.
+- **With every drop in:** each standard deviation of this outing's velocity drop is 1.62 (1.38 to 1.91) on the hazard. Release height over the last three outings is 1.22 (1.08 to 1.37, p = 0.001). That is the same release-height lead as in the Answer, now from a second model. Spin, ride, extension and arm angle all have intervals that include 1.
+- **IL history:** an IL stint in the last year is 1.66 (1.32 to 2.09).
+
+**Does it forecast better? (2026, scored outings)**
+
+| Model | AUC (14-day) | Brier | Log loss | Calibration slope | Calibration intercept |
+|---|---|---|---|---|---|
+| Hazard: baseline | 0.549 | 0.0373 | 0.1648 | 0.41 | +0.10 |
+| Hazard: baseline + 2 mph flag | 0.556 | 0.0373 | 0.1645 | 0.47 | +0.11 |
+| Hazard: baseline + every drop | 0.560 | 0.0376 | 0.1682 | 0.32 | +0.11 |
+| Logistic, the first study's naive model (refit, same rows) | 0.560 | 0.0371 | 0.1633 | 0.56 | +0.09 |
+| Logistic, the first study's tracking model (refit, same rows) | 0.565 | 0.0371 | 0.1638 | 0.49 | +0.08 |
+
+- **The flag adds a small, detectable gain in ranking and nothing in accuracy:** AUC +0.007 (+0.001 to +0.014), log loss −0.0002 (−0.0013 to +0.0007), Brier −0.0000 (−0.0002 to +0.0002) against the hazard baseline (bootstrap over pitchers, 1,000 draws).
+- **Every drop together ranks no better and predicts worse:** AUC +0.011 (−0.023 to +0.040); log loss +0.0035 (+0.0007 to +0.0064), which is worse than the baseline with an interval that excludes 0. Its calibration slope of 0.32 says the extra terms spread the forecasts further than 2026 supports.
+- **The hazard doesn't beat the logistic model:** the hazard baseline against the logistic naive model on the same rows is AUC −0.011 (−0.027 to +0.007) and log loss +0.0014 (+0.0003 to +0.0024), so the logistic model is slightly better. On the first study's own 2026 rows (18,631 outings, saved 2026-11-28) the logistic AUCs were 0.568 and 0.574. The rows here differ because the season's last two weeks and the outings cut short by a non-arm placement are left out.
+- **Calibration is poor for every model:** slopes of 0.32 to 0.47 for the hazard, where 1 is calibrated, and positive intercepts: 2026 had more arm placements than 2024–25 predicts (3.9% observed, 3.5% predicted).
+
+![2026 calibration of the hazard models by decile](figures/2026-il-survival.png)
+
+**The decision view: a weekly alert budget**
+
+A staff would set the cutoff by how many alerts it can act on, not by a probability. I set each cutoff on 2024–25 to give 5, 10 or 20 alerts a week league-wide and applied it unchanged to 2026 (24.1 scored weeks; 173 arm stints).
+
+| Model | Budget (per week, set on 2024–25) | 2026 alerts per week | True alerts | Precision (95% interval) | Stints caught | False alarms per week |
+|---|---|---|---|---|---|---|
+| Baseline | 5 | 8.9 | 18 of 216 | 8.3% (5.3% to 12.8%) | 18 of 173 | 8.2 |
+| Baseline | 10 | 14.3 | 25 of 346 | 7.2% (4.9% to 10.4%) | 24 of 173 | 13.3 |
+| Baseline | 20 | 23.1 | 43 of 557 | 7.7% (5.8% to 10.2%) | 36 of 173 | 21.3 |
+| Baseline + 2 mph flag | 5 | 6.4 | 18 of 155 | 11.6% (7.5% to 17.6%) | 16 of 173 | 5.7 |
+| Baseline + 2 mph flag | 10 | 13.4 | 31 of 324 | 9.6% (6.8% to 13.3%) | 29 of 173 | 12.1 |
+| Baseline + 2 mph flag | 20 | 23.7 | 49 of 571 | 8.6% (6.6% to 11.2%) | 42 of 173 | 21.6 |
+| Baseline + every drop | 5 | 6.5 | 17 of 158 | 10.8% (6.8% to 16.6%) | 16 of 173 | 5.8 |
+| Baseline + every drop | 10 | 12.8 | 31 of 309 | 10.0% (7.2% to 13.9%) | 28 of 173 | 11.5 |
+| Baseline + every drop | 20 | 24.3 | 55 of 586 | 9.4% (7.3% to 12.0%) | 44 of 173 | 22.0 |
+
+- **At five alerts a week** the flag model was right 11.6% of the time, against 8.3% for the baseline, and caught 16 of 173 stints. Every budget ran over in 2026, because 2026's risk ran higher than 2024–25's. A staff would re-set the cutoff during the season.
+- **Most stints are never flagged at any budget:** even at 20 a week, the best model caught 44 of 173.
+
+**What a staff would read: one week's watch list.** This is the last 2026 week whose 14 days fit inside the season, 2026-09-07 to 2026-09-13: 745 scored outings, 24 followed by an arm placement within 14 days. The 15 highest risks, from the model with every drop, are below. "Pushing it up" lists the inputs that raise his hazard most against the average 2024–25 outing, as hazard ratios.
+
+| Pitcher | Team | Date | Role | Pitches | 14-day risk | Baseline risk | Velocity drop (mph) | Pushing it up | Arm IL within 14 days |
+|---|---|---|---|---|---|---|---|---|---|
+| Gage Jump | ATH | 2026-09-12 | SP | 44 | 39.9% | 9.8% | 2.6 | velocity drop, this outing ×5.6; starter ×4.4; age ×1.2 | yes |
+| Erik Miller | BOS | 2026-09-13 | RP | 16 | 31.4% | 4.6% | 2.7 | velocity drop, this outing ×6.2; pitches this outing ×1.7; IL stint in the last year ×1.4 | no |
+| Zac Gallen | AZ | 2026-09-09 | SP | 68 | 30.5% | 10.8% | 1.9 | starter ×4.4; velocity drop, this outing ×3.4; days of rest ×1.7 | no |
+| Brant Hurter | DET | 2026-09-08 | RP | 12 | 24.0% | 9.0% | 1.9 | velocity drop, this outing ×2.9; pitches this outing ×1.9; days of rest ×1.7 | no |
+| Miguel Ullola | HOU | 2026-09-11 | SP | 13 | 22.4% | 24.7% | 0.3 | starter ×4.4; pitches this outing ×1.9; velocity drop, this outing ×1.2 | no |
+| Tim Mayza | PHI | 2026-09-12 | SP | 31 | 21.4% | 11.5% | 1.2 | starter ×4.4; velocity drop, this outing ×2.3; velocity drop, last 3 ×1.1 | no |
+| Pete Fairbanks | MIA | 2026-09-12 | RP | 22 | 20.5% | 5.4% | 2.1 | velocity drop, this outing ×3.6; pitches this outing ×1.4; IL stint in the last year ×1.4 | yes |
+| Dylan Cease | TOR | 2026-09-07 | SP | 94 | 17.9% | 3.3% | 2.3 | velocity drop, this outing ×5.0; starter ×4.4; velocity drop, last 3 ×1.5 | yes |
+| Dylan Cease | TOR | 2026-09-13 | SP | 94 | 17.8% | 3.4% | 2.3 | velocity drop, this outing ×4.9; starter ×4.4; velocity drop, last 3 ×1.5 | yes |
+| Bryan Baker | TB | 2026-09-08 | RP | 9 | 17.7% | 3.0% | 2.0 | velocity drop, this outing ×3.6; pitches this outing ×2.1; velocity drop, last 3 ×1.6 | no |
+| Juan Mejia | COL | 2026-09-12 | RP | 34 | 17.7% | 2.1% | 2.4 | velocity drop, this outing ×5.4; release height drop, last 3 ×1.5; velocity drop, last 3 ×1.5 | no |
+| Daniel Espino | CLE | 2026-09-12 | SP | 26 | 16.8% | 15.7% | 0.3 | starter ×4.4; velocity drop, this outing ×1.3; pitches this outing ×1.3 | no |
+| Riley O'Brien | STL | 2026-09-11 | RP | 11 | 16.4% | 3.1% | 2.6 | velocity drop, this outing ×4.8; pitches this outing ×2.0; velocity drop, last 3 ×1.4 | no |
+| Daniel Palencia | CHC | 2026-09-09 | RP | 19 | 16.3% | 5.0% | 1.1 | velocity drop, this outing ×2.0; release height drop, last 3 ×1.9; pitches this outing ×1.6 | no |
+| Bryan Baker | TB | 2026-09-12 | RP | 20 | 15.2% | 2.3% | 2.2 | velocity drop, this outing ×4.7; pitches this outing ×1.5; velocity drop, last 3 ×1.4 | no |
+
+- **4 of the 15 were followed by an arm placement** (26.7%, against 3.2% for the week's outings). They came from three pitchers: Gage Jump, Pete Fairbanks and Dylan Cease, twice. The velocity drop is the top input on most rows, so the list mostly repeats the 2 mph flag.
+- **Across the whole season, the 25 highest risks were followed by an arm placement 3 times.** The top of the list is mostly openers and short starts (23 of 25 threw their team's first pitch, median 17 pitches). There the starter term, 6.8 times on the daily hazard and set by full starts, meets a low pitch count. That's a gap in the role inputs, not a velocity signal. The full 2026 list, with every outing's risk under all three models, is in `data/edge/il_survival/scores_2026.csv` after a run.
+
+**Against the published work.** Mastroianni and colleagues (Orthopaedic Journal of Sports Medicine, 2025; senior author Christopher Ahmad) compared 117 MLB pitchers who had UCL surgery between April 2018 and November 2023 with 234 matched controls, using season-level t-tests and logistic regression. Pitchers headed for surgery threw harder, used their fastball less, and had better Pitching+ and Location+. That design asks who gets hurt over a career, from season averages. It doesn't model risk that changes outing to outing, and it doesn't test the model on a later season. This section asks when: whether an outing's numbers move the risk over the next two weeks, fit on two seasons and scored on a third. The answers fit together. A pitcher who throws harder may carry more risk over a career, while a drop against his own baseline is a late sign of an injury already under way.
+
+**What this adds to the answer.** The survival framing gives the same conclusion with a cleaner unit, the daily hazard between outings, and a weekly alert budget a staff can use. The 2 mph flag is a large hazard ratio on a rare event. It makes a small, real difference to ranking on 2026 (AUC +0.007) and none to accuracy. Adding every other drop makes the forecast worse, and the hazard model doesn't beat the logistic one. It's still a same-day check, not a forecast. I built this section after seeing the first study's 2026 results, so it isn't a clean held-out test the way the first study was. The flag's threshold and every input were fixed on 2024–25 before that, though.
+
 ## Method
 **Grain.** One row per pitcher outing (pitcher, game), regular season. Fastball physics are computed per fastball type (four-seamer, sinker, cutter) per game, then combined by pitch count. Pitch-clock automatic balls and strikes aren't pitches and aren't counted.
 
@@ -401,7 +480,7 @@ The question I could only answer with video: when the 2 mph flag fires, could so
 
 What moved: 2026 arm stints in the main row went from 175 to 176, the naive and tracking AUCs from 0.571 and 0.576 to 0.568 and 0.574, the 2026 refit from 1.18 to 1.17, the calibration slopes from 0.63 and 0.56 to 0.62 and 0.55, and the naive model's top 1% from 15 stints caught to 19, which narrows the tracking list's edge at the top to 20 against 19. The 2 mph rule's 2026 flags, precision and false alarms didn't change; it caught 15 of 176. No conclusion changed.
 
-**Tests.** `tests/test_il_warning.py` (36 tests on hand-built fictional data with the arithmetic in comments) covers the injury categories, pitch-clock pitches, placements and dates, the baseline by hand, the label window, the logistic fit, AUC, log loss, Brier, recalibration, the bootstrap and the alert rules. `tests/test_il_followup.py` covers the fade, the secondary-pitch drop, the run-up index and the repeat rules on hand-built data, and checks this page's follow-up and broadcast numbers against the saved outputs. `tests/test_report_outputs.py` checks the headline numbers.
+**Tests.** `tests/test_il_warning.py` (36 tests on hand-built fictional data with the arithmetic in comments) covers the injury categories, pitch-clock pitches, placements and dates, the baseline by hand, the label window, the logistic fit, AUC, log loss, Brier, recalibration, the bootstrap and the alert rules. `tests/test_il_followup.py` covers the fade, the secondary-pitch drop, the run-up index and the repeat rules on hand-built data, and checks this page's follow-up and broadcast numbers against the saved outputs. `tests/test_il_survival.py` covers finding 9's intervals and censoring, the complementary log-log fit, the 14-day risk, the alert budget and the input breakdown on hand-built data, and checks the section's numbers against the saved output. `tests/test_report_outputs.py` checks the headline numbers.
 
 ## Limits
 - **Observational.** A drop and a placement can share a cause the data can't see, and clubs may place a pitcher on the IL partly because they saw the drop.
@@ -417,6 +496,7 @@ What moved: 2026 arm stints in the main row went from 175 to 176, the naive and 
 ## Next steps
 - **Score 2027 with the rule and the threshold as they stand.** A second held-out season would tighten the 10.4% and test the starter split.
 - **Score the release-height lead on 2027,** the one non-velocity term that passed its own row.
+- **Score the hazard model and its weekly budgets on 2027 unchanged,** and add an opener term so short starts stop topping the list (finding 9).
 - **Watch the 2027 flags on the broadcast as they happen,** to grow the 34-outing sample with the same blind coding.
 
 ## Reproduce
@@ -426,13 +506,15 @@ uv run python -m baseball.health.il_followup    # run-up, fade, secondary pitche
 uv run python scripts/il_figures.py             # both figures
 uv run python scripts/il_video_statcast_check.py  # finding 8: first vs last fastballs, Statcast release data
 uv run python scripts/il_video_summary.py       # finding 8: counts, per stint, implied rate on quiet flags
-uv run pytest tests/test_il_warning.py tests/test_il_followup.py tests/test_report_outputs.py
+uv run bb il-survival 2026                      # finding 9: the discrete-time hazard -> reports/outputs/il-survival-2026.json and its figure
+uv run pytest tests/test_il_warning.py tests/test_il_followup.py tests/test_il_survival.py tests/test_report_outputs.py
 ```
 The study reads `data/seq/` (`bb seq` for 2024, 2025 and 2026) and pulls the Stats API transactions into `data/raw/transactions/` the first time it runs. The first broadcast coding is in `reports/outputs/il-video-coding-2026.json`; the every-pitch reads, game-day evidence, posts and finding 8's counts are in `reports/outputs/il-video-every-pitch-2026.json`.
 
 ## Sources
 - **Pitch data:** Statcast, MLB Advanced Media, via [Baseball Savant](https://baseballsavant.mlb.com/) (regular seasons 2024–2026).
-- **IL placements:** the MLB Stats API transactions endpoint (`statsapi.mlb.com/api/v1/transactions`), calendar years 2023–2026, pulled 2026-11-28.
+- **IL placements:** the MLB Stats API transactions endpoint (`statsapi.mlb.com/api/v1/transactions`), calendar years 2023–2026, pulled 2026-11-28; pulled again 2026-12-04 for finding 9, with the same 2026 outings and arm events.
+- **Published comparison (finding 9):** Mastroianni MA, Kunes JA, El-Najjar DB, et al., with Ahmad CS. Advanced Analytic and Pitch-Tracking Metrics Associated with UCL Surgery in Major League Baseball Pitchers: A Case-Control Study. *Orthopaedic Journal of Sports Medicine* 13(2), 2025. [doi:10.1177/23259671241302432](https://doi.org/10.1177/23259671241302432)
 - **Per-pitch video:** Baseball Savant's clip of every pitch of the 34 outings (`baseballsavant.mlb.com/sporty-videos?playId=`, play ids from Savant's game feed), read Nov. 28–29, 2026.
 - **Broadcasts and game-day video:** MLB.TV archived broadcasts (first and last innings, Nov. 28, 2026), MLB.com game videos and press conferences, MLB Film Room, team YouTube channels and the MLB Stats API play log; each game links to its MLB.com Gameday page.
 - **Posts:** X, Instagram and Facebook posts by teams, broadcasters, beat writers and MLB on the day of each game and the day after, read Nov. 29, 2026.
