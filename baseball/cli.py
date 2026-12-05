@@ -14,6 +14,7 @@
   uv run bb delivery 2026 670970            delivery and release profile from tracking data (scouting-report support)
   uv run bb shape-exposure build            shape exposure study: build | fit-dev | fit-2026 | followup | figure
   uv run bb il-warning 2026                 velocity and stuff drops as an injured-list early warning (fit 2024-25, scored on 2026)
+  uv run bb il-survival 2026                the same question as a discrete-time hazard, with a weekly alert view
   uv run bb grade velo 99.5 --hand L        20-80 velocity grade (vs 2026 starters, and the traditional anchors)
   uv run bb grade ofp SI=70 CH=70 FF=70 SL=55 command=60   pitcher OFP roll-up
   uv run bb db                              what is in the warehouse
@@ -267,6 +268,18 @@ def cmd_hook(a: argparse.Namespace) -> None:
     print(f"Pooled {min(pc['seasons'])}-{max(pc['seasons'])}: {pc['slope']:+.2f} (SE {pc['se']:.2f})")
     r = res["removal"].query("season == @a.season and spec == 'next hitter' and term == 'x0'").iloc[0]
     print(f"Removal on the next hitter's index: {r['coef']:+.2f} points per run/100 PAs (SE {r['se']:.2f}; {int(r['n']):,} decisions)")
+
+
+def cmd_il_survival(a: argparse.Namespace) -> None:
+    from baseball.health.il_survival import run
+
+    s = run(test=a.season, train=tuple(range(a.season - 2, a.season)), reps=a.reps)
+    m, c = s["metrics"], s["compare"]["flag_vs_baseline"]["auc"]
+    print(f"Arm-injury IL within 14 days, {s['test']} (hazard fit on {s['train'][0]}-{s['train'][-1]}): "
+          f"{s['sample']['scored_test_events']:,} of {s['sample']['scored_test']:,} scored outings")
+    print(f"AUC baseline {m['baseline']['auc']:.3f}, + velocity flag {m['flag']['auc']:.3f} "
+          f"(difference {c['diff']:+.3f}, 95% interval {c['lo']:+.3f} to {c['hi']:+.3f}), "
+          f"+ every drop {m['tracking']['auc']:.3f}")
 
 
 def cmd_il_warning(a: argparse.Namespace) -> None:
@@ -793,6 +806,11 @@ def main(argv: list[str] | None = None) -> None:
     iw.add_argument("season", type=int)
     iw.add_argument("--reps", type=int, default=1000, help="bootstrap resamples of pitchers (default 1000)")
     iw.set_defaults(func=cmd_il_warning)
+
+    isv = sub.add_parser("il-survival", help="the IL early warning as a discrete-time hazard (fit on the two seasons before, scored on this one)")
+    isv.add_argument("season", type=int)
+    isv.add_argument("--reps", type=int, default=1000, help="bootstrap resamples of pitchers (default 1000)")
+    isv.set_defaults(func=cmd_il_survival)
 
     hc = sub.add_parser("hook-card", help="the hook card for one start (run `bb hook <season>` first)")
     hc.add_argument("game_pk", type=int)

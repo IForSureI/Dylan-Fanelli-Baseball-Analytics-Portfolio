@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-04: IL early warning, the same question as a survival model
+**Changed**
+- **Finding 9 (new section of the IL early-warning page):** a discrete-time hazard on pitcher-outing intervals. Each interval ends at the next outing, 14 days or the season's end, and is censored at a non-arm IL placement. It uses a complementary log-log with days at risk as the offset, is fit on 2024–25 and scored on 2026. Code `baseball/health/il_survival.py`, `bb il-survival 2026`; saved output `reports/outputs/il-survival-2026.json`; tests `tests/test_il_survival.py`.
+- **What it found:** the 2 mph flag is 6.87 times the daily hazard (4.14 to 11.40) on 2024–25. On 2026 it adds a small ranking gain (AUC +0.007, +0.001 to +0.014) and no accuracy. Every drop together makes log loss worse (+0.0035), and the hazard doesn't beat the logistic model. At a budget of five alerts a week set on 2024–25, the flag model ran 6.4 a week on 2026, right 11.6% of the time, catching 16 of 173 stints. There's also a one-week watch list with the inputs behind each risk, and a comparison with the 2025 matched case-control study of UCL surgery. No earlier number on the page changed.
+- **Opened as a pull request** rather than pushed to main, for review.
+
 ## 2026-12-02 (later): market board, Soroka and Pivetta signed (28 of 38)
 **Changed**
 - **New signings before the lockout:** Michael Soroka with the Brewers (one year, $16.5M) and Nick Pivetta with the Nationals (one year, $10M). My call was closer on both. Hiromi Itoh's line now carries terms (Cubs, one year, $8M), so he is off the terms-pending list. He was never a call, because he has no MLB record.

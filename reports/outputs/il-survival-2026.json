@@ -1,0 +1,2587 @@
+{
+ "built": "2026-12-04",
+ "train": [
+  2024,
+  2025
+ ],
+ "test": 2026,
+ "horizon_days": 14,
+ "flag_mph": 2.0,
+ "sample": {
+  "intervals_train": 36613,
+  "intervals_test": 18631,
+  "events_train": 339,
+  "events_test": 176,
+  "pitchers_train": 913,
+  "pitchers_test": 721,
+  "pitcher_days_train": 137261,
+  "pitcher_days_test": 69792,
+  "censoring_test": {
+   "next_outing": 17378,
+   "season_end": 558,
+   "horizon": 383,
+   "arm_il": 176,
+   "other_il": 136
+  },
+  "censoring_train": {
+   "next_outing": 34210,
+   "season_end": 1025,
+   "horizon": 790,
+   "arm_il": 339,
+   "other_il": 249
+  },
+  "scored_test": 16549,
+  "scored_test_events": 639,
+  "scored_test_stints": 173,
+  "dropped_unknown_14": 2082,
+  "flag_intervals_train": 331,
+  "flag_intervals_test": 163,
+  "weeks_train": 48.42857142857143,
+  "weeks_test": 24.142857142857142
+ },
+ "metrics": {
+  "baseline": {
+   "auc": 0.5487406666410924,
+   "brier": 0.037315347306987615,
+   "log_loss": 0.1647517639682464,
+   "calibration": {
+    "slope": 0.4146347660588965,
+    "slope_se": 0.07836733254954882,
+    "intercept_at_slope_1": 0.09871027148197352,
+    "mean_predicted": 0.03516658266561645,
+    "observed": 0.03861260499123814
+   }
+  },
+  "flag": {
+   "auc": 0.5555168499649338,
+   "brier": 0.0373112330409677,
+   "log_loss": 0.16450251930593882,
+   "calibration": {
+    "slope": 0.47147540247249364,
+    "slope_se": 0.06848024730706823,
+    "intercept_at_slope_1": 0.11441972055359377,
+    "mean_predicted": 0.03467881508076023,
+    "observed": 0.03861260499123814
+   }
+  },
+  "tracking": {
+   "auc": 0.55985841721184,
+   "brier": 0.037607214924144323,
+   "log_loss": 0.16823077707486506,
+   "calibration": {
+    "slope": 0.31858766574059433,
+    "slope_se": 0.05106184813393781,
+    "intercept_at_slope_1": 0.11241118475113279,
+    "mean_predicted": 0.03478989496283822,
+    "observed": 0.03861260499123814
+   }
+  },
+  "logistic_naive": {
+   "auc": 0.5597696451774408,
+   "brier": 0.037092307216609596,
+   "log_loss": 0.16334803120684588,
+   "calibration": {
+    "slope": 0.5608535935108823,
+    "slope_se": 0.10287198248562751,
+    "intercept_at_slope_1": 0.09389982844547874,
+    "mean_predicted": 0.035293912318348115,
+    "observed": 0.03861260499123814
+   }
+  },
+  "logistic_tracking": {
+   "auc": 0.565274150665569,
+   "brier": 0.03708957010800025,
+   "log_loss": 0.16375454685379826,
+   "calibration": {
+    "slope": 0.48927856996367464,
+    "slope_se": 0.07950269292796991,
+    "intercept_at_slope_1": 0.08112123672951756,
+    "mean_predicted": 0.03574177130143773,
+    "observed": 0.03861260499123814
+   }
+  }
+ },
+ "compare": {
+  "flag_vs_baseline": {
+   "auc": {
+    "diff": 0.006776183323841334,
+    "lo": 0.0013753592279676097,
+    "hi": 0.01436514647873405,
+    "p": 0.0040000000000000036
+   },
+   "log_loss": {
+    "diff": -0.00024924466230757947,
+    "lo": -0.0012811282656337978,
+    "hi": 0.0006800106972106553,
+    "p": 0.6140000000000001
+   },
+   "brier": {
+    "diff": -4.114266019913937e-06,
+    "lo": -0.0002237081457462006,
+    "hi": 0.00019515888995113957,
+    "p": 0.998
+   }
+  },
+  "tracking_vs_baseline": {
+   "auc": {
+    "diff": 0.011117750570747598,
+    "lo": -0.02316535586071089,
+    "hi": 0.04030585322964527,
+    "p": 0.512
+   },
+   "log_loss": {
+    "diff": 0.0034790131066186614,
+    "lo": 0.000677586268308749,
+    "hi": 0.00644853964862801,
+    "p": 0.008
+   },
+   "brier": {
+    "diff": 0.0002918676171567089,
+    "lo": -1.5010487706101743e-05,
+    "hi": 0.0006241941046091064,
+    "p": 0.07
+   }
+  },
+  "baseline_vs_logistic_naive": {
+   "auc": {
+    "diff": -0.011028978536348322,
+    "lo": -0.02714065190892822,
+    "hi": 0.0074035997421463455,
+    "p": 0.246
+   },
+   "log_loss": {
+    "diff": 0.0014037327614005168,
+    "lo": 0.0003276513858444442,
+    "hi": 0.0024015844026753557,
+    "p": 0.012
+   },
+   "brier": {
+    "diff": 0.0002230400903780183,
+    "lo": 5.706846463254794e-05,
+    "hi": 0.0003629796869598349,
+    "p": 0.008
+   }
+  }
+ },
+ "deciles": {
+  "baseline": [
+   {
+    "bin": 0,
+    "n": 1655,
+    "events": 42,
+    "predicted": 0.015496450673471444,
+    "observed": 0.025377643504531724,
+    "lo": 0.018829106880770777,
+    "hi": 0.034124472291586605
+   },
+   {
+    "bin": 1,
+    "n": 1655,
+    "events": 69,
+    "predicted": 0.021201607855109945,
+    "observed": 0.04169184290030212,
+    "lo": 0.03307578919548907,
+    "hi": 0.05243062684809218
+   },
+   {
+    "bin": 2,
+    "n": 1655,
+    "events": 59,
+    "predicted": 0.024130802089055648,
+    "observed": 0.03564954682779456,
+    "lo": 0.02773760162840655,
+    "hi": 0.04571220816657326
+   },
+   {
+    "bin": 3,
+    "n": 1655,
+    "events": 61,
+    "predicted": 0.026704411704980134,
+    "observed": 0.036858006042296075,
+    "lo": 0.02880032567524554,
+    "hi": 0.047060805369454575
+   },
+   {
+    "bin": 4,
+    "n": 1655,
+    "events": 52,
+    "predicted": 0.02923377918091871,
+    "observed": 0.03141993957703928,
+    "lo": 0.024040184645691437,
+    "hi": 0.040970000775267384
+   },
+   {
+    "bin": 5,
+    "n": 1654,
+    "events": 50,
+    "predicted": 0.0319507721314698,
+    "observed": 0.030229746070133012,
+    "lo": 0.023004667943903427,
+    "hi": 0.03963195548260486
+   },
+   {
+    "bin": 6,
+    "n": 1655,
+    "events": 71,
+    "predicted": 0.035243230192479304,
+    "observed": 0.042900302114803626,
+    "lo": 0.03415028295545772,
+    "hi": 0.05376745433784383
+   },
+   {
+    "bin": 7,
+    "n": 1655,
+    "events": 65,
+    "predicted": 0.0399660240035099,
+    "observed": 0.03927492447129909,
+    "lo": 0.030933361170255864,
+    "hi": 0.04975041237388481
+   },
+   {
+    "bin": 8,
+    "n": 1655,
+    "events": 66,
+    "predicted": 0.04729189238992551,
+    "observed": 0.03987915407854985,
+    "lo": 0.03146811933547072,
+    "hi": 0.0504213148335301
+   },
+   {
+    "bin": 9,
+    "n": 1655,
+    "events": 104,
+    "predicted": 0.0804449133473081,
+    "observed": 0.06283987915407856,
+    "lo": 0.052130207847514404,
+    "hi": 0.07557433006617187
+   }
+  ],
+  "flag": [
+   {
+    "bin": 0,
+    "n": 1655,
+    "events": 42,
+    "predicted": 0.015124726401091821,
+    "observed": 0.025377643504531724,
+    "lo": 0.018829106880770777,
+    "hi": 0.034124472291586605
+   },
+   {
+    "bin": 1,
+    "n": 1655,
+    "events": 67,
+    "predicted": 0.020487306184246514,
+    "observed": 0.0404833836858006,
+    "lo": 0.0320034513832075,
+    "hi": 0.051091643410653455
+   },
+   {
+    "bin": 2,
+    "n": 1655,
+    "events": 60,
+    "predicted": 0.023236496068111852,
+    "observed": 0.03625377643504532,
+    "lo": 0.02826863517760995,
+    "hi": 0.046386835242230015
+   },
+   {
+    "bin": 3,
+    "n": 1655,
+    "events": 61,
+    "predicted": 0.025569516067772694,
+    "observed": 0.036858006042296075,
+    "lo": 0.02880032567524554,
+    "hi": 0.047060805369454575
+   },
+   {
+    "bin": 4,
+    "n": 1655,
+    "events": 48,
+    "predicted": 0.02787213891637167,
+    "observed": 0.029003021148036254,
+    "lo": 0.021944669281485626,
+    "hi": 0.03824287364003262
+   },
+   {
+    "bin": 5,
+    "n": 1654,
+    "events": 55,
+    "predicted": 0.03034193520840696,
+    "observed": 0.03325272067714631,
+    "lo": 0.025635907520873823,
+    "hi": 0.04303265526582425
+   },
+   {
+    "bin": 6,
+    "n": 1655,
+    "events": 67,
+    "predicted": 0.03343162353749324,
+    "observed": 0.0404833836858006,
+    "lo": 0.0320034513832075,
+    "hi": 0.051091643410653455
+   },
+   {
+    "bin": 7,
+    "n": 1655,
+    "events": 62,
+    "predicted": 0.037991373882924444,
+    "observed": 0.03746223564954683,
+    "lo": 0.02933265788278721,
+    "hi": 0.04773413378677304
+   },
+   {
+    "bin": 8,
+    "n": 1655,
+    "events": 68,
+    "predicted": 0.044892245499717216,
+    "observed": 0.04108761329305136,
+    "lo": 0.03253934522233071,
+    "hi": 0.05176141019639041
+   },
+   {
+    "bin": 9,
+    "n": 1655,
+    "events": 109,
+    "predicted": 0.08783816857024386,
+    "observed": 0.06586102719033232,
+    "lo": 0.05488774693514019,
+    "hi": 0.07884509410284678
+   }
+  ],
+  "tracking": [
+   {
+    "bin": 0,
+    "n": 1655,
+    "events": 47,
+    "predicted": 0.00784569815376175,
+    "observed": 0.0283987915407855,
+    "lo": 0.021422983036929223,
+    "hi": 0.03755889925972888
+   },
+   {
+    "bin": 1,
+    "n": 1655,
+    "events": 56,
+    "predicted": 0.013043644483714112,
+    "observed": 0.033836858006042296,
+    "lo": 0.02614860479441039,
+    "hi": 0.043684223125989005
+   },
+   {
+    "bin": 2,
+    "n": 1655,
+    "events": 49,
+    "predicted": 0.016751577516617693,
+    "observed": 0.029607250755287008,
+    "lo": 0.022467258087662992,
+    "hi": 0.038925945458715396
+   },
+   {
+    "bin": 3,
+    "n": 1655,
+    "events": 59,
+    "predicted": 0.02032960929822027,
+    "observed": 0.03564954682779456,
+    "lo": 0.02773760162840655,
+    "hi": 0.04571220816657326
+   },
+   {
+    "bin": 4,
+    "n": 1655,
+    "events": 54,
+    "predicted": 0.02407380212646161,
+    "observed": 0.03262839879154079,
+    "lo": 0.025092868025947145,
+    "hi": 0.04232863864473196
+   },
+   {
+    "bin": 5,
+    "n": 1654,
+    "events": 73,
+    "predicted": 0.028559010534683574,
+    "observed": 0.044135429262394194,
+    "lo": 0.035248232739386764,
+    "hi": 0.0551353117439945
+   },
+   {
+    "bin": 6,
+    "n": 1655,
+    "events": 56,
+    "predicted": 0.03404561683176004,
+    "observed": 0.033836858006042296,
+    "lo": 0.02614860479441039,
+    "hi": 0.043684223125989005
+   },
+   {
+    "bin": 7,
+    "n": 1655,
+    "events": 72,
+    "predicted": 0.04130778455630041,
+    "observed": 0.04350453172205438,
+    "lo": 0.034688311409187635,
+    "hi": 0.054435086508974044
+   },
+   {
+    "bin": 8,
+    "n": 1655,
+    "events": 80,
+    "predicted": 0.05383527103202786,
+    "observed": 0.04833836858006042,
+    "lo": 0.03901002342726681,
+    "hi": 0.05975865948977602
+   },
+   {
+    "bin": 9,
+    "n": 1655,
+    "events": 93,
+    "predicted": 0.10810317020998404,
+    "observed": 0.056193353474320244,
+    "lo": 0.04609108318918434,
+    "hi": 0.06835118785104036
+   }
+  ]
+ },
+ "decision": {
+  "baseline_5_per_week": {
+   "target_per_week": 5,
+   "train": {
+    "p_vs_base_rate": 2.4719050108914475e-09,
+    "alerts": 242,
+    "true_alerts": 31,
+    "alerts_per_club_season": 8.066666666666666,
+    "false_alarms_per_club_season": 7.033333333333333,
+    "precision": 0.128099173553719,
+    "precision_lo": 0.09173155386211873,
+    "precision_hi": 0.17608967736969883,
+    "base_rate": 0.03698936594036346,
+    "lift": 3.4631351551212965,
+    "stints": 338,
+    "stints_caught": 26,
+    "share_caught": 0.07692307692307693,
+    "median_days_to_effective": 2.0,
+    "median_days_first_alert_to_effective": 1.5,
+    "median_days_to_announced": 2.0,
+    "alerts_per_week": 4.997050147492625,
+    "false_alarms_per_week": 4.35693215339233,
+    "cut": 0.11661544072649245
+   },
+   "test": {
+    "p_vs_base_rate": 0.002186896517578274,
+    "alerts": 216,
+    "true_alerts": 18,
+    "alerts_per_club_season": 7.2,
+    "false_alarms_per_club_season": 6.6,
+    "precision": 0.08333333333333333,
+    "precision_lo": 0.053360300690832134,
+    "precision_hi": 0.12786836576719945,
+    "base_rate": 0.03861260499123814,
+    "lift": 2.1581898800208656,
+    "stints": 173,
+    "stints_caught": 18,
+    "share_caught": 0.10404624277456648,
+    "median_days_to_effective": 1.0,
+    "median_days_first_alert_to_effective": 1.0,
+    "median_days_to_announced": 1.0,
+    "alerts_per_week": 8.946745562130177,
+    "false_alarms_per_week": 8.201183431952662,
+    "cut": 0.11661544072649245
+   }
+  },
+  "baseline_10_per_week": {
+   "target_per_week": 10,
+   "train": {
+    "p_vs_base_rate": 3.7206166924034343e-10,
+    "alerts": 484,
+    "true_alerts": 49,
+    "alerts_per_club_season": 16.133333333333333,
+    "false_alarms_per_club_season": 14.5,
+    "precision": 0.1012396694214876,
+    "precision_lo": 0.07742835075627647,
+    "precision_hi": 0.13133121382370194,
+    "base_rate": 0.03698936594036346,
+    "lift": 2.736993912918444,
+    "stints": 338,
+    "stints_caught": 42,
+    "share_caught": 0.1242603550295858,
+    "median_days_to_effective": 4.0,
+    "median_days_first_alert_to_effective": 5.0,
+    "median_days_to_announced": 4.0,
+    "alerts_per_week": 9.99410029498525,
+    "false_alarms_per_week": 8.982300884955752,
+    "cut": 0.08436572496762182
+   },
+   "test": {
+    "p_vs_base_rate": 0.0029761238931244323,
+    "alerts": 346,
+    "true_alerts": 25,
+    "alerts_per_club_season": 11.533333333333333,
+    "false_alarms_per_club_season": 10.7,
+    "precision": 0.07225433526011561,
+    "precision_lo": 0.04941674962083391,
+    "precision_hi": 0.10448604524404208,
+    "base_rate": 0.03861260499123814,
+    "lift": 1.871262901752196,
+    "stints": 173,
+    "stints_caught": 24,
+    "share_caught": 0.13872832369942195,
+    "median_days_to_effective": 1.0,
+    "median_days_first_alert_to_effective": 1.0,
+    "median_days_to_announced": 2.0,
+    "alerts_per_week": 14.331360946745562,
+    "false_alarms_per_week": 13.29585798816568,
+    "cut": 0.08436572496762182
+   }
+  },
+  "baseline_20_per_week": {
+   "target_per_week": 20,
+   "train": {
+    "p_vs_base_rate": 7.635853817611174e-10,
+    "alerts": 969,
+    "true_alerts": 77,
+    "alerts_per_club_season": 32.3,
+    "false_alarms_per_club_season": 29.733333333333334,
+    "precision": 0.07946336429308566,
+    "precision_lo": 0.06404736275847278,
+    "precision_hi": 0.09820063321538358,
+    "base_rate": 0.03698936594036346,
+    "lift": 2.1482759239831632,
+    "stints": 338,
+    "stints_caught": 66,
+    "share_caught": 0.1952662721893491,
+    "median_days_to_effective": 2.0,
+    "median_days_first_alert_to_effective": 2.0,
+    "median_days_to_announced": 5.0,
+    "alerts_per_week": 20.008849557522122,
+    "false_alarms_per_week": 18.418879056047196,
+    "cut": 0.06688584419584787
+   },
+   "test": {
+    "p_vs_base_rate": 2.2540483923020014e-05,
+    "alerts": 557,
+    "true_alerts": 43,
+    "alerts_per_club_season": 18.566666666666666,
+    "false_alarms_per_club_season": 17.133333333333333,
+    "precision": 0.07719928186714542,
+    "precision_lo": 0.05781626817818137,
+    "precision_hi": 0.1023744166782915,
+    "base_rate": 0.03861260499123814,
+    "lift": 1.999328506446619,
+    "stints": 173,
+    "stints_caught": 36,
+    "share_caught": 0.20809248554913296,
+    "median_days_to_effective": 3.0,
+    "median_days_first_alert_to_effective": 3.0,
+    "median_days_to_announced": 4.0,
+    "alerts_per_week": 23.071005917159763,
+    "false_alarms_per_week": 21.28994082840237,
+    "cut": 0.06688584419584787
+   }
+  },
+  "flag_5_per_week": {
+   "target_per_week": 5,
+   "train": {
+    "p_vs_base_rate": 7.557786066596906e-14,
+    "alerts": 242,
+    "true_alerts": 38,
+    "alerts_per_club_season": 8.066666666666666,
+    "false_alarms_per_club_season": 6.8,
+    "precision": 0.15702479338842976,
+    "precision_lo": 0.11658959807122862,
+    "precision_hi": 0.2081788707314476,
+    "base_rate": 0.03698936594036346,
+    "lift": 4.245133415955138,
+    "stints": 338,
+    "stints_caught": 32,
+    "share_caught": 0.09467455621301775,
+    "median_days_to_effective": 2.5,
+    "median_days_first_alert_to_effective": 2.5,
+    "median_days_to_announced": 3.5,
+    "alerts_per_week": 4.997050147492625,
+    "false_alarms_per_week": 4.212389380530973,
+    "cut": 0.18373879412757851
+   },
+   "test": {
+    "p_vs_base_rate": 3.441877329525911e-05,
+    "alerts": 155,
+    "true_alerts": 18,
+    "alerts_per_club_season": 5.166666666666667,
+    "false_alarms_per_club_season": 4.566666666666666,
+    "precision": 0.11612903225806452,
+    "precision_lo": 0.07473138547397101,
+    "precision_hi": 0.17609459462192323,
+    "base_rate": 0.03861260499123814,
+    "lift": 3.0075420263516586,
+    "stints": 173,
+    "stints_caught": 16,
+    "share_caught": 0.09248554913294797,
+    "median_days_to_effective": 2.0,
+    "median_days_first_alert_to_effective": 2.0,
+    "median_days_to_announced": 3.0,
+    "alerts_per_week": 6.420118343195266,
+    "false_alarms_per_week": 5.674556213017752,
+    "cut": 0.18373879412757851
+   }
+  },
+  "flag_10_per_week": {
+   "target_per_week": 10,
+   "train": {
+    "p_vs_base_rate": 1.091521151253652e-17,
+    "alerts": 484,
+    "true_alerts": 63,
+    "alerts_per_club_season": 16.133333333333333,
+    "false_alarms_per_club_season": 14.033333333333333,
+    "precision": 0.13016528925619836,
+    "precision_lo": 0.10307642572622938,
+    "precision_hi": 0.1630788181070149,
+    "base_rate": 0.03698936594036346,
+    "lift": 3.518992173752286,
+    "stints": 338,
+    "stints_caught": 51,
+    "share_caught": 0.15088757396449703,
+    "median_days_to_effective": 2.0,
+    "median_days_first_alert_to_effective": 3.0,
+    "median_days_to_announced": 4.0,
+    "alerts_per_week": 9.99410029498525,
+    "false_alarms_per_week": 8.693215339233038,
+    "cut": 0.11574356039538138
+   },
+   "test": {
+    "p_vs_base_rate": 4.3699931072607694e-06,
+    "alerts": 324,
+    "true_alerts": 31,
+    "alerts_per_club_season": 10.8,
+    "false_alarms_per_club_season": 9.766666666666667,
+    "precision": 0.09567901234567901,
+    "precision_lo": 0.06822473142774976,
+    "precision_hi": 0.1326088418588618,
+    "base_rate": 0.03861260499123814,
+    "lift": 2.477921714098031,
+    "stints": 173,
+    "stints_caught": 29,
+    "share_caught": 0.1676300578034682,
+    "median_days_to_effective": 2.0,
+    "median_days_first_alert_to_effective": 2.0,
+    "median_days_to_announced": 3.0,
+    "alerts_per_week": 13.420118343195266,
+    "false_alarms_per_week": 12.136094674556213,
+    "cut": 0.11574356039538138
+   }
+  },
+  "flag_20_per_week": {
+   "target_per_week": 20,
+   "train": {
+    "p_vs_base_rate": 3.4726779332860324e-18,
+    "alerts": 969,
+    "true_alerts": 97,
+    "alerts_per_club_season": 32.3,
+    "false_alarms_per_club_season": 29.066666666666666,
+    "precision": 0.1001031991744066,
+    "precision_lo": 0.08275574461969666,
+    "precision_hi": 0.12060891412844894,
+    "base_rate": 0.03698936594036346,
+    "lift": 2.7062696704722966,
+    "stints": 338,
+    "stints_caught": 78,
+    "share_caught": 0.23076923076923078,
+    "median_days_to_effective": 2.0,
+    "median_days_first_alert_to_effective": 2.5,
+    "median_days_to_announced": 4.0,
+    "alerts_per_week": 20.008849557522122,
+    "false_alarms_per_week": 18.00589970501475,
+    "cut": 0.06835664120932854
+   },
+   "test": {
+    "p_vs_base_rate": 3.14921117391853e-07,
+    "alerts": 571,
+    "true_alerts": 49,
+    "alerts_per_club_season": 19.033333333333335,
+    "false_alarms_per_club_season": 17.4,
+    "precision": 0.08581436077057793,
+    "precision_lo": 0.06551858703849518,
+    "precision_hi": 0.11164604405292199,
+    "base_rate": 0.03861260499123814,
+    "lift": 2.2224442197062504,
+    "stints": 173,
+    "stints_caught": 42,
+    "share_caught": 0.24277456647398843,
+    "median_days_to_effective": 3.0,
+    "median_days_first_alert_to_effective": 4.0,
+    "median_days_to_announced": 3.0,
+    "alerts_per_week": 23.650887573964496,
+    "false_alarms_per_week": 21.62130177514793,
+    "cut": 0.06835664120932854
+   }
+  },
+  "tracking_5_per_week": {
+   "target_per_week": 5,
+   "train": {
+    "p_vs_base_rate": 4.682189081170605e-23,
+    "alerts": 242,
+    "true_alerts": 50,
+    "alerts_per_club_season": 8.066666666666666,
+    "false_alarms_per_club_season": 6.4,
+    "precision": 0.2066115702479339,
+    "precision_lo": 0.16037749870495807,
+    "precision_hi": 0.2620148059334758,
+    "base_rate": 0.03698936594036346,
+    "lift": 5.5857018630988655,
+    "stints": 338,
+    "stints_caught": 39,
+    "share_caught": 0.11538461538461539,
+    "median_days_to_effective": 1.0,
+    "median_days_first_alert_to_effective": 1.0,
+    "median_days_to_announced": 2.5,
+    "alerts_per_week": 4.997050147492625,
+    "false_alarms_per_week": 3.9646017699115044,
+    "cut": 0.17119243919430882
+   },
+   "test": {
+    "p_vs_base_rate": 0.00014481813263645603,
+    "alerts": 158,
+    "true_alerts": 17,
+    "alerts_per_club_season": 5.266666666666667,
+    "false_alarms_per_club_season": 4.7,
+    "precision": 0.10759493670886076,
+    "precision_lo": 0.06826860722930307,
+    "precision_hi": 0.16555013900157944,
+    "base_rate": 0.03861260499123814,
+    "lift": 2.7865236425585866,
+    "stints": 173,
+    "stints_caught": 16,
+    "share_caught": 0.09248554913294797,
+    "median_days_to_effective": 1.0,
+    "median_days_first_alert_to_effective": 1.0,
+    "median_days_to_announced": 1.0,
+    "alerts_per_week": 6.544378698224852,
+    "false_alarms_per_week": 5.840236686390533,
+    "cut": 0.17119243919430882
+   }
+  },
+  "tracking_10_per_week": {
+   "target_per_week": 10,
+   "train": {
+    "p_vs_base_rate": 3.680031944672183e-28,
+    "alerts": 484,
+    "true_alerts": 79,
+    "alerts_per_club_season": 16.133333333333333,
+    "false_alarms_per_club_season": 13.5,
+    "precision": 0.16322314049586778,
+    "precision_lo": 0.13297274338330892,
+    "precision_hi": 0.1987775624536677,
+    "base_rate": 0.03698936594036346,
+    "lift": 4.412704471848104,
+    "stints": 338,
+    "stints_caught": 60,
+    "share_caught": 0.17751479289940827,
+    "median_days_to_effective": 3.0,
+    "median_days_first_alert_to_effective": 4.0,
+    "median_days_to_announced": 4.0,
+    "alerts_per_week": 9.99410029498525,
+    "false_alarms_per_week": 8.362831858407079,
+    "cut": 0.1308566893166399
+   },
+   "test": {
+    "p_vs_base_rate": 1.6381586929882826e-06,
+    "alerts": 309,
+    "true_alerts": 31,
+    "alerts_per_club_season": 10.3,
+    "false_alarms_per_club_season": 9.266666666666667,
+    "precision": 0.10032362459546926,
+    "precision_lo": 0.07157981069571147,
+    "precision_hi": 0.13888324792564838,
+    "base_rate": 0.03861260499123814,
+    "lift": 2.59820917594745,
+    "stints": 173,
+    "stints_caught": 28,
+    "share_caught": 0.16184971098265896,
+    "median_days_to_effective": 1.0,
+    "median_days_first_alert_to_effective": 1.0,
+    "median_days_to_announced": 2.0,
+    "alerts_per_week": 12.798816568047338,
+    "false_alarms_per_week": 11.514792899408285,
+    "cut": 0.1308566893166399
+   }
+  },
+  "tracking_20_per_week": {
+   "target_per_week": 20,
+   "train": {
+    "p_vs_base_rate": 3.562407325317747e-25,
+    "alerts": 969,
+    "true_alerts": 111,
+    "alerts_per_club_season": 32.3,
+    "false_alarms_per_club_season": 28.6,
+    "precision": 0.11455108359133127,
+    "precision_lo": 0.09600217300296132,
+    "precision_hi": 0.13614414968718677,
+    "base_rate": 0.03698936594036346,
+    "lift": 3.09686529301469,
+    "stints": 338,
+    "stints_caught": 84,
+    "share_caught": 0.2485207100591716,
+    "median_days_to_effective": 4.0,
+    "median_days_first_alert_to_effective": 4.5,
+    "median_days_to_announced": 5.0,
+    "alerts_per_week": 20.008849557522122,
+    "false_alarms_per_week": 17.716814159292035,
+    "cut": 0.10137526684010045
+   },
+   "test": {
+    "p_vs_base_rate": 2.5424344565434797e-09,
+    "alerts": 586,
+    "true_alerts": 55,
+    "alerts_per_club_season": 19.533333333333335,
+    "false_alarms_per_club_season": 17.7,
+    "precision": 0.09385665529010238,
+    "precision_lo": 0.07281837815941182,
+    "precision_hi": 0.12018530282883995,
+    "base_rate": 0.03861260499123814,
+    "lift": 2.43072580343647,
+    "stints": 173,
+    "stints_caught": 44,
+    "share_caught": 0.2543352601156069,
+    "median_days_to_effective": 2.0,
+    "median_days_first_alert_to_effective": 2.0,
+    "median_days_to_announced": 3.0,
+    "alerts_per_week": 24.272189349112427,
+    "false_alarms_per_week": 21.994082840236686,
+    "cut": 0.10137526684010045
+   }
+  }
+ },
+ "coefficients": [
+  {
+   "model": "baseline",
+   "term": "const",
+   "coef": -5.173749870528196,
+   "se": 0.5468204278210304,
+   "hazard_ratio": 0.0056632923390934325,
+   "hr_lo": 0.0019391260268103246,
+   "hr_hi": 0.01653986366775302,
+   "p": 3.035123343728633e-21
+  },
+  {
+   "model": "baseline",
+   "term": "starter",
+   "coef": 1.9664932902219832,
+   "se": 0.2690835374477324,
+   "hazard_ratio": 7.145575044452034,
+   "hr_lo": 4.216854862044729,
+   "hr_hi": 12.1083709035073,
+   "p": 2.7091698560163094e-13
+  },
+  {
+   "model": "baseline",
+   "term": "age",
+   "coef": -0.030966748304522562,
+   "se": 0.016096809914337804,
+   "hazard_ratio": 0.9695078103185232,
+   "hr_lo": 0.9393975666308206,
+   "hr_hi": 1.0005831691046014,
+   "p": 0.05438195248111189
+  },
+  {
+   "model": "baseline",
+   "term": "il_365",
+   "coef": 0.5247400090908465,
+   "se": 0.1182018995004191,
+   "hazard_ratio": 1.6900194015747771,
+   "hr_lo": 1.3405289650006542,
+   "hr_hi": 2.1306257844997583,
+   "p": 9.022953456826837e-06
+  },
+  {
+   "model": "baseline",
+   "term": "pitches100",
+   "coef": -3.0187803422776684,
+   "se": 0.3950479293554451,
+   "hazard_ratio": 0.04886077545709993,
+   "hr_lo": 0.022526243226750783,
+   "hr_hi": 0.10598195865318716,
+   "p": 2.146143936097776e-14
+  },
+  {
+   "model": "baseline",
+   "term": "pitch_ratio",
+   "coef": 0.26402264521431473,
+   "se": 0.1462572999819402,
+   "hazard_ratio": 1.3021576836068365,
+   "hr_lo": 0.9776127360744343,
+   "hr_hi": 1.7344440905966472,
+   "p": 0.07104449548372917
+  },
+  {
+   "model": "baseline",
+   "term": "log_rest",
+   "coef": 0.21757922680957295,
+   "se": 0.07819517233648267,
+   "hazard_ratio": 1.2430639095942004,
+   "hr_lo": 1.066430071995113,
+   "hr_hi": 1.448953779449216,
+   "p": 0.0053939399785743435
+  },
+  {
+   "model": "baseline",
+   "term": "m5",
+   "coef": -0.15855324888482586,
+   "se": 0.1984563810418419,
+   "hazard_ratio": 0.8533775211797222,
+   "hr_lo": 0.5783779358552252,
+   "hr_hi": 1.2591303168887438,
+   "p": 0.4243295636774537
+  },
+  {
+   "model": "baseline",
+   "term": "m6",
+   "coef": -0.28937216119141096,
+   "se": 0.19948563556743515,
+   "hazard_ratio": 0.7487335039920666,
+   "hr_lo": 0.5064326138424591,
+   "hr_hi": 1.1069623967279283,
+   "p": 0.14689365215227032
+  },
+  {
+   "model": "baseline",
+   "term": "m7",
+   "coef": -0.42215284805888265,
+   "se": 0.21020573691836839,
+   "hazard_ratio": 0.6556338193777898,
+   "hr_lo": 0.43424078593895993,
+   "hr_hi": 0.9899017297106952,
+   "p": 0.044613106030217835
+  },
+  {
+   "model": "baseline",
+   "term": "m8",
+   "coef": -0.006275420536331358,
+   "se": 0.19282197755721037,
+   "hazard_ratio": 0.9937442287910394,
+   "hr_lo": 0.6809907904117877,
+   "hr_hi": 1.4501335497626193,
+   "p": 0.9740373091280911
+  },
+  {
+   "model": "baseline",
+   "term": "m9",
+   "coef": -0.2090783066692354,
+   "se": 0.20856646861478792,
+   "hazard_ratio": 0.811331700472721,
+   "hr_lo": 0.5390922431455311,
+   "hr_hi": 1.2210510104005636,
+   "p": 0.3161243358250293
+  },
+  {
+   "model": "flag",
+   "term": "const",
+   "coef": -5.261771782482386,
+   "se": 0.5480902780320446,
+   "hazard_ratio": 0.005186107918584538,
+   "hr_lo": 0.001771322692766563,
+   "hr_hi": 0.015183972662371207,
+   "p": 7.979581122254102e-22
+  },
+  {
+   "model": "flag",
+   "term": "starter",
+   "coef": 1.9495108254695943,
+   "se": 0.271542313503427,
+   "hazard_ratio": 7.0252501664589575,
+   "hr_lo": 4.125915320304822,
+   "hr_hi": 11.961985661326016,
+   "p": 7.001812769335592e-13
+  },
+  {
+   "model": "flag",
+   "term": "age",
+   "coef": -0.03097924018903248,
+   "se": 0.016262578665071116,
+   "hazard_ratio": 0.9694956994145694,
+   "hr_lo": 0.939080668636709,
+   "hr_hi": 1.0008958149972966,
+   "p": 0.05678784222887128
+  },
+  {
+   "model": "flag",
+   "term": "il_365",
+   "coef": 0.5070392648786046,
+   "se": 0.11795330170220253,
+   "hazard_ratio": 1.6603680005513097,
+   "hr_lo": 1.3176512472843167,
+   "hr_hi": 2.0922242535242708,
+   "p": 1.7184615595578307e-05
+  },
+  {
+   "model": "flag",
+   "term": "pitches100",
+   "coef": -2.9462891084261797,
+   "se": 0.39632213811285316,
+   "hazard_ratio": 0.05253429374602082,
+   "hr_lo": 0.02415942999472588,
+   "hr_hi": 0.1142349807092175,
+   "p": 1.0530098912888528e-13
+  },
+  {
+   "model": "flag",
+   "term": "pitch_ratio",
+   "coef": 0.2865946671965199,
+   "se": 0.1442472945377499,
+   "hazard_ratio": 1.3318842476741217,
+   "hr_lo": 1.0038774679052815,
+   "hr_hi": 1.7670639155832064,
+   "p": 0.04694138108418756
+  },
+  {
+   "model": "flag",
+   "term": "log_rest",
+   "coef": 0.20649946747333112,
+   "se": 0.07923482117822549,
+   "hazard_ratio": 1.2293670795461324,
+   "hr_lo": 1.0525325557910596,
+   "hr_hi": 1.4359113245061528,
+   "p": 0.009156082456340208
+  },
+  {
+   "model": "flag",
+   "term": "m5",
+   "coef": -0.12539633655446925,
+   "se": 0.19859962606696915,
+   "hazard_ratio": 0.8821472061062215,
+   "hr_lo": 0.597708797913606,
+   "hr_hi": 1.3019445187311645,
+   "p": 0.5277772627905675
+  },
+  {
+   "model": "flag",
+   "term": "m6",
+   "coef": -0.2554319523405728,
+   "se": 0.20020651742223117,
+   "hazard_ratio": 0.7745818432486847,
+   "hr_lo": 0.5231763269656229,
+   "hr_hi": 1.1467969802271911,
+   "p": 0.2020112559077378
+  },
+  {
+   "model": "flag",
+   "term": "m7",
+   "coef": -0.4062903810692727,
+   "se": 0.21128107598916157,
+   "hazard_ratio": 0.6661167116553083,
+   "hr_lo": 0.4402549491412461,
+   "hr_hi": 1.0078511880717689,
+   "p": 0.054481909226002996
+  },
+  {
+   "model": "flag",
+   "term": "m8",
+   "coef": -0.0026337823262219764,
+   "se": 0.19400175272380138,
+   "hazard_ratio": 0.9973696830354453,
+   "hr_lo": 0.681896619005431,
+   "hr_hi": 1.4587933961149349,
+   "p": 0.9891681921746415
+  },
+  {
+   "model": "flag",
+   "term": "m9",
+   "coef": -0.21437946183495968,
+   "se": 0.20962853151690164,
+   "hazard_ratio": 0.807042085241263,
+   "hr_lo": 0.5351268894809823,
+   "hr_hi": 1.2171261436372147,
+   "p": 0.30646694288954124
+  },
+  {
+   "model": "flag",
+   "term": "velo_flag",
+   "coef": 1.9271813498969428,
+   "se": 0.2584937591864108,
+   "hazard_ratio": 6.870118464984027,
+   "hr_lo": 4.139328521845375,
+   "hr_hi": 11.402459957894973,
+   "p": 8.957724586800823e-14
+  },
+  {
+   "model": "tracking",
+   "term": "const",
+   "coef": -5.30695664020795,
+   "se": 0.5508151832105247,
+   "hazard_ratio": 0.004956989688140839,
+   "hr_lo": 0.001684048775849002,
+   "hr_hi": 0.01459087594178911,
+   "p": 5.704067922583009e-22
+  },
+  {
+   "model": "tracking",
+   "term": "starter",
+   "coef": 1.9100721781085828,
+   "se": 0.2820510911281755,
+   "hazard_ratio": 6.753576241298993,
+   "hr_lo": 3.8855014136624955,
+   "hr_hi": 11.738714567612332,
+   "p": 1.2694507363186927e-11
+  },
+  {
+   "model": "tracking",
+   "term": "age",
+   "coef": -0.029667194639528393,
+   "se": 0.016418596206301893,
+   "hazard_ratio": 0.9707685567730677,
+   "hr_lo": 0.940026095245562,
+   "hr_hi": 1.002516414794937,
+   "p": 0.07077375845121403
+  },
+  {
+   "model": "tracking",
+   "term": "il_365",
+   "coef": 0.4809970430999083,
+   "se": 0.12073890872124801,
+   "hazard_ratio": 1.6176865015572637,
+   "hr_lo": 1.276789574067685,
+   "hr_hi": 2.049601336407727,
+   "p": 6.782815776794201e-05
+  },
+  {
+   "model": "tracking",
+   "term": "pitches100",
+   "coef": -3.032065677579552,
+   "se": 0.4138649598705726,
+   "hazard_ratio": 0.04821593660669802,
+   "hr_lo": 0.0214240533695524,
+   "hr_hi": 0.10851245106423539,
+   "p": 2.367353437185484e-13
+  },
+  {
+   "model": "tracking",
+   "term": "pitch_ratio",
+   "coef": 0.264633254412297,
+   "se": 0.15114982318968134,
+   "hazard_ratio": 1.3029530358656607,
+   "hr_lo": 0.9688742978962495,
+   "hr_hi": 1.7522258742519932,
+   "p": 0.07998020248775738
+  },
+  {
+   "model": "tracking",
+   "term": "log_rest",
+   "coef": 0.20002099156083486,
+   "se": 0.08138569181911579,
+   "hazard_ratio": 1.2214283975795763,
+   "hr_lo": 1.0413365534388397,
+   "hr_hi": 1.4326658614711099,
+   "p": 0.013983290869277545
+  },
+  {
+   "model": "tracking",
+   "term": "m5",
+   "coef": -0.13353602837139025,
+   "se": 0.19864464966257608,
+   "hazard_ratio": 0.8749959437308927,
+   "hr_lo": 0.592811063701685,
+   "hr_hi": 1.2915040700569496,
+   "p": 0.5014336465933233
+  },
+  {
+   "model": "tracking",
+   "term": "m6",
+   "coef": -0.2647964249796168,
+   "se": 0.20047021172497767,
+   "hazard_ratio": 0.7673621498414162,
+   "hr_lo": 0.5180321153182705,
+   "hr_hi": 1.1366952966756962,
+   "p": 0.18654249111587515
+  },
+  {
+   "model": "tracking",
+   "term": "m7",
+   "coef": -0.45019388077546546,
+   "se": 0.21362306299154601,
+   "hazard_ratio": 0.6375045397646468,
+   "hr_lo": 0.4194147112479183,
+   "hr_hi": 0.968998052098134,
+   "p": 0.03508104136289515
+  },
+  {
+   "model": "tracking",
+   "term": "m8",
+   "coef": -0.053089274182819744,
+   "se": 0.19528607229471806,
+   "hazard_ratio": 0.948295350410806,
+   "hr_lo": 0.6467147414676004,
+   "hr_hi": 1.3905111696851673,
+   "p": 0.7857343834609958
+  },
+  {
+   "model": "tracking",
+   "term": "m9",
+   "coef": -0.24694686600195884,
+   "se": 0.2106708630162489,
+   "hazard_ratio": 0.7811821997621426,
+   "hr_lo": 0.5169227902441683,
+   "hr_hi": 1.1805353541037933,
+   "p": 0.24111966377981814
+  },
+  {
+   "model": "tracking",
+   "term": "z_velo_1",
+   "coef": 0.4832271558742482,
+   "se": 0.08382662104574448,
+   "hazard_ratio": 1.6212981505847315,
+   "hr_lo": 1.3756508693198184,
+   "hr_hi": 1.9108101857189739,
+   "p": 8.185048323531913e-09
+  },
+  {
+   "model": "tracking",
+   "term": "z_velo_3",
+   "coef": 0.09328303370241525,
+   "se": 0.07237136951846905,
+   "hazard_ratio": 1.097772397888196,
+   "hr_lo": 0.9525955609530162,
+   "hr_hi": 1.2650743788471606,
+   "p": 0.19741567652246197
+  },
+  {
+   "model": "tracking",
+   "term": "z_spin_1",
+   "coef": 0.08959062993928758,
+   "se": 0.08292290211269765,
+   "hazard_ratio": 1.0937264531827182,
+   "hr_lo": 0.9296582270247116,
+   "hr_hi": 1.2867498179627803,
+   "p": 0.2799601961721496
+  },
+  {
+   "model": "tracking",
+   "term": "z_spin_3",
+   "coef": -0.06141664437579554,
+   "se": 0.07509737706059713,
+   "hazard_ratio": 0.9404313327131455,
+   "hr_lo": 0.8117137680101828,
+   "hr_hi": 1.089560293792538,
+   "p": 0.4134561170281488
+  },
+  {
+   "model": "tracking",
+   "term": "z_ivb_3",
+   "coef": -0.01463882208904739,
+   "se": 0.06343493402215734,
+   "hazard_ratio": 0.9854678045368711,
+   "hr_lo": 0.8702530106508455,
+   "hr_hi": 1.115936149479585,
+   "p": 0.8174941946208001
+  },
+  {
+   "model": "tracking",
+   "term": "z_ext_3",
+   "coef": -0.007044801687795589,
+   "se": 0.049859845872974984,
+   "hazard_ratio": 0.9929799547587495,
+   "hr_lo": 0.9005315313499817,
+   "hr_hi": 1.0949191185727474,
+   "p": 0.8876392004547511
+  },
+  {
+   "model": "tracking",
+   "term": "z_relz_3",
+   "coef": 0.1967367557643735,
+   "se": 0.061550576333158226,
+   "hazard_ratio": 1.2174235187963476,
+   "hr_lo": 1.0790679142627764,
+   "hr_hi": 1.3735187605231234,
+   "p": 0.0013918153322538787
+  },
+  {
+   "model": "tracking",
+   "term": "z_arm_3",
+   "coef": -0.07656889193510764,
+   "se": 0.05520105022514255,
+   "hazard_ratio": 0.9262890982421949,
+   "hr_lo": 0.8313013201625649,
+   "hr_hi": 1.0321305556865354,
+   "p": 0.1654139498789487
+  }
+ ],
+ "original_logistic_saved": {
+  "built": "2026-11-28",
+  "outings": 18631,
+  "events": 668,
+  "auc": {
+   "naive": 0.5684777108367466,
+   "tracking": 0.5742378461914894,
+   "velocity": 0.5775923796786542
+  },
+  "brier": {
+   "naive": 0.03452327274844967,
+   "tracking": 0.034505405924473286,
+   "velocity": 0.034487975602656304
+  },
+  "calibration_slope": {
+   "naive": 0.6193995810280424,
+   "tracking": 0.5506079218781649
+  }
+ },
+ "watch_week": {
+  "start": "2026-09-07",
+  "end": "2026-09-13",
+  "outings": 745,
+  "events": 24
+ },
+ "watch_list_last_week": [
+  {
+   "pitcher": 695611,
+   "name": "Gage Jump",
+   "team": "ATH",
+   "date": "2026-09-12",
+   "role": "SP",
+   "pitches": 44,
+   "risk_14d": 0.3988925765204023,
+   "risk_baseline": 0.09848626825740754,
+   "velo_drop_mph": 2.57346866701752,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.7144761589833626,
+     "hazard_ratio": 5.553765460080817
+    },
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "age",
+     "label": "age",
+     "log_hazard": 0.20478005348046252,
+     "hazard_ratio": 1.2272551047869829
+    }
+   ],
+   "arm_il_within_14d": 1
+  },
+  {
+   "pitcher": 669062,
+   "name": "Erik Miller",
+   "team": "BOS",
+   "date": "2026-09-13",
+   "role": "RP",
+   "pitches": 16,
+   "risk_14d": 0.3137905097294289,
+   "risk_baseline": 0.04568459411641753,
+   "velo_drop_mph": 2.686183634336814,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.8249090931231007,
+     "hazard_ratio": 6.202231168010991
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5349331374565869,
+     "hazard_ratio": 1.7073340817385618
+    },
+    {
+     "input": "il_365",
+     "label": "IL stint in the last year",
+     "log_hazard": 0.32780264440031986,
+     "hazard_ratio": 1.3879150324549863
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 668678,
+   "name": "Zac Gallen",
+   "team": "AZ",
+   "date": "2026-09-09",
+   "role": "SP",
+   "pitches": 68,
+   "risk_14d": 0.3050913497782943,
+   "risk_baseline": 0.10808392579800688,
+   "velo_drop_mph": 1.8519249239144457,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.2199344969448036,
+     "hazard_ratio": 3.3869658697427187
+    },
+    {
+     "input": "log_rest",
+     "label": "days of rest",
+     "log_hazard": 0.526081255758735,
+     "hazard_ratio": 1.692287655269623
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 676428,
+   "name": "Brant Hurter",
+   "team": "DET",
+   "date": "2026-09-08",
+   "role": "RP",
+   "pitches": 12,
+   "risk_14d": 0.24012515820097793,
+   "risk_baseline": 0.09045294877969258,
+   "velo_drop_mph": 1.8741512318823794,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.058297891178829,
+     "hazard_ratio": 2.881462250534825
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.6562157645597689,
+     "hazard_ratio": 1.9274844607589103
+    },
+    {
+     "input": "log_rest",
+     "label": "days of rest",
+     "log_hazard": 0.526081255758735,
+     "hazard_ratio": 1.692287655269623
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 699044,
+   "name": "Miguel Ullola",
+   "team": "HOU",
+   "date": "2026-09-11",
+   "role": "SP",
+   "pitches": 13,
+   "risk_14d": 0.2237453565189766,
+   "risk_baseline": 0.24717614419288186,
+   "velo_drop_mph": 0.30471928222424083,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.6258951077839734,
+     "hazard_ratio": 1.8699189875905504
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.20634454405309255,
+     "hazard_ratio": 1.2291766365458618
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 641835,
+   "name": "Tim Mayza",
+   "team": "PHI",
+   "date": "2026-09-12",
+   "role": "SP",
+   "pitches": 31,
+   "risk_14d": 0.21380372005450957,
+   "risk_baseline": 0.11547935220968134,
+   "velo_drop_mph": 1.2300058315787055,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.8430273163613488,
+     "hazard_ratio": 2.3233899774876536
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.09857975267811005,
+     "hazard_ratio": 1.1036024161330142
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 664126,
+   "name": "Pete Fairbanks",
+   "team": "MIA",
+   "date": "2026-09-12",
+   "role": "RP",
+   "pitches": 22,
+   "risk_14d": 0.20513895162735424,
+   "risk_baseline": 0.05429030454369536,
+   "velo_drop_mph": 2.098473481377731,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.280743602688222,
+     "hazard_ratio": 3.5993151911562
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.35300919680181375,
+     "hazard_ratio": 1.4233442335882371
+    },
+    {
+     "input": "il_365",
+     "label": "IL stint in the last year",
+     "log_hazard": 0.32780264440031986,
+     "hazard_ratio": 1.3879150324549863
+    }
+   ],
+   "arm_il_within_14d": 1
+  },
+  {
+   "pitcher": 656302,
+   "name": "Dylan Cease",
+   "team": "TOR",
+   "date": "2026-09-07",
+   "role": "SP",
+   "pitches": 94,
+   "risk_14d": 0.17940730029297275,
+   "risk_baseline": 0.03252960593863084,
+   "velo_drop_mph": 2.2918527207265336,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.6076571932811297,
+     "hazard_ratio": 4.9911043269335025
+    },
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.40754250572705714,
+     "hazard_ratio": 1.5031193353564483
+    }
+   ],
+   "arm_il_within_14d": 1
+  },
+  {
+   "pitcher": 656302,
+   "name": "Dylan Cease",
+   "team": "TOR",
+   "date": "2026-09-13",
+   "role": "SP",
+   "pitches": 94,
+   "risk_14d": 0.17755989178498338,
+   "risk_baseline": 0.033792243794684075,
+   "velo_drop_mph": 2.2697772858948735,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.5951744993256751,
+     "hazard_ratio": 4.929189137257126
+    },
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.4231982863602698,
+     "hazard_ratio": 1.5268370169075558
+    }
+   ],
+   "arm_il_within_14d": 1
+  },
+  {
+   "pitcher": 641329,
+   "name": "Bryan Baker",
+   "team": "TB",
+   "date": "2026-09-08",
+   "role": "RP",
+   "pitches": 9,
+   "risk_14d": 0.17729960230418512,
+   "risk_baseline": 0.029938131764044227,
+   "velo_drop_mph": 1.9643951075155428,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.284353127600355,
+     "hazard_ratio": 3.612330484386881
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.7471777348871554,
+     "hazard_ratio": 2.111033704539335
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.472889266636136,
+     "hazard_ratio": 1.6046236877593645
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 675848,
+   "name": "Juan Mejia",
+   "team": "COL",
+   "date": "2026-09-12",
+   "role": "RP",
+   "pitches": 34,
+   "risk_14d": 0.1765890012666876,
+   "risk_baseline": 0.021398786655989502,
+   "velo_drop_mph": 2.3785893771941176,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.6815786695005908,
+     "hazard_ratio": 5.374033100219321
+    },
+    {
+     "input": "z_relz_3",
+     "label": "release height drop, last 3",
+     "log_hazard": 0.40038658783861225,
+     "hazard_ratio": 1.492401530417804
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.39447752515677775,
+     "hazard_ratio": 1.4836088400917704
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 682982,
+   "name": "Daniel Espino",
+   "team": "CLE",
+   "date": "2026-09-12",
+   "role": "SP",
+   "pitches": 26,
+   "risk_14d": 0.16808782731001687,
+   "risk_baseline": 0.1565187458869238,
+   "velo_drop_mph": 0.3465745342708857,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.24768162767444632,
+     "hazard_ratio": 1.281052015753403
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.23172656969863165,
+     "hazard_ratio": 1.2607749476197774
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 676617,
+   "name": "Riley O'Brien",
+   "team": "STL",
+   "date": "2026-09-11",
+   "role": "RP",
+   "pitches": 11,
+   "risk_14d": 0.16442527163752915,
+   "risk_baseline": 0.030575264661824662,
+   "velo_drop_mph": 2.5773825633626473,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.5695770513688503,
+     "hazard_ratio": 4.804615658360538
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.6865364213355645,
+     "hazard_ratio": 1.986822087546271
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.35461615348457265,
+     "hazard_ratio": 1.4256333248589304
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 694037,
+   "name": "Daniel Palencia",
+   "team": "CHC",
+   "date": "2026-09-09",
+   "role": "RP",
+   "pitches": 19,
+   "risk_14d": 0.16305571653695186,
+   "risk_baseline": 0.04978873840954331,
+   "velo_drop_mph": 1.1251848638619977,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.7161435556122981,
+     "hazard_ratio": 2.046525660532611
+    },
+    {
+     "input": "z_relz_3",
+     "label": "release height drop, last 3",
+     "log_hazard": 0.6672399626725418,
+     "hazard_ratio": 1.9488509893413233
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.44397116712920026,
+     "hazard_ratio": 1.5588855378286277
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 641329,
+   "name": "Bryan Baker",
+   "team": "TB",
+   "date": "2026-09-12",
+   "role": "RP",
+   "pitches": 20,
+   "risk_14d": 0.15207521965917176,
+   "risk_baseline": 0.022531683390082793,
+   "velo_drop_mph": 2.2427163360181908,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.5527721298448693,
+     "hazard_ratio": 4.724549109563374
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.4136505103534047,
+     "hazard_ratio": 1.512328491363472
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.3643229143253944,
+     "hazard_ratio": 1.439538986873949
+    }
+   ],
+   "arm_il_within_14d": 0
+  }
+ ],
+ "watch_list_season_top": [
+  {
+   "pitcher": 605540,
+   "name": "Brandon Woodruff",
+   "team": "MIL",
+   "date": "2026-04-30",
+   "role": "SP",
+   "pitches": 21,
+   "risk_14d": 0.9784551585105262,
+   "velo_drop_mph": 6.357201181805725,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 2.433970391862948,
+     "hazard_ratio": 11.404070942366664
+    },
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.3833298535776093,
+     "hazard_ratio": 1.4671618988623567
+    }
+   ],
+   "arm_il_within_14d": 1
+  },
+  {
+   "pitcher": 663542,
+   "name": "Bryan Hudson",
+   "team": "CWS",
+   "date": "2026-08-18",
+   "role": "SP",
+   "pitches": 17,
+   "risk_14d": 0.7457806106925062,
+   "velo_drop_mph": 0.6054014923704045,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_relz_3",
+     "label": "release height drop, last 3",
+     "log_hazard": 0.9828462656496892,
+     "hazard_ratio": 2.6720507951367805
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5046124806807913,
+     "hazard_ratio": 1.6563435309597243
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 663542,
+   "name": "Bryan Hudson",
+   "team": "CWS",
+   "date": "2026-05-23",
+   "role": "SP",
+   "pitches": 16,
+   "risk_14d": 0.6087759979516861,
+   "velo_drop_mph": 1.330760018039669,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.9244698313528085,
+     "hazard_ratio": 2.5205315992333777
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5349331374565869,
+     "hazard_ratio": 1.7073340817385618
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 667463,
+   "name": "John King",
+   "team": "MIA",
+   "date": "2026-05-31",
+   "role": "SP",
+   "pitches": 30,
+   "risk_14d": 0.5942349051846849,
+   "velo_drop_mph": 1.8556748066501143,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.2393425010510801,
+     "hazard_ratio": 3.453342149317305
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.35993855460021673,
+     "hazard_ratio": 1.4332413457671802
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 663542,
+   "name": "Bryan Hudson",
+   "team": "CWS",
+   "date": "2026-06-14",
+   "role": "SP",
+   "pitches": 9,
+   "risk_14d": 0.5892648914415575,
+   "velo_drop_mph": 1.482946157635297,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.9930907073573421,
+     "hazard_ratio": 2.6995651577570734
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.7471777348871554,
+     "hazard_ratio": 2.111033704539335
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 699134,
+   "name": "Bradgley Rodriguez",
+   "team": "SD",
+   "date": "2026-06-17",
+   "role": "SP",
+   "pitches": 17,
+   "risk_14d": 0.5707851584143311,
+   "velo_drop_mph": 1.7181468873553798,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.0679786099717237,
+     "hazard_ratio": 2.909492333061939
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5046124806807913,
+     "hazard_ratio": 1.6563435309597243
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 689254,
+   "name": "Mason Fluharty",
+   "team": "TOR",
+   "date": "2026-05-16",
+   "role": "SP",
+   "pitches": 18,
+   "risk_14d": 0.5672083526562832,
+   "velo_drop_mph": 2.1019417229998822,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.1905128143370909,
+     "hazard_ratio": 3.2887673020432535
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.47429182390499586,
+     "hazard_ratio": 1.606875843395848
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 669022,
+   "name": "MacKenzie Gore",
+   "team": "TEX",
+   "date": "2026-05-18",
+   "role": "SP",
+   "pitches": 28,
+   "risk_14d": 0.4865602183409076,
+   "velo_drop_mph": 1.4368586966143775,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.8802704091062022,
+     "hazard_ratio": 2.411551723803712
+    },
+    {
+     "input": "il_365",
+     "label": "IL stint in the last year",
+     "log_hazard": 0.32780264440031986,
+     "hazard_ratio": 1.3879150324549863
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 801403,
+   "name": "Chase Dollander",
+   "team": "COL",
+   "date": "2026-05-14",
+   "role": "SP",
+   "pitches": 28,
+   "risk_14d": 0.42748359992494195,
+   "velo_drop_mph": 1.329652306822083,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.875843087722008,
+     "hazard_ratio": 2.4008986090702833
+    },
+    {
+     "input": "il_365",
+     "label": "IL stint in the last year",
+     "log_hazard": 0.32780264440031986,
+     "hazard_ratio": 1.3879150324549863
+    }
+   ],
+   "arm_il_within_14d": 1
+  },
+  {
+   "pitcher": 678868,
+   "name": "Eddy Yean",
+   "team": "WSH",
+   "date": "2026-07-27",
+   "role": "SP",
+   "pitches": 20,
+   "risk_14d": 0.41447087663141574,
+   "velo_drop_mph": 2.1364215230172903,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.2832230691941326,
+     "hazard_ratio": 3.6082506456191674
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.4136505103534047,
+     "hazard_ratio": 1.512328491363472
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 689254,
+   "name": "Mason Fluharty",
+   "team": "TOR",
+   "date": "2026-08-21",
+   "role": "SP",
+   "pitches": 14,
+   "risk_14d": 0.4045816441295553,
+   "velo_drop_mph": 0.4843384891730551,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_relz_3",
+     "label": "release height drop, last 3",
+     "log_hazard": 0.7557829550659532,
+     "hazard_ratio": 2.129277999878876
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5955744510081779,
+     "hazard_ratio": 1.8140727416162674
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 695611,
+   "name": "Gage Jump",
+   "team": "ATH",
+   "date": "2026-09-12",
+   "role": "SP",
+   "pitches": 44,
+   "risk_14d": 0.3988925765204023,
+   "velo_drop_mph": 2.57346866701752,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.7144761589833626,
+     "hazard_ratio": 5.553765460080817
+    },
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "age",
+     "label": "age",
+     "log_hazard": 0.20478005348046252,
+     "hazard_ratio": 1.2272551047869829
+    }
+   ],
+   "arm_il_within_14d": 1
+  },
+  {
+   "pitcher": 669062,
+   "name": "Erik Miller",
+   "team": "BOS",
+   "date": "2026-08-09",
+   "role": "SP",
+   "pitches": 17,
+   "risk_14d": 0.3976688588507022,
+   "velo_drop_mph": 0.0829451241519763,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5046124806807913,
+     "hazard_ratio": 1.6563435309597243
+    },
+    {
+     "input": "z_relz_3",
+     "label": "release height drop, last 3",
+     "log_hazard": 0.41564641639177885,
+     "hazard_ratio": 1.5153499712232974
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 682254,
+   "name": "Mason Montgomery",
+   "team": "PIT",
+   "date": "2026-05-14",
+   "role": "SP",
+   "pitches": 14,
+   "risk_14d": 0.3966465834847525,
+   "velo_drop_mph": 1.0656142353976037,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.7152940300468574,
+     "hazard_ratio": 2.0447878229369065
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5955744510081779,
+     "hazard_ratio": 1.8140727416162674
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 663554,
+   "name": "Casey Mize",
+   "team": "SD",
+   "date": "2026-08-22",
+   "role": "SP",
+   "pitches": 47,
+   "risk_14d": 0.3884372165263168,
+   "velo_drop_mph": 1.8631359812751318,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.222044333505539,
+     "hazard_ratio": 3.394119357856453
+    },
+    {
+     "input": "il_365",
+     "label": "IL stint in the last year",
+     "log_hazard": 0.32780264440031986,
+     "hazard_ratio": 1.3879150324549863
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 663542,
+   "name": "Bryan Hudson",
+   "team": "CWS",
+   "date": "2026-04-24",
+   "role": "SP",
+   "pitches": 17,
+   "risk_14d": 0.3883526010604351,
+   "velo_drop_mph": 0.6671529853117875,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5046124806807913,
+     "hazard_ratio": 1.6563435309597243
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.45425089943902136,
+     "hazard_ratio": 1.5749931127943027
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 668390,
+   "name": "Cole Winn",
+   "team": "TEX",
+   "date": "2026-07-30",
+   "role": "SP",
+   "pitches": 12,
+   "risk_14d": 0.3694531840996166,
+   "velo_drop_mph": 0.79242866777372,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.6562157645597689,
+     "hazard_ratio": 1.9274844607589103
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.42321325406145244,
+     "hazard_ratio": 1.5268598703188105
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 663855,
+   "name": "Jordan Hicks",
+   "team": "CWS",
+   "date": "2026-08-01",
+   "role": "SP",
+   "pitches": 8,
+   "risk_14d": 0.3691231852083697,
+   "velo_drop_mph": 0.8254625214940148,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.777498391662951,
+     "hazard_ratio": 2.1760218964784666
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.445725328806969,
+     "hazard_ratio": 1.5616224749123726
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 641329,
+   "name": "Bryan Baker",
+   "team": "TB",
+   "date": "2026-09-04",
+   "role": "RP",
+   "pitches": 15,
+   "risk_14d": 0.3689266290449053,
+   "velo_drop_mph": 4.175123872467736,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 2.433970391862948,
+     "hazard_ratio": 11.404070942366664
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.5652537942323824,
+     "hazard_ratio": 1.7598943770903883
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.472889266636136,
+     "hazard_ratio": 1.6046236877593645
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 680755,
+   "name": "Braydon Fisher",
+   "team": "TOR",
+   "date": "2026-05-26",
+   "role": "SP",
+   "pitches": 12,
+   "risk_14d": 0.36692299394166605,
+   "velo_drop_mph": 1.058604486998533,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.6562157645597689,
+     "hazard_ratio": 1.9274844607589103
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.5583276729837349,
+     "hazard_ratio": 1.7477472500464828
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 669160,
+   "name": "Dustin May",
+   "team": "MIL",
+   "date": "2026-08-26",
+   "role": "SP",
+   "pitches": 1,
+   "risk_14d": 0.3644996857622663,
+   "velo_drop_mph": 0.8128701724551632,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.9897429890935195,
+     "hazard_ratio": 2.6905428846145747
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.3666307683866825,
+     "hazard_ratio": 1.4428650693513865
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 678906,
+   "name": "Kai-Wei Teng",
+   "team": "HOU",
+   "date": "2026-04-28",
+   "role": "SP",
+   "pitches": 42,
+   "risk_14d": 0.3638025906486721,
+   "velo_drop_mph": 1.8654924709794318,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.1597513924769636,
+     "hazard_ratio": 3.1891403332756196
+    },
+    {
+     "input": "z_velo_3",
+     "label": "velocity drop, last 3",
+     "log_hazard": 0.24837260299012293,
+     "hazard_ratio": 1.2819374969619846
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 687941,
+   "name": "Alec Gamboa",
+   "team": "BOS",
+   "date": "2026-08-29",
+   "role": "SP",
+   "pitches": 18,
+   "risk_14d": 0.3531362931405906,
+   "velo_drop_mph": 1.2414690001484772,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 0.7626045567552552,
+     "hazard_ratio": 2.143852741301521
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.47429182390499586,
+     "hazard_ratio": 1.606875843395848
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 668984,
+   "name": "Casey Legumina",
+   "team": "TB",
+   "date": "2026-08-08",
+   "role": "SP",
+   "pitches": 13,
+   "risk_14d": 0.3518704881607637,
+   "velo_drop_mph": 0.3075475005817323,
+   "top_inputs": [
+    {
+     "input": "starter",
+     "label": "starter",
+     "log_hazard": 1.4745634095605138,
+     "hazard_ratio": 4.369127837024238
+    },
+    {
+     "input": "z_relz_3",
+     "label": "release height drop, last 3",
+     "log_hazard": 0.7561987306606539,
+     "hazard_ratio": 2.130163485774515
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.6258951077839734,
+     "hazard_ratio": 1.8699189875905504
+    }
+   ],
+   "arm_il_within_14d": 0
+  },
+  {
+   "pitcher": 668674,
+   "name": "Lucas Erceg",
+   "team": "KC",
+   "date": "2026-04-26",
+   "role": "RP",
+   "pitches": 21,
+   "risk_14d": 0.34675637471127063,
+   "velo_drop_mph": 3.10104000543739,
+   "top_inputs": [
+    {
+     "input": "z_velo_1",
+     "label": "velocity drop, this outing",
+     "log_hazard": 1.9208340657657035,
+     "hazard_ratio": 6.8266499704524595
+    },
+    {
+     "input": "pitches100",
+     "label": "pitches this outing",
+     "log_hazard": 0.3833298535776093,
+     "hazard_ratio": 1.4671618988623567
+    },
+    {
+     "input": "il_365",
+     "label": "IL stint in the last year",
+     "log_hazard": 0.32780264440031986,
+     "hazard_ratio": 1.3879150324549863
+    }
+   ],
+   "arm_il_within_14d": 0
+  }
+ ]
+}
