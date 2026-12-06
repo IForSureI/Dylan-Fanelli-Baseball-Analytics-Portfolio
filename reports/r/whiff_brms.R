@@ -8,6 +8,8 @@
 #   no pooling  2025, every hitter on his own:           ~ 0 + batter   (each with a weak N(-1.1, 1.5) prior)
 #   hierarchical 2025, the PyMC one-season model:        ~ 1 + (1 | batter)
 #   two-season  2024 and 2025, the PyMC two-season model: ~ 0 + season + (0 + season | batter)
+#               (4 chains of 4,000 draws: its league means mix slowly, and at 1,000 and 2,000 R-hat was 1.020 and
+#               1.017; the 2025 models use 4 chains of 1,000)
 #               The correlation of a hitter's two season effects is rho, the year-to-year talent correlation.
 # Priors match the PyMC script: intercepts N(logit 0.25 = -1.1, 1); talent spreads HalfNormal(0.5) on the logit
 # scale; rho uniform on (-1, 1) (LKJ(1) on a 2 x 2 correlation matrix).
@@ -41,6 +43,7 @@ OUT <- "reports/r/output"
 DATA <- "data/r"
 dir.create(OUT, showWarnings = FALSE, recursive = TRUE)
 dir.create(DATA, showWarnings = FALSE, recursive = TRUE)
+dir.create(file.path(DATA, "fits"), showWarnings = FALSE, recursive = TRUE)
 options(mc.cores = 4, brms.backend = "cmdstanr")
 CHAINS <- 4; ITER <- 2000; WARMUP <- 1000; ADAPT <- 0.9
 
@@ -55,8 +58,11 @@ cat(sprintf("2025: %d hitters, %s swings\n", nrow(h25), format(sum(h25$swings), 
 pri_int <- prior(normal(-1.1, 1), class = Intercept)
 pri_sd <- prior(normal(0, 0.5), class = sd)                    # half-normal: sd is bounded at 0
 
-fit <- function(formula, data, prior, ...) {
-  brm(formula, data = data, family = binomial(), prior = prior, chains = CHAINS, iter = ITER, warmup = WARMUP,
+fit <- function(formula, data, prior, iter = ITER, name = NULL, ...) {
+  # fits are cached in data/r/fits/ (not committed); brms refits when the model or data change, but not when
+  # only the sampler settings do, so delete the .rds after changing iter or adapt_delta
+  file <- if (is.null(name)) NULL else file.path(DATA, "fits", name)
+  brm(formula, data = data, file = file, file_refit = "on_change", family = binomial(), prior = prior, chains = CHAINS, iter = iter, warmup = WARMUP,
       seed = SEED, control = list(adapt_delta = ADAPT), refresh = 0, silent = 2, ...)
 }
 
@@ -64,10 +70,13 @@ diag_of <- function(m) {
   s <- summarise_draws(as_draws_df(m), "rhat", "ess_bulk", "ess_tail")
   s <- s[!grepl("^(lp__|lprior)", s$variable), ]
   np <- nuts_params(m)
-  list(max_rhat = max(s$rhat, na.rm = TRUE), min_ess_bulk = min(s$ess_bulk, na.rm = TRUE),
+  worst <- s[order(-s$rhat), ][1:min(5, nrow(s)), ]
+  list(max_rhat = max(s$rhat, na.rm = TRUE),
+       worst_rhat = lapply(seq_len(nrow(worst)), function(i) list(variable = worst$variable[i], rhat = worst$rhat[i],
+                                                                  ess_bulk = worst$ess_bulk[i])), min_ess_bulk = min(s$ess_bulk, na.rm = TRUE),
        min_ess_tail = min(s$ess_tail, na.rm = TRUE),
        divergences = sum(np$Value[np$Parameter == "divergent__"]), n_params_checked = nrow(s),
-       chains = CHAINS, draws_per_chain = ITER - WARMUP, adapt_delta = ADAPT)
+       chains = nchains(m), draws_per_chain = ndraws(m) / nchains(m), adapt_delta = ADAPT)
 }
 
 # ---------------------------------------------------------------- prior predictive check (hierarchical model)
@@ -88,19 +97,51 @@ p0 <- ggplot() +
 ggsave("reports/r/whiff_brms_prior.png", p0, width = 8, height = 4.2, dpi = 150, bg = "white")
 
 # ---------------------------------------------------------------- the three 2025 models
-m_pool <- fit(whiffs | trials(swings) ~ 1, h25, pri_int)
-m_nopool <- fit(whiffs | trials(swings) ~ 0 + batter_f, h25, prior(normal(-1.1, 1.5), class = b))
-m_hier <- fit(whiffs | trials(swings) ~ 1 + (1 | batter_f), h25, c(pri_int, pri_sd))
+m_pool <- fit(whiffs | trials(swings) ~ 1, h25, pri_int, name = "pooled")
+m_nopool <- fit(whiffs | trials(swings) ~ 0 + batter_f, h25, prior(normal(-1.1, 1.5), class = b), name = "no_pooling")
+m_hier <- fit(whiffs | trials(swings) ~ 1 + (1 | batter_f), h25, c(pri_int, pri_sd), name = "hierarchical")
 
-# LOO: each row is one hitter's season, so this is leave-one-hitter-out
+# LOO: each row is one hitter's season, so this is leave-one-hitter-out. PSIS-LOO flags hundreds of hitters
+# (Pareto k > 0.7: with one parameter per hitter, dropping him moves his own parameter a lot), so the comparison
+# that counts is exact 10-fold cross-validation: refit on 90% of hitters, score the held-out 10%.
 loos <- list(pooled = loo(m_pool), no_pooling = loo(m_nopool), hierarchical = loo(m_hier))
-cmp <- loo_compare(loos)
+cmp <- as.data.frame(loo_compare(loos))
+set.seed(SEED)
+folds <- loo::kfold_split_random(K = 10, N = nrow(h25))
+# No pooling: a held-out hitter has no parameter of his own, so his forecast is the prior, N(-1.1, 1.5) on the
+# logit, whatever the other hitters did. brms won't predict an unseen fixed-effect level, so his held-out log
+# score is that integral, done by quadrature (no refit needed: the other 90% don't enter it).
+nopool_kfold <- function(y, n) {
+  gh <- gauss_hermite(80)
+  pt <- sapply(seq_along(y), function(i) {
+    p <- plogis(-1.1 + 1.5 * sqrt(2) * gh$x)
+    log(sum(gh$w * dbinom(y[i], n[i], p)) / sqrt(pi))
+  })
+  est <- matrix(c(sum(pt), sqrt(length(pt)) * sd(pt)), 1, dimnames = list("elpd_kfold", c("Estimate", "SE")))
+  structure(list(estimates = est, pointwise = cbind(elpd_kfold = pt)), class = c("kfold", "loo"))
+}
+gauss_hermite <- function(m) {                                 # Gauss-Hermite nodes and weights (Golub-Welsch)
+  i <- seq_len(m - 1); J <- matrix(0, m, m); J[cbind(i, i + 1)] <- J[cbind(i + 1, i)] <- sqrt(i / 2)
+  e <- eigen(J, symmetric = TRUE)
+  list(x = e$values, w = sqrt(pi) * e$vectors[1, ]^2)
+}
+kfs <- list(pooled = kfold(m_pool, folds = folds, chains = 2, seed = SEED),
+            no_pooling = nopool_kfold(h25$whiffs, h25$swings),
+            hierarchical = kfold(m_hier, folds = folds, chains = 2, seed = SEED, allow_new_levels = TRUE,
+                                 sample_new_levels = "gaussian"))
+kpt <- sapply(kfs, function(k) k$pointwise[, "elpd_kfold"])          # hitter by hitter, same folds
+kbest <- names(which.max(colSums(kpt)))
+kcmp <- data.frame(model = colnames(kpt), elpd_diff = colSums(kpt - kpt[, kbest]),
+                   se_diff = apply(kpt - kpt[, kbest], 2, function(d) sqrt(length(d)) * sd(d)))
+row_of <- function(tab, k) if ("model" %in% names(tab)) tab[tab$model == k, ] else tab[k, ]
 loo_tbl <- lapply(names(loos), function(k) {
-  l <- loos[[k]]
+  l <- loos[[k]]; kf <- kfs[[k]]
   list(model = k, elpd_loo = l$estimates["elpd_loo", "Estimate"], se = l$estimates["elpd_loo", "SE"],
        p_loo = l$estimates["p_loo", "Estimate"], looic = l$estimates["looic", "Estimate"],
-       elpd_diff_vs_best = cmp[k, "elpd_diff"], se_diff = cmp[k, "se_diff"],
-       pareto_k_over_0.7 = sum(pareto_k_values(l) > 0.7), pareto_k_over_1 = sum(pareto_k_values(l) > 1))
+       elpd_diff_vs_best = row_of(cmp, k)$elpd_diff, se_diff = row_of(cmp, k)$se_diff,
+       pareto_k_over_0.7 = sum(pareto_k_values(l) > 0.7), pareto_k_over_1 = sum(pareto_k_values(l) > 1),
+       elpd_kfold10 = kf$estimates["elpd_kfold", "Estimate"], se_kfold10 = kf$estimates["elpd_kfold", "SE"],
+       kfold10_diff_vs_best = row_of(kcmp, k)$elpd_diff, kfold10_se_diff = row_of(kcmp, k)$se_diff)
 })
 
 # ---------------------------------------------------------------- posterior predictive check (hierarchical)
@@ -119,7 +160,8 @@ ggsave("reports/r/whiff_brms_ppc.png", p1, width = 8, height = 4.2, dpi = 150, b
 two <- bind_rows(h24, h25 |> select(-batter_f)) |>
   mutate(season_f = factor(season), batter_f = factor(batter))
 m_two <- fit(whiffs | trials(swings) ~ 0 + season_f + (0 + season_f | batter_f), two,
-             c(prior(normal(-1.1, 1), class = b), pri_sd, prior(lkj(1), class = cor)))
+             c(prior(normal(-1.1, 1), class = b), pri_sd, prior(lkj(1), class = cor)),
+             iter = WARMUP + 4000, name = "two_season")
 
 # ---------------------------------------------------------------- 2025 estimates and 2026 forecast draws
 d1 <- as_draws_matrix(m_hier)
@@ -174,5 +216,5 @@ res <- list(
   loo = loo_tbl)
 write_json(res, file.path(OUT, "brms_fit.json"), auto_unbox = TRUE, digits = NA, pretty = TRUE)
 cat("wrote", file.path(OUT, "brms_fit.json"), "\n")
-print(cmp)
+print(cmp); print(kcmp)
 str(res[c("one_season", "two_season")])

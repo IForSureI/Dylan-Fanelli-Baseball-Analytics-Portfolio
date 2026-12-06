@@ -53,7 +53,7 @@ def brms_methods(t, lg25, lg26, rng) -> dict:
     out = {}
     for key, name in BRMS.items():
         p = pd.read_parquet(DATA / f"brms_p2026_{key}.parquet")
-        p26 = p[[str(b) for b in t["batter"]]].to_numpy()
+        p26 = p[[str(int(b)) for b in t["batter"]]].to_numpy()
         p26 = 1 / (1 + np.exp(-(logit(np.clip(p26, 1e-9, 1 - 1e-9)) + dl)))
         pit = wh.pit_binomial_mixture(y2, n2, p26, rng)
         sims = rng.binomial(n2[None, :], p26) / n2[None, :]
@@ -99,9 +99,10 @@ def main() -> dict:
         d = 100 * np.abs(methods[a]["est"] - methods[b]["est"])
         agree[a] = {"mean_abs_diff_pts": float(d.mean()), "max_abs_diff_pts": float(d.max()),
                     "coverage95_same_call": float((methods[a]["cov95"] == methods[b]["cov95"]).mean())}
-    # 2025 posterior means against PyMC's and the Atlas's
+    # 2025 posterior means against PyMC's and the Atlas's (by MLBAM id: the PyMC counts file's player_name column
+    # holds the pitcher's name, since Savant's pitch rows name the pitcher, so it isn't used here)
     e = pd.read_csv(DATA / "brms_est_2025.csv").merge(
-        pd.read_csv(BAYES_OUT / "estimates_2025.csv")[["batter", "player_name", "bayes_est", "atlas_est", "bayes_lo95", "bayes_hi95"]],
+        pd.read_csv(BAYES_OUT / "estimates_2025.csv")[["batter", "bayes_est", "atlas_est", "bayes_lo95", "bayes_hi95"]],
         on="batter")
     d25 = 100 * (e["brms_est"] - e["bayes_est"])
     reg = e["swings"] >= 3 * wh.ATLAS["M"]
@@ -111,7 +112,7 @@ def main() -> dict:
              "regulars_max_abs_diff_pts": float(d25[reg].abs().max()),
              "width95_brms_pts": float(100 * (e["brms_hi95"] - e["brms_lo95"]).mean()),
              "width95_pymc_pts": float(100 * (e["bayes_hi95"] - e["bayes_lo95"]).mean()),
-             "largest_gap": {"name": worst["player_name"], "swings": int(worst["swings"]), "whiffs": int(worst["whiffs"]),
+             "largest_gap": {"batter": int(worst["batter"]), "swings": int(worst["swings"]), "whiffs": int(worst["whiffs"]),
                              "brms_pct": float(100 * worst["brms_est"]), "pymc_pct": float(100 * worst["bayes_est"]),
                              "atlas_pct": float(100 * worst["atlas_est"])}}
     fit = json.loads((ROOT / "reports" / "r" / "output" / "brms_fit.json").read_text())

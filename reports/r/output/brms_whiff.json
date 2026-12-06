@@ -1,0 +1,780 @@
+{
+ "built": "2026-12-05",
+ "targets_2026": 520,
+ "league_2025": 0.25247977260396764,
+ "league_2026": 0.2506956021507901,
+ "score": [
+  {
+   "method": "PyMC one-season (talent fixed)",
+   "hitters": 520,
+   "mae_pts": 3.5060000409764855,
+   "rmse_pts": 4.9751770780859506,
+   "cov80": 69.23076923076923,
+   "cov95": 86.34615384615385,
+   "width80_pts": NaN
+  },
+  {
+   "method": "PyMC 2025 only + learned rho",
+   "hitters": 520,
+   "mae_pts": 3.4946182381163178,
+   "rmse_pts": 4.9406930923375825,
+   "cov80": 82.3076923076923,
+   "cov95": 95.96153846153847,
+   "width80_pts": NaN
+  },
+  {
+   "method": "PyMC two-season (learned rho)",
+   "hitters": 520,
+   "mae_pts": 3.3286769811941648,
+   "rmse_pts": 4.688987571739286,
+   "cov80": 82.88461538461539,
+   "cov95": 96.15384615384616,
+   "width80_pts": NaN
+  },
+  {
+   "method": "Atlas closed form",
+   "hitters": 520,
+   "mae_pts": 3.494096245796697,
+   "rmse_pts": 4.954416187066068,
+   "cov80": 80.76923076923077,
+   "cov95": 95.76923076923077,
+   "width80_pts": NaN
+  },
+  {
+   "method": "brms one-season (talent fixed)",
+   "hitters": 520,
+   "mae_pts": 3.504237078504427,
+   "rmse_pts": 4.9719897012085115,
+   "cov80": 69.03846153846153,
+   "cov95": 86.34615384615385,
+   "width80_pts": 9.074061434236228
+  },
+  {
+   "method": "brms 2025 only + learned rho",
+   "hitters": 520,
+   "mae_pts": 3.4901060882854504,
+   "rmse_pts": 4.934550993795175,
+   "cov80": 81.92307692307692,
+   "cov95": 95.76923076923077,
+   "width80_pts": 11.345867162146801
+  },
+  {
+   "method": "brms two-season (learned rho)",
+   "hitters": 520,
+   "mae_pts": 3.329714280030655,
+   "rmse_pts": 4.688096789267285,
+   "cov80": 83.26923076923077,
+   "cov95": 95.96153846153847,
+   "width80_pts": 11.04431598727326
+  }
+ ],
+ "score_by_bucket": [
+  {
+   "bucket": "all",
+   "method": "PyMC one-season (talent fixed)",
+   "hitters": 520,
+   "mae_pts": 3.5060000409764855,
+   "rmse_pts": 4.9751770780859506,
+   "cov80": 69.23076923076923,
+   "cov95": 86.34615384615385,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "all",
+   "method": "PyMC 2025 only + learned rho",
+   "hitters": 520,
+   "mae_pts": 3.4946182381163178,
+   "rmse_pts": 4.9406930923375825,
+   "cov80": 82.3076923076923,
+   "cov95": 95.96153846153847,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "all",
+   "method": "PyMC two-season (learned rho)",
+   "hitters": 520,
+   "mae_pts": 3.3286769811941648,
+   "rmse_pts": 4.688987571739286,
+   "cov80": 82.88461538461539,
+   "cov95": 96.15384615384616,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "all",
+   "method": "Atlas closed form",
+   "hitters": 520,
+   "mae_pts": 3.494096245796697,
+   "rmse_pts": 4.954416187066068,
+   "cov80": 80.76923076923077,
+   "cov95": 95.76923076923077,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "all",
+   "method": "brms one-season (talent fixed)",
+   "hitters": 520,
+   "mae_pts": 3.504237078504427,
+   "rmse_pts": 4.9719897012085115,
+   "cov80": 69.03846153846153,
+   "cov95": 86.34615384615385,
+   "width80_pts": 9.074061434236228
+  },
+  {
+   "bucket": "all",
+   "method": "brms 2025 only + learned rho",
+   "hitters": 520,
+   "mae_pts": 3.4901060882854504,
+   "rmse_pts": 4.934550993795175,
+   "cov80": 81.92307692307692,
+   "cov95": 95.76923076923077,
+   "width80_pts": 11.345867162146801
+  },
+  {
+   "bucket": "all",
+   "method": "brms two-season (learned rho)",
+   "hitters": 520,
+   "mae_pts": 3.329714280030655,
+   "rmse_pts": 4.688096789267285,
+   "cov80": 83.26923076923077,
+   "cov95": 95.96153846153847,
+   "width80_pts": 11.04431598727326
+  },
+  {
+   "bucket": "< M/4",
+   "method": "PyMC one-season (talent fixed)",
+   "hitters": 10,
+   "mae_pts": 8.559050628727572,
+   "rmse_pts": 9.759778658007336,
+   "cov80": 70.0,
+   "cov95": 100.0,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "< M/4",
+   "method": "PyMC 2025 only + learned rho",
+   "hitters": 10,
+   "mae_pts": 8.56068387282468,
+   "rmse_pts": 9.739495974005335,
+   "cov80": 60.0,
+   "cov95": 100.0,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "< M/4",
+   "method": "PyMC two-season (learned rho)",
+   "hitters": 10,
+   "mae_pts": 6.470118995360228,
+   "rmse_pts": 8.288780521570102,
+   "cov80": 80.0,
+   "cov95": 100.0,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "< M/4",
+   "method": "Atlas closed form",
+   "hitters": 10,
+   "mae_pts": 9.015634417979946,
+   "rmse_pts": 10.213941548134589,
+   "cov80": 70.0,
+   "cov95": 90.0,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "< M/4",
+   "method": "brms one-season (talent fixed)",
+   "hitters": 10,
+   "mae_pts": 8.550635076545898,
+   "rmse_pts": 9.743101653290163,
+   "cov80": 70.0,
+   "cov95": 100.0,
+   "width80_pts": 24.10677467053616
+  },
+  {
+   "bucket": "< M/4",
+   "method": "brms 2025 only + learned rho",
+   "hitters": 10,
+   "mae_pts": 8.588843542867803,
+   "rmse_pts": 9.774913524128673,
+   "cov80": 60.0,
+   "cov95": 100.0,
+   "width80_pts": 23.939124550261646
+  },
+  {
+   "bucket": "< M/4",
+   "method": "brms two-season (learned rho)",
+   "hitters": 10,
+   "mae_pts": 6.475988785707143,
+   "rmse_pts": 8.315808821166117,
+   "cov80": 70.0,
+   "cov95": 100.0,
+   "width80_pts": 22.72965634815257
+  },
+  {
+   "bucket": "M/4 to M",
+   "method": "PyMC one-season (talent fixed)",
+   "hitters": 30,
+   "mae_pts": 6.263902953305675,
+   "rmse_pts": 7.573849182793278,
+   "cov80": 80.0,
+   "cov95": 96.66666666666667,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M/4 to M",
+   "method": "PyMC 2025 only + learned rho",
+   "hitters": 30,
+   "mae_pts": 6.080643233418962,
+   "rmse_pts": 7.394624712641859,
+   "cov80": 83.33333333333334,
+   "cov95": 96.66666666666667,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M/4 to M",
+   "method": "PyMC two-season (learned rho)",
+   "hitters": 30,
+   "mae_pts": 5.154432465369499,
+   "rmse_pts": 6.211307369678163,
+   "cov80": 86.66666666666667,
+   "cov95": 96.66666666666667,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M/4 to M",
+   "method": "Atlas closed form",
+   "hitters": 30,
+   "mae_pts": 5.7742037483861735,
+   "rmse_pts": 7.115825471486699,
+   "cov80": 73.33333333333333,
+   "cov95": 96.66666666666667,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M/4 to M",
+   "method": "brms one-season (talent fixed)",
+   "hitters": 30,
+   "mae_pts": 6.25873317610213,
+   "rmse_pts": 7.566781236523799,
+   "cov80": 80.0,
+   "cov95": 96.66666666666667,
+   "width80_pts": 17.553755278251646
+  },
+  {
+   "bucket": "M/4 to M",
+   "method": "brms 2025 only + learned rho",
+   "hitters": 30,
+   "mae_pts": 6.094443776962728,
+   "rmse_pts": 7.396619033661482,
+   "cov80": 80.0,
+   "cov95": 96.66666666666667,
+   "width80_pts": 18.18355895955273
+  },
+  {
+   "bucket": "M/4 to M",
+   "method": "brms two-season (learned rho)",
+   "hitters": 30,
+   "mae_pts": 5.172409875166672,
+   "rmse_pts": 6.220328041248077,
+   "cov80": 86.66666666666667,
+   "cov95": 96.66666666666667,
+   "width80_pts": 16.873096933352176
+  },
+  {
+   "bucket": "M to 3M",
+   "method": "PyMC one-season (talent fixed)",
+   "hitters": 67,
+   "mae_pts": 5.14482576279004,
+   "rmse_pts": 7.63711384872034,
+   "cov80": 73.13432835820896,
+   "cov95": 92.53731343283582,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M to 3M",
+   "method": "PyMC 2025 only + learned rho",
+   "hitters": 67,
+   "mae_pts": 5.141257604931207,
+   "rmse_pts": 7.598793469755248,
+   "cov80": 82.08955223880598,
+   "cov95": 97.01492537313433,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M to 3M",
+   "method": "PyMC two-season (learned rho)",
+   "hitters": 67,
+   "mae_pts": 5.138148318341369,
+   "rmse_pts": 7.406561544715077,
+   "cov80": 82.08955223880598,
+   "cov95": 97.01492537313433,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M to 3M",
+   "method": "Atlas closed form",
+   "hitters": 67,
+   "mae_pts": 5.184690788981914,
+   "rmse_pts": 7.665336905760009,
+   "cov80": 80.59701492537313,
+   "cov95": 97.01492537313433,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "M to 3M",
+   "method": "brms one-season (talent fixed)",
+   "hitters": 67,
+   "mae_pts": 5.130784513477347,
+   "rmse_pts": 7.629663854092737,
+   "cov80": 74.6268656716418,
+   "cov95": 92.53731343283582,
+   "width80_pts": 14.350392382320612
+  },
+  {
+   "bucket": "M to 3M",
+   "method": "brms 2025 only + learned rho",
+   "hitters": 67,
+   "mae_pts": 5.12036990166314,
+   "rmse_pts": 7.5870000264394655,
+   "cov80": 80.59701492537313,
+   "cov95": 97.01492537313433,
+   "width80_pts": 15.53962056234917
+  },
+  {
+   "bucket": "M to 3M",
+   "method": "brms two-season (learned rho)",
+   "hitters": 67,
+   "mae_pts": 5.137578590617352,
+   "rmse_pts": 7.40027364650368,
+   "cov80": 83.5820895522388,
+   "cov95": 97.01492537313433,
+   "width80_pts": 14.953025071507229
+  },
+  {
+   "bucket": "3M +",
+   "method": "PyMC one-season (talent fixed)",
+   "hitters": 413,
+   "mae_pts": 2.917455448703132,
+   "rmse_pts": 3.9025674942894293,
+   "cov80": 67.79661016949152,
+   "cov95": 84.26150121065376,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "3M +",
+   "method": "PyMC 2025 only + learned rho",
+   "hitters": 413,
+   "mae_pts": 2.9169760013541848,
+   "rmse_pts": 3.885700380730088,
+   "cov80": 82.80871670702179,
+   "cov95": 95.64164648910412,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "3M +",
+   "method": "PyMC two-season (learned rho)",
+   "hitters": 413,
+   "mae_pts": 2.8264453486135754,
+   "rmse_pts": 3.783856366517739,
+   "cov80": 82.80871670702179,
+   "cov95": 95.88377723970945,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "3M +",
+   "method": "Atlas closed form",
+   "hitters": 413,
+   "mae_pts": 2.9205164850390064,
+   "rmse_pts": 3.894804500726591,
+   "cov80": 81.59806295399515,
+   "cov95": 95.64164648910412,
+   "width80_pts": NaN
+  },
+  {
+   "bucket": "3M +",
+   "method": "brms one-season (talent fixed)",
+   "hitters": 413,
+   "mae_pts": 2.9180929113094356,
+   "rmse_pts": 3.901821811484638,
+   "cov80": 67.31234866828088,
+   "cov95": 84.26150121065376,
+   "width80_pts": 7.238148307831588
+  },
+  {
+   "bucket": "3M +",
+   "method": "brms 2025 only + learned rho",
+   "hitters": 413,
+   "mae_pts": 2.9129991132189925,
+   "rmse_pts": 3.8771735098093902,
+   "cov80": 82.80871670702179,
+   "cov95": 95.39951573849879,
+   "width80_pts": 9.863918480265726
+  },
+  {
+   "bucket": "3M +",
+   "method": "brms two-season (learned rho)",
+   "hitters": 413,
+   "mae_pts": 2.826395825502437,
+   "rmse_pts": 3.781949686875475,
+   "cov80": 83.29297820823246,
+   "cov95": 95.64164648910412,
+   "width80_pts": 9.703879327140486
+  }
+ ],
+ "paired_rmse": {
+  "brms_vs_pymc_2025_rho": {
+   "diff_pts": -0.00614209854240752,
+   "lo95": -0.012948752304312375,
+   "hi95": 0.00020143725719345886
+  },
+  "brms_vs_atlas_2025_rho": {
+   "diff_pts": -0.0198651932708932,
+   "lo95": -0.07645843117855225,
+   "hi95": 0.039396271547728574
+  },
+  "brms_vs_pymc_two_season": {
+   "diff_pts": -0.0008907824720010005,
+   "lo95": -0.005595891337293463,
+   "hi95": 0.004370231469029722
+  }
+ },
+ "forecast_agreement": {
+  "brms 2025 only + learned rho": {
+   "mean_abs_diff_pts": 0.05485961063882679,
+   "max_abs_diff_pts": 0.23170670130495674,
+   "coverage95_same_call": 0.9980769230769231
+  },
+  "brms two-season (learned rho)": {
+   "mean_abs_diff_pts": 0.03950452360361965,
+   "max_abs_diff_pts": 0.2222454739793489,
+   "coverage95_same_call": 0.9980769230769231
+  },
+  "brms one-season (talent fixed)": {
+   "mean_abs_diff_pts": 0.03208086255640872,
+   "max_abs_diff_pts": 0.2531865113210602,
+   "coverage95_same_call": 0.9923076923076923
+  }
+ },
+ "estimates_2025": {
+  "hitters": 672,
+  "mean_abs_diff_pts": 0.03684308555064072,
+  "max_abs_diff_pts": 0.25428411952755914,
+  "regulars": 469,
+  "regulars_mean_abs_diff_pts": 0.025345338673980863,
+  "regulars_max_abs_diff_pts": 0.13274912747222034,
+  "width95_brms_pts": 10.259992253945052,
+  "width95_pymc_pts": 10.247038039518374,
+  "largest_gap": {
+   "batter": 642020,
+   "swings": 3,
+   "whiffs": 0,
+   "brms_pct": 24.6240241718228,
+   "pymc_pct": 24.878308291350358,
+   "atlas_pct": 23.95100300930417
+  }
+ },
+ "parameters": {
+  "brms": {
+   "mu": -1.052538145,
+   "sigma": 0.35340894075,
+   "rho": {
+    "mean": 0.91748284925,
+    "lo95": 0.89221275,
+    "hi95": 0.938804325
+   }
+  },
+  "pymc": {
+   "mu": -1.0517213175704658,
+   "sigma": 0.35347274352566965,
+   "rho": {
+    "mean": 0.9179168365364052,
+    "lo95": 0.89342983004933,
+    "hi95": 0.9387993313932117,
+    "sigma_2025_logit": 0.35143367741114107
+   }
+  }
+ },
+ "pymc_diagnostics": {
+  "one_season": {
+   "max_rhat": 1.0064489812590056,
+   "min_ess_bulk": 283.530215088113,
+   "min_ess_tail": 379.7035725781459,
+   "divergences": 0,
+   "n_params_checked": 674
+  },
+  "two_season": {
+   "max_rhat": 1.0084835385063757,
+   "min_ess_bulk": 384.8732185020774,
+   "min_ess_tail": 679.5353445787001,
+   "divergences": 0,
+   "n_params_checked": 1577
+  }
+ },
+ "brms_fit": {
+  "built": "2026-12-06",
+  "seed": 2026,
+  "backend": "cmdstanr",
+  "versions": {
+   "R": "4.3.3",
+   "brms": "2.24.0",
+   "cmdstanr": "0.9.0",
+   "cmdstan": "2.36.0",
+   "loo": "2.10.1.9000"
+  },
+  "data": {
+   "hitters_2025": 672,
+   "swings_2025": 339144,
+   "hitters_2024": 650,
+   "swings_2024": 340405
+  },
+  "priors": {
+   "intercept": "normal(-1.1, 1)",
+   "talent_sd": "half-normal(0, 0.5)",
+   "rho": "lkj(1): uniform on (-1, 1)",
+   "no_pooling_b": "normal(-1.1, 1.5)"
+  },
+  "prior_predictive": {
+   "regulars": 471,
+   "league_mean_regulars": {
+    "2.5%": 0.0407759043087924,
+    "50%": 0.265748611905543,
+    "97.5%": 0.692064534740482
+   },
+   "spread_sd_regulars": {
+    "2.5%": 0.0110872584470895,
+    "50%": 0.0528026328011285,
+    "97.5%": 0.206683333165931
+   },
+   "observed_mean": 0.255440417276854,
+   "observed_sd": 0.0634218137848677
+  },
+  "posterior_predictive": {
+   "sd_regulars_rep": {
+    "2.5%": 0.0620752527579926,
+    "50%": 0.0640438855157215,
+    "97.5%": 0.0667196837077272
+   },
+   "sd_regulars_obs": 0.0634218137848677,
+   "p_sd_regulars": 0.755,
+   "sd_all_rep": {
+    "2.5%": 0.0799947517652106,
+    "50%": 0.0877361252919883,
+    "97.5%": 0.0962668745941499
+   },
+   "sd_all_obs": 0.101764917632664,
+   "p_sd_all": 0
+  },
+  "one_season": {
+   "mu": {
+    "mean": -1.052538145,
+    "lo95": -1.0817545,
+    "hi95": -1.0229395
+   },
+   "sigma": {
+    "mean": 0.35340894075,
+    "lo95": 0.3306504,
+    "hi95": 0.377117975
+   },
+   "diagnostics": {
+    "max_rhat": 1.00959647757423,
+    "worst_rhat": [
+     {
+      "variable": "b_Intercept",
+      "rhat": 1.00959647757423,
+      "ess_bulk": 688.136295340459
+     },
+     {
+      "variable": "Intercept",
+      "rhat": 1.00959647757423,
+      "ess_bulk": 688.136295340459
+     },
+     {
+      "variable": "r_batter_f[694377,Intercept]",
+      "rhat": 1.00677901208595,
+      "ess_bulk": 6690.29848149811
+     },
+     {
+      "variable": "r_batter_f[808982,Intercept]",
+      "rhat": 1.00656304685285,
+      "ess_bulk": 6168.66989676524
+     },
+     {
+      "variable": "r_batter_f[543309,Intercept]",
+      "rhat": 1.00649588077831,
+      "ess_bulk": 6116.01669845291
+     }
+    ],
+    "min_ess_bulk": 688.136295340459,
+    "min_ess_tail": 1206.17354196663,
+    "divergences": 0,
+    "n_params_checked": 675,
+    "chains": 4,
+    "draws_per_chain": 1000,
+    "adapt_delta": 0.9
+   }
+  },
+  "two_season": {
+   "rho": {
+    "mean": 0.91748284925,
+    "lo95": 0.89221275,
+    "hi95": 0.938804325
+   },
+   "mu_2025": {
+    "mean": -1.0343523286875,
+    "lo95": -1.06287025,
+    "hi95": -1.0060795
+   },
+   "sigma_2025": {
+    "mean": 0.351858,
+    "lo95": 0.33035225,
+    "hi95": 0.37473605
+   },
+   "diagnostics": {
+    "max_rhat": 1.00491497630403,
+    "worst_rhat": [
+     {
+      "variable": "b_season_f2024",
+      "rhat": 1.00491497630403,
+      "ess_bulk": 1089.16608993758
+     },
+     {
+      "variable": "b_season_f2025",
+      "rhat": 1.00406561553925,
+      "ess_bulk": 1349.07658298881
+     },
+     {
+      "variable": "r_batter_f[666703,season_f2024]",
+      "rhat": 1.00169201255841,
+      "ess_bulk": 23032.4395397687
+     },
+     {
+      "variable": "r_batter_f[666397,season_f2025]",
+      "rhat": 1.00166461047723,
+      "ess_bulk": 24573.9853331063
+     },
+     {
+      "variable": "r_batter_f[571657,season_f2025]",
+      "rhat": 1.0015542629257,
+      "ess_bulk": 22185.4205690009
+     }
+    ],
+    "min_ess_bulk": 1089.16608993758,
+    "min_ess_tail": 2322.4916725707,
+    "divergences": 0,
+    "n_params_checked": 1577,
+    "chains": 4,
+    "draws_per_chain": 4000,
+    "adapt_delta": 0.9
+   }
+  },
+  "pooled": {
+   "diagnostics": {
+    "max_rhat": 1.00338597820484,
+    "worst_rhat": [
+     {
+      "variable": "b_Intercept",
+      "rhat": 1.00338597820484,
+      "ess_bulk": 1517.76225891658
+     },
+     {
+      "variable": "Intercept",
+      "rhat": 1.00338597820484,
+      "ess_bulk": 1517.76225891658
+     }
+    ],
+    "min_ess_bulk": 1517.76225891658,
+    "min_ess_tail": 1486.38274643787,
+    "divergences": 0,
+    "n_params_checked": 2,
+    "chains": 4,
+    "draws_per_chain": 1000,
+    "adapt_delta": 0.9
+   }
+  },
+  "no_pooling": {
+   "diagnostics": {
+    "max_rhat": 1.00548992565058,
+    "worst_rhat": [
+     {
+      "variable": "b_batter_f592450",
+      "rhat": 1.00548992565058,
+      "ess_bulk": 5279.0238100545
+     },
+     {
+      "variable": "b_batter_f669200",
+      "rhat": 1.00537649643921,
+      "ess_bulk": 4932.5358125977
+     },
+     {
+      "variable": "b_batter_f676679",
+      "rhat": 1.00529929033145,
+      "ess_bulk": 5666.64883307387
+     },
+     {
+      "variable": "b_batter_f624415",
+      "rhat": 1.00520438949193,
+      "ess_bulk": 4515.96161158869
+     },
+     {
+      "variable": "b_batter_f593428",
+      "rhat": 1.00478427595924,
+      "ess_bulk": 5479.11286076016
+     }
+    ],
+    "min_ess_bulk": 3943.07692450968,
+    "min_ess_tail": 2139.16230021661,
+    "divergences": 0,
+    "n_params_checked": 672,
+    "chains": 4,
+    "draws_per_chain": 1000,
+    "adapt_delta": 0.9
+   }
+  },
+  "loo": [
+   {
+    "model": "pooled",
+    "elpd_loo": -5697.67585759084,
+    "se": 306.214322216133,
+    "p_loo": 15.6155626565789,
+    "looic": 11395.3517151817,
+    "elpd_diff_vs_best": -3029.35911774512,
+    "se_diff": 295.229718351003,
+    "pareto_k_over_0.7": 0,
+    "pareto_k_over_1": 0,
+    "elpd_kfold10": -5698.3545526332,
+    "se_kfold10": 306.200443678724,
+    "kfold10_diff_vs_best": -2666.47004849323,
+    "kfold10_se_diff": 274.246640433877
+   },
+   {
+    "model": "no_pooling",
+    "elpd_loo": -2679.5697331968,
+    "se": 20.847568731989,
+    "p_loo": 511.8750831139,
+    "looic": 5359.1394663936,
+    "elpd_diff_vs_best": -11.2529933510812,
+    "se_diff": 13.0682359037925,
+    "pareto_k_over_0.7": 605,
+    "pareto_k_over_1": 116,
+    "elpd_kfold10": -3844.21194363538,
+    "se_kfold10": 54.0416788071636,
+    "kfold10_diff_vs_best": -812.327439495408,
+    "kfold10_se_diff": 47.6075078145982
+   },
+   {
+    "model": "hierarchical",
+    "elpd_loo": -2668.31673984572,
+    "se": 23.8461517620805,
+    "p_loo": 474.106566461142,
+    "looic": 5336.63347969144,
+    "elpd_diff_vs_best": 0,
+    "se_diff": 0,
+    "pareto_k_over_0.7": 481,
+    "pareto_k_over_1": 74,
+    "elpd_kfold10": -3031.88450413997,
+    "se_kfold10": 41.249551669396,
+    "kfold10_diff_vs_best": 0,
+    "kfold10_se_diff": 0
+   }
+  ]
+ }
+}
