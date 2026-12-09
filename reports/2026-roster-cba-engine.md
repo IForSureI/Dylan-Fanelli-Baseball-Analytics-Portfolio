@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← IL early warning](2026-il-early-warning.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Stolen bases](2026-stolen-bases-pitch-timer.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
 <!-- /portfolio:header -->
 
 # The roster and CBA engine, and the Paul Skenes extension: a decision memo for the 2026-27 offseason
@@ -10,7 +10,6 @@
 **At a glance**
 
 - **The question:** Should the Pirates extend Paul Skenes before the CBA expires on Dec. 1?
-- **What happened (Dec. 2, 2026):** no extension before the deadline; the agreement expired and MLB locked out the players Dec. 2, which bars extension talks (MLB.com, Dec. 2, 2026). The analysis below was written before the deadline; see [Outcome](#outcome-as-of-dec-2-2026).
 - **The answer:** Open at about \$200M in present value. Walk away above about \$215M on FanGraphs' tiered price of a win, or about \$200M on one flat price. Priced under both possible rule sets; the injury and cap odds are scenarios. The tax engine reproduces 2025 luxury-tax bills within \$1 for eight of nine clubs.
 - **For a club:** A payroll and service-time engine checked against real tax bills, and an extension price that holds up under the next agreement.
 <!-- /portfolio:glance -->
@@ -540,7 +539,7 @@ Everything above was written before the Dec. 1 deadline and is left as written. 
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← IL early warning](2026-il-early-warning.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Stolen bases](2026-stolen-bases-pitch-timer.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *The roster and CBA engine, and the Paul Skenes extension: a decision memo for the 2026-27 offseason*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-roster-cba-engine.md</sub>
 <!-- /portfolio:footer -->

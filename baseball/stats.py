@@ -7,6 +7,7 @@
 - spearman_brown()  : reliability of a k-times-larger sample (steps a split-half r up to the whole).
 - fit_reliability_constant(): the M in r(n) = n / (n + M), the regression constant.
 - shrink()          : regress an observed average toward a prior with constant M.
+- binomial_glm()    : logistic regression on counts (k successes of n), standard errors clustered by group.
 """
 from __future__ import annotations
 
@@ -82,6 +83,40 @@ def clustered_wls(y, X, w, clusters):
     adj = (G / max(G - 1, 1)) * ((n - 1) / max(n - k, 1))
     cov = adj * bread @ meat @ bread
     return beta, np.sqrt(np.diag(cov))
+
+
+def binomial_glm(X, k, n, clusters, iters: int = 50, tol: float = 1e-10):
+    """Logistic regression on aggregated counts: k successes out of n trials per row, fit by iteratively
+    reweighted least squares, with sandwich standard errors clustered by group (G/(G-1) small-sample factor).
+
+    X should include a constant column. Returns (beta, se, z) as numpy arrays; predict with expit(X @ beta).
+    """
+    import numpy as np
+
+    X, k, n = np.asarray(X, float), np.asarray(k, float), np.asarray(n, float)
+    beta = np.zeros(X.shape[1])
+    p0 = k.sum() / n.sum()
+    beta[0] = math.log(p0 / (1 - p0))
+    for _ in range(iters):
+        eta = X @ beta
+        p = 1 / (1 + np.exp(-eta))
+        w = n * p * (1 - p)
+        z = eta + (k - n * p) / np.where(w > 0, w, 1)
+        Xw = X * w[:, None]
+        new = np.linalg.solve(X.T @ Xw, Xw.T @ z)
+        done = np.max(np.abs(new - beta)) < tol
+        beta = new
+        if done:
+            break
+    p = 1 / (1 + np.exp(-(X @ beta)))
+    bread = np.linalg.inv(X.T @ (X * (n * p * (1 - p))[:, None]))
+    groups, inv = np.unique(np.asarray(clusters), return_inverse=True)
+    S = np.zeros((len(groups), X.shape[1]))
+    np.add.at(S, inv, X * (k - n * p)[:, None])
+    G = len(groups)
+    cov = (G / max(G - 1, 1)) * bread @ (S.T @ S) @ bread
+    se = np.sqrt(np.diag(cov))
+    return beta, se, beta / np.where(se > 0, se, np.nan)
 
 
 def wls_loo_rmse(y, X, w):

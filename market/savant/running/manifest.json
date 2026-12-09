@@ -1,0 +1,222 @@
+{
+ "poptime_2016.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2016&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 96
+ },
+ "poptime_2017.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2017&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 100
+ },
+ "poptime_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2018&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 108
+ },
+ "poptime_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2019&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 102
+ },
+ "poptime_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2020&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 93
+ },
+ "poptime_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2021&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 106
+ },
+ "poptime_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2022&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 110
+ },
+ "poptime_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2023&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 99
+ },
+ "poptime_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2024&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 93
+ },
+ "poptime_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2025&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 99
+ },
+ "poptime_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/poptime?year=2026&team=&min2b=1&min3b=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 106
+ },
+ "runners_2016.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2016&season_start=2016&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 412
+ },
+ "runners_2017.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2017&season_start=2017&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 410
+ },
+ "runners_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2018&season_start=2018&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 417
+ },
+ "runners_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2019&season_start=2019&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 434
+ },
+ "runners_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2020&season_start=2020&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 421
+ },
+ "runners_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2021&season_start=2021&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 432
+ },
+ "runners_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2022&season_start=2022&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 436
+ },
+ "runners_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2023&season_start=2023&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 433
+ },
+ "runners_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2024&season_start=2024&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 432
+ },
+ "runners_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2025&season_start=2025&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 423
+ },
+ "runners_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/basestealing-run-value?game_type=Regular&n=0&season_end=2026&season_start=2026&split=no&team=&type=Batter&with_team_only=1&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 435
+ },
+ "sprint_2016.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2016&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 590
+ },
+ "sprint_2017.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2017&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 584
+ },
+ "sprint_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2018&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 587
+ },
+ "sprint_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2019&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 601
+ },
+ "sprint_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2020&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 507
+ },
+ "sprint_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2021&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 602
+ },
+ "sprint_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2022&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 628
+ },
+ "sprint_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2023&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 614
+ },
+ "sprint_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2024&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 606
+ },
+ "sprint_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2025&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 617
+ },
+ "sprint_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2026&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-09",
+  "rows": 612
+ },
+ "teams_2016.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2016&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2017.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2017&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2018.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2018&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2019.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2019&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2020.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2020&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2021.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2021&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2022.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2022&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2023.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2023&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2024.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2024&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2025.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2025&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ },
+ "teams_2026.csv": {
+  "url": "https://statsapi.mlb.com/api/v1/teams/stats?season=2026&group=hitting&stats=season&sportIds=1",
+  "pulled": "2026-12-09",
+  "rows": 30
+ }
+}
