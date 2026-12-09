@@ -21,6 +21,16 @@ Newest first. One entry per working session: what was built, what was decided, w
   - Took extra innings out of run expectancy because of the automatic runner.
   - Added the 2024 timer change.
 - **Opened as a pull request** for review.
+## 2026-12-06: the hierarchical whiff model, refit in brms
+**Built**
+- **`reports/r/whiff_brms.R`:** the PyMC study's models in R with brms on Stan (cmdstanr), with the same counts, priors and 2026 holdout: pooled, no pooling, hierarchical, and two-season with the year-to-year correlation rho. It runs the prior and posterior predictive checks, PSIS-LOO and exact 10-fold cross-validation. `reports/r/brms_compare.py` scores the forecasts with the PyMC script's own code. `reports/r/renv.lock` pins the R packages; `tests/test_brms_whiff.py` checks the page against the saved output.
+- **What it found:** brms and PyMC give the same forecasts. RMSE is 4.93 against 4.94 with 2025 plus rho, and 4.69 against 4.69 with two seasons. The paired bootstrap intervals cover zero, and the 95% intervals make the same call on 519 of 520 hitters. rho is 0.917 against 0.918. There's a page section on when I'd use each on a staff.
+
+**Learned**
+- **The two-season model's league means mix slowly.** At 1,000 draws per chain R-hat was 1.020, and 1.017 at 2,000. At 4,000 it is 1.005.
+- **PSIS-LOO breaks with one parameter per hitter:** 605 of 672 hitters have Pareto k above 0.7. It called hierarchical against no pooling a near tie (11 points of elpd, SE 13). Exact 10-fold CV puts the gap at 812 (SE 48).
+- **The model fits regulars and misses part-timers.** The posterior predictive spread matches the 471 hitters with 166 or more swings (p = 0.76), but not all 672 (none of 200 replicated seasons spread as wide). It's the same model in PyMC, so the miss is shared.
+- **The PyMC counts file labels hitters with the pitcher's name**, because Savant's pitch rows name the pitcher. No published number or page uses the name, so I compare by MLBAM id.
 
 ## 2026-12-04: IL early warning, the same question as a survival model
 **Changed**
