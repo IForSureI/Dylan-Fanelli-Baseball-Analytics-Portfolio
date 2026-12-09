@@ -2,6 +2,26 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-09: stolen bases in the pitch-timer era
+**Changed**
+- **New report:** [stolen bases in the pitch-timer era](reports/2026-stolen-bases-pitch-timer.md).
+  - Attempts per team-game rose from 0.68 (2016–22) to 0.91 (2023–26) and success from 73.5% to 78.5%.
+  - Among Savant's qualified runners, the success gain at the same sprint speed is +5.1 points (+3.9 to +6.3), against +0.6 from who ran.
+  - The break-even speed for stealing second fell from 27.8 to 25.3 ft/s.
+  - The league has given part of it back since 2023.
+  - Attempt rate repeats year to year (r = 0.77); success rate barely does (r = 0.15).
+- **New data module:** `baseball/ingest/savant_running.py` saves Savant's runner, sprint speed and pop time leaderboards and the MLB Stats API team totals for 2016–26 in `market/savant/running/`, with a manifest of URLs and pull dates.
+- **New shared function:** `baseball/stats.py` gets `binomial_glm` (logistic regression on counts with runner-clustered standard errors), with tests.
+- **Review pass (same day):** the numbers all matched the saved output. I made these changes:
+  - Named the population behind each rate.
+  - Marked the speed curves as rates of chosen attempts, and added bootstrap intervals to the break-even speeds.
+  - Called Savant's leaderboard "qualified runners".
+  - Added leads on attempts.
+  - Stopped crediting falling pop times to the rules, since they were already falling before 2023.
+  - Took extra innings out of run expectancy because of the automatic runner.
+  - Added the 2024 timer change.
+- **Opened as a pull request** for review.
+
 ## 2026-12-04: IL early warning, the same question as a survival model
 **Changed**
 - **Finding 9 (new section of the IL early-warning page):** a discrete-time hazard on pitcher-outing intervals. Each interval ends at the next outing, 14 days or the season's end, and is censored at a non-arm IL placement. It uses a complementary log-log with days at risk as the offset, is fit on 2024–25 and scored on 2026. Code `baseball/health/il_survival.py`, `bb il-survival 2026`; saved output `reports/outputs/il-survival-2026.json`; tests `tests/test_il_survival.py`.
