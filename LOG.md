@@ -2,6 +2,22 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-14: how bat speed ages
+**Changed**
+- **New report:** [how bat speed ages](reports/2026-bat-speed-aging.md), the part of the bat-tracking work the Atlas and `bat_power.py` did not cover.
+  - 724 pairs of consecutive seasons from 432 hitters with 150+ competitive swings in each (Baseball Savant bat-tracking leaderboard and MLB Stats API, 2024–26, pulled 2026-12-14).
+  - Hitters aged 20–23 add 0.65 mph a year; hitters aged 32–33 lose 0.17. The yearly change falls 0.06 mph per year of age (0.04 to 0.08).
+  - Survivor bias: weighting for who came back, a looser second-season bar and a 25th-percentile bound for the missing hitters leave the slope between 0.057 and 0.064; the bound moves the 34-and-older band from -0.04 to -0.32 mph a year.
+  - A mph of bat speed moves ISO 13 points the same year (9 to 17); 0.83 of a change is still there a year later; a drop does not predict a second power drop (-2.6 points per mph, -7.9 to +2.6).
+  - The 15 largest 2025-26 drops and the free agents on the saved top-50 list, with ISO in both seasons.
+- **New data module:** `baseball/ingest/savant_bat_tracking.py` saves one hitter-season panel (`reports/outputs/bat-speed-aging-panel.json`, 1,981 rows) with a manifest of URLs and pull dates in `market/savant/bat_tracking/`.
+- **Tests:** `tests/test_bat_speed_aging.py`, the math on made-up hitters and the report's numbers against the saved output.
+- **Opened as a pull request** for review.
+
+**Learned**
+- Swing-to-swing noise is the wrong bar for a season-over-season bat-speed change: it is about 0.25 mph for the median hitter, while real changes spread with a standard deviation of 1.05 mph.
+- The paired hitters as a group gained bat speed in both pairs of seasons, so with three seasons I can report the age slope but not a peak age.
+
 ## 2026-12-09: stolen bases in the pitch-timer era
 **Changed**
 - **New report:** [stolen bases in the pitch-timer era](reports/2026-stolen-bases-pitch-timer.md).
