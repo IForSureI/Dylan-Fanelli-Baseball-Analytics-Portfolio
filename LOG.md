@@ -17,6 +17,9 @@ Newest first. One entry per working session: what was built, what was decided, w
 **Learned**
 - Swing-to-swing noise is the wrong bar for a season-over-season bat-speed change: it is about 0.25 mph for the median hitter, while real changes spread with a standard deviation of 1.05 mph.
 - The paired hitters as a group gained bat speed in both pairs of seasons, so with three seasons I can report the age slope but not a peak age.
+## 2026-12-14 (earlier): the README's test count
+**Changed**
+- The README said "About 650" hand-checked tests. I counted them on main (`uv run pytest --collect-only -q`, 2026-12-14): 710. The line now gives the count.
 
 ## 2026-12-09: stolen bases in the pitch-timer era
 **Changed**
