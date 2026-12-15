@@ -2,6 +2,10 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-14 (earlier): the README's test count
+**Changed**
+- The README said "About 650" hand-checked tests. I counted them on main (`uv run pytest --collect-only -q`, 2026-12-14): 710. The line now gives the count.
+
 ## 2026-12-09: stolen bases in the pitch-timer era
 **Changed**
 - **New report:** [stolen bases in the pitch-timer era](reports/2026-stolen-bases-pitch-timer.md).
