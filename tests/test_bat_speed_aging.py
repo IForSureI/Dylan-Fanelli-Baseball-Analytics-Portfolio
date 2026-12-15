@@ -100,7 +100,7 @@ def test_power_recovers_iso_per_mph():
     d_ = _panel(rows)
     out = A.power(d_, A.pairs(d_))
     assert out["same_year"]["coef"]["d_bat_speed"]["b"] == pytest.approx(0.012, abs=0.001)
-    assert "next_year" not in out                                                # two seasons can't answer the next-year question
+    assert "next_year" not in out and "two_year" not in out                      # two seasons can't answer the later-year questions
 
 
 # ---------------------------------------------------------------- the saved study
@@ -121,6 +121,12 @@ def test_saved_output_is_consistent():
         assert all(r["lo"] <= r["mean"] <= r["hi"] for r in rows)
     b = f["fit"]["bat_speed"]
     assert b["slope_lo"] < b["slope"] < b["slope_hi"] < 0
+    assert f["fit"]["bat_speed_from_26"]["n"] < f["fit"]["bat_speed_from_24"]["n"] < b["n"]
+    assert f["age_32_plus"]["n"] == sum(r["n"] for r in f["by_age"]["bat_speed"] if r["age"] in ("32-33", "34-41"))
+    t = f["power"]["two_year"]
+    assert t["n"] <= f["power"]["next_year"]["n"] and t["iso_two_years_on"]["lo"] < t["iso_two_years_on"]["b"] < t["iso_two_years_on"]["hi"]
+    pt = f["survivor"]["part_time_next"]
+    assert pt["under_28"]["n"] + pt["from_28"]["n"] == pt["all"]["n"] == f["survivor"]["loose"]["n"] - f["n_pairs"]
     rm = f["survivor"]["return_model"]
     assert rm["returned"] == f["n_pairs"] and rm["n"] == sum(f["qualified_by_season"][y] for y in ("2024", "2025"))
     assert f["survivor"]["bound_q25"]["n_missing"] == rm["n"] - rm["returned"]
@@ -140,10 +146,17 @@ def test_saved_panel_matches_the_saved_output():
     assert len(d) == f["panel_rows"]
     p = A.pairs(d)
     assert len(p) == f["n_pairs"] and p.batter.nunique() == f["n_hitters"]
-    assert A.age_fit(p)["slope"] == pytest.approx(f["fit"]["bat_speed"]["slope"], abs=1e-4)
+    assert A.age_fit(p)["slope"] == pytest.approx(f["fit"]["bat_speed"]["slope"], abs=1e-5)
+    assert A.power(d, p)["two_year"]["iso_two_years_on"]["b"] == pytest.approx(f["power"]["two_year"]["iso_two_years_on"]["b"], abs=1e-5)
     top = f["fallers"]["largest_drops"][0]
     row = p[(p.batter == top["batter"]) & (p.season == 2025)].iloc[0]
     assert row.d_bat_speed == pytest.approx(top["d_bat_speed"], abs=1e-3)
+
+
+def _hu(x, places):
+    """Round half up from the saved 6-decimal value, the way the report's tables are written."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return Decimal(repr(round(x, 6))).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)
 
 
 def test_report_numbers_come_from_the_saved_output():
@@ -152,16 +165,32 @@ def test_report_numbers_come_from_the_saved_output():
     b = f["fit"]["bat_speed"]
     assert f"{f['n_pairs']} pairs of seasons from {f['n_hitters']} hitters" in rep
     assert f"{-b['slope']:.2f} mph a year for each year of age (95% interval {-b['slope_hi']:.2f} to {-b['slope_lo']:.2f})" in rep
+    f24, f26, fu = f["fit"]["bat_speed_from_24"], f["fit"]["bat_speed_from_26"], f["fit"]["bat_speed_unweighted"]
+    assert f"From age 24 up it is {-f24['slope']:.3f} ({-f24['slope_hi']:.3f} to {-f24['slope_lo']:.3f})" in rep
+    assert f"from 26 up it is {-f26['slope']:.3f} ({-f26['slope_hi']:.3f} to {-f26['slope_lo']:.3f})" in rep
+    assert f"Unweighted, the slope is {-fu['slope']:.3f}" in rep
+    o = f["age_32_plus"]
+    assert f"aged 32 and older changed by {o['mean']:+.2f} ({o['lo']:+.2f} to {o['hi']:+.2f}; {o['n']} pairs)" in rep
     for r in f["by_age"]["bat_speed"]:
         assert f"| {r['age']} | {r['n']} | {r['mean']:+.2f} | {r['lo']:+.2f} to {r['hi']:+.2f} |" in rep
     s = f["survivor"]
-    assert f"{-s['ipw']['fit']['slope']:.3f}" in rep and f"{-s['loose']['fit']['slope']:.3f}" in rep and f"{-s['bound_q25']['fit']['slope']:.3f}" in rep
-    assert f"{100 * s['return_model']['rate']:.1f}%" in rep
+    assert (f"the slope is {-s['ipw']['fit']['slope']:.3f} mph per year of age when each pair is weighted by one over his chance of coming back, "
+            f"{-s['loose']['fit']['slope']:.3f} when the second season needs only {s['loose']['min_next']} swings ({s['loose']['n']} pairs), "
+            f"and {-s['bound_q25']['fit']['slope']:.3f} in a pessimistic scenario") in rep
+    assert f"{100 * s['return_model']['rate']:.1f}% of qualified hitters qualified again" in rep
+    assert f"{s['no_swings_next']} of the {s['bound_q25']['n_missing']} missing hitter-seasons" in rep
     c = f["power"]["same_year"]["coef"]["d_bat_speed"]
     assert f"{1000 * c['b']:.0f} points of ISO (95% interval {1000 * c['lo']:.0f} to {1000 * c['hi']:.0f})" in rep
     n = f["power"]["next_year"]["coef"]["d_bat_speed_prev"]
     assert f"{1000 * n['b']:+.1f} points per mph ({1000 * n['lo']:+.1f} to {1000 * n['hi']:+.1f})" in rep
     k = f["power"]["persistence"]["kept_per_mph"]
     assert f"{k['b']:.2f} mph ({k['lo']:.2f} to {k['hi']:.2f})" in rep
-    for r in f["fallers"]["largest_drops"][:10]:
-        assert f"| {r['name']} | {r['age']} | {r['bat_speed']:.1f} | {r['bat_speed_next']:.1f} | {r['d_bat_speed']:+.1f} |" in rep
+    t = f["power"]["two_year"]
+    assert f"on the {t['n']} hitters" in rep
+    assert f"only {_hu(1000 * t['iso_two_years_on']['b'], 1):+.1f} two years on ({_hu(1000 * t['iso_two_years_on']['lo'], 1):+.1f} to {_hu(1000 * t['iso_two_years_on']['hi'], 1):+.1f})" in rep
+    for r in f["fallers"]["largest_drops"]:
+        assert (f"| {r['name']} | {r['age']} | {r['bat_speed']:.1f} | {r['bat_speed_next']:.1f} | {_hu(r['d_bat_speed'], 2):+.2f} | "
+                f"{_hu(r['beyond_age'], 2):+.2f} | {r['pa']} | {r['pa_next']} |") in rep
+        assert r["iso_from_bat_speed"] == pytest.approx(c["b"] * r["d_bat_speed"], abs=1e-5)
+    for r in f["fallers"]["free_agents"]:
+        assert f"| {r['name']} | {r['age']} | {_hu(r['d_bat_speed'], 2):+.2f} |" in rep

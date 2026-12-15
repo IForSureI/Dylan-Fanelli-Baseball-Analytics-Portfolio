@@ -15,12 +15,13 @@ Design:
   both. So the age fit carries a term for each pair of seasons, and what it identifies is the difference between ages
   (the slope), not the age at which the change crosses zero.
 - Survivor bias: a hitter who lost bat speed and lost his job is missing from the pairs. Three checks: weight each
-  pair by one over his modelled chance of coming back (logistic on age, bat speed, plate appearances and ISO); lower
-  the bar for the second season to 50 swings; and give every hitter who did not come back the 25th-percentile change
-  of the hitters his age who did.
+  pair by one over his modelled chance of coming back (logistic on age, bat speed, plate appearances and ISO), which
+  corrects only for differences seen in the first season; lower the bar for the second season to 50 swings; and, as a
+  pessimistic scenario, give every hitter who did not come back the 25th-percentile change of the hitters his age who did.
 - Power: the change in ISO against the change in bat speed in the same pair of seasons (how much power moves with bat
   speed), then the 2024-25 change in bat speed against the 2025-26 change in ISO (whether a drop warns of a further
-  power drop), each with age and the starting ISO held fixed. One cohort for the second question.
+  power drop), each with age and the starting ISO held fixed, and the 2024-25 change against ISO two years on (whether
+  the ISO that moved with the bat stays moved). One cohort for the last two.
 - The 2026 list: the largest 2025-26 drops, each against the noise of two season averages (the Atlas's swing-to-swing
   variance) and against the change expected at his age, with Benjamini-Hochberg q-values across all pairs.
 
@@ -169,7 +170,16 @@ def survivor_checks(d: pd.DataFrame, p: pd.DataFrame) -> dict:
                ipw=dict(by_age=delta_by_age(q, w="w_ipw"), fit=age_fit(q, w="w_ipw")))
     loose = pairs(d, MIN_SWINGS, LOOSE_SWINGS)
     out["loose"] = dict(min_next=LOOSE_SWINGS, n=int(len(loose)), by_age=delta_by_age(loose), fit=age_fit(loose))
-    # bound: every hitter who did not come back gets the 25th-percentile change of the returners in his age band
+    # the only direct look at hitters who lost playing time: pairs with LOOSE_SWINGS to MIN_SWINGS - 1 swings in the second season
+    part = loose[loose.swings_next < MIN_SWINGS]
+    split = lambda g: dict(n=int(len(g)), mean=float(g.d_bat_speed.mean()) if len(g) else None)
+    out["part_time_next"] = dict(all=split(part), under_28=split(part[part.age < 28]), from_28=split(part[part.age >= 28]),
+                                 full_from_28=split(p[p.age >= 28]), full_under_28=split(p[p.age < 28]))
+    nxt_any = {(b, y) for b, y in zip(d.batter, d.season)}
+    out["no_swings_next"] = int(sum((b, y + 1) not in nxt_any for b, y in zip(a.batter[a.returned == 0], a.season[a.returned == 0])))
+    # pessimistic scenario: every hitter who did not come back gets the 25th-percentile change of the returners in his
+    # age band (that percentile is unweighted; a missing hitter is weighted by his season-t swings, a pair by the
+    # harmonic mean, which is close enough at this size)
     p2 = p.assign(bin=p.age.map(age_bin))
     q25 = p2.groupby("bin").d_bat_speed.quantile(0.25)
     gone = a[a.returned == 0].assign(bin=lambda x: x.age.map(age_bin))
@@ -214,6 +224,16 @@ def power(d: pd.DataFrame, p: pd.DataFrame) -> dict:
         keep = _ols_cluster(two, {"d_bat_speed_prev": t.d_bs_prev, "age": t.age}, ids)
         out["persistence"] = dict(n=int(len(t)), kept_per_mph=keep["d_bat_speed_prev"],
                                   r_consecutive_changes=float(np.corrcoef(t.d_bs_prev, t.d_bs_same)[0, 1]))
+        # does the ISO that moved with the bat stay moved? (ISO in year 3 - year 1) on the year 1-2 bat-speed change,
+        # hitters with MIN_PA in all three seasons, age and the year-1 ISO held fixed; the same-year slope on the same hitters
+        c = d[(d.season == years[2]) & (d.pa >= MIN_PA)].set_index("batter")
+        a3 = a[(a.pa >= MIN_PA) & (a.pa_next >= MIN_PA)]
+        i3 = a3.index.intersection(c.index)
+        u = pd.DataFrame({"d_iso_two": c.loc[i3, "iso"] - a3.loc[i3, "iso"], "d_iso_one": a3.loc[i3, "d_iso"], "d_bs": a3.loc[i3, "d_bat_speed"],
+                          "age": a3.loc[i3, "age"] - CENTER, "iso": a3.loc[i3, "iso"] - a3.loc[i3, "iso"].mean()}).dropna()
+        out["two_year"] = dict(n=int(len(u)),
+                               iso_two_years_on=_ols_cluster(u.d_iso_two, {"d_bat_speed": u.d_bs, "age": u.age, "iso": u.iso}, u.index)["d_bat_speed"],
+                               iso_same_year=_ols_cluster(u.d_iso_one, {"d_bat_speed": u.d_bs, "age": u.age, "iso": u.iso}, u.index)["d_bat_speed"])
         drop = t[t.d_bs_prev <= -1.0]
         rest = t[t.d_bs_prev > -1.0]
         out["drop_1mph"] = dict(n=int(len(drop)), d_iso_next=float(drop.d_iso_next.mean()), n_rest=int(len(rest)),
@@ -239,13 +259,14 @@ def free_agents() -> dict:
     return {x["name"]: x.get("signed") or "unsigned" for x in json.loads(MARKET.read_text())["players"]}
 
 
-def fallers(p: pd.DataFrame, fit: dict, sigma2: float, top: int = 15) -> dict:
+def fallers(p: pd.DataFrame, fit: dict, sigma2: float, iso_per_mph: float, top: int = 15) -> dict:
     last = int(p.season.max())
     first = int(p.season.min())
     q = p[p.season == last].copy()
     q["z"], q["se"] = change_z(q.d_bat_speed, q.swings, q.swings_next, sigma2)
     q["expected"] = expected_change(fit, q.age, last, first)
     q["beyond_age"] = q.d_bat_speed - q.expected
+    q["iso_from_bat_speed"] = iso_per_mph * q.d_bat_speed       # the ISO change the same-year slope ties to this change
     q["z_beyond_age"] = q.beyond_age / q.se
     q["q_value"] = benjamini_hochberg(_p_two_sided(q.z_beyond_age))
     fa = free_agents()
@@ -253,8 +274,8 @@ def fallers(p: pd.DataFrame, fit: dict, sigma2: float, top: int = 15) -> dict:
     q["plain"] = q.name.map(plain)
     q["free_agent"] = q.plain.map(lambda n: fa.get(n))
     cols = ["batter", "plain", "age", "swings", "swings_next", "bat_speed", "bat_speed_next", "d_bat_speed", "expected", "beyond_age",
-            "se", "z_beyond_age", "q_value", "d_swing_length", "pa_next", "iso", "iso_next", "free_agent"]
-    rec = lambda t: [{k: (None if (isinstance(v, float) and math.isnan(v)) else (round(float(v), 4) if isinstance(v, (float, np.floating)) else (int(v) if isinstance(v, (int, np.integer)) else v)))
+            "se", "z_beyond_age", "q_value", "d_swing_length", "pa", "pa_next", "iso", "iso_next", "d_iso", "iso_from_bat_speed", "free_agent"]
+    rec = lambda t: [{k: (None if (isinstance(v, float) and math.isnan(v)) else (round(float(v), 6) if isinstance(v, (float, np.floating)) else (int(v) if isinstance(v, (int, np.integer)) else v)))
                       for k, v in r.items()} for r in t[cols].rename(columns={"plain": "name"}).to_dict("records")]
     down = q.sort_values("d_bat_speed")
     return dict(season_pair=f"{last}-{str(last + 1)[2:]}", n=int(len(q)), noise_sd_median=float(q.se.median()),
@@ -303,7 +324,7 @@ def figures(f: dict, p: pd.DataFrame) -> None:
         ax.set_ylabel(f"Change to the next season ({unit})")
         ax.set_title(lab, loc="left", fontsize=12, fontweight="bold", color=INK)
         clean(ax)
-    fig.suptitle("Bat speed rises into the mid-20s and falls after 30", x=0.06, ha="left", fontsize=14, fontweight="bold", color=INK)
+    fig.suptitle("Young hitters gain bat speed; the gain shrinks with age", x=0.06, ha="left", fontsize=14, fontweight="bold", color=INK)
     fig.text(0.06, 0.012, "Same hitter, consecutive seasons, 150+ competitive swings in each; bars are 95% intervals from resampling hitters.\n" + src,
              fontsize=8, color=MUTED)
     fig.tight_layout(rect=(0, 0.07, 1, 0.94))
@@ -328,7 +349,7 @@ def figures(f: dict, p: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def _round(o, k: int = 4):
+def _round(o, k: int = 6):
     if isinstance(o, dict):
         return {a: _round(b, k) for a, b in o.items()}
     if isinstance(o, list):
@@ -352,9 +373,19 @@ def main() -> dict:
              sd_change=float(p.d_bat_speed.std()), swing_noise_var=swing_noise_var())
     f["by_age"] = dict(bat_speed=delta_by_age(p), swing_length=delta_by_age(p, "d_swing_length"))
     f["fit"] = dict(bat_speed=age_fit(p), bat_speed_quadratic=age_fit(p, quadratic=True), swing_length=age_fit(p, "d_swing_length"))
+    # sensitivity: the slope without the youngest hitters, and without the swing weights (which lean toward regulars)
+    f["fit"]["bat_speed_from_24"] = age_fit(p[p.age >= 24])
+    f["fit"]["bat_speed_from_26"] = age_fit(p[p.age >= 26])
+    pu = p.assign(one=1.0)
+    f["fit"]["bat_speed_unweighted"] = age_fit(pu, w="one")
+    f["by_age"]["bat_speed_unweighted"] = delta_by_age(pu, w="one")
+    old = p[p.age >= 32].reset_index(drop=True)
+    rng = np.random.default_rng(SEED)
+    draws = [wmean(old.loc[i, "d_bat_speed"], old.loc[i, "w"]) for i in _boot_ids(old, rng)]
+    f["age_32_plus"] = dict(n=int(len(old)), mean=wmean(old.d_bat_speed, old.w), lo=float(np.percentile(draws, 2.5)), hi=float(np.percentile(draws, 97.5)))
     f["survivor"] = survivor_checks(d, p)
     f["power"] = power(d, p)
-    f["fallers"] = fallers(p, f["fit"]["bat_speed"], f["swing_noise_var"])
+    f["fallers"] = fallers(p, f["fit"]["bat_speed"], f["swing_noise_var"], f["power"]["same_year"]["coef"]["d_bat_speed"]["b"])
     f = _round(f)
     OUT.write_text(json.dumps(f, indent=1) + "\n")
     figures(f, p)
