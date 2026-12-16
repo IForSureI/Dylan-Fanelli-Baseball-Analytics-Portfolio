@@ -2,6 +2,10 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-15: the README says "passing tests"
+**Changed**
+- The README called the tests "hand-checked" and counted 710. My wording is "passing tests". The line now reads "708 passing tests" from the full run on main (`uv run pytest -q`, 2026-12-15: 708 passed, 3 skipped because they need the pitch data), and the pipeline diagram's label matches.
+
 ## 2026-12-14: how bat speed ages
 **Changed**
 - **New report:** [how bat speed ages](reports/2026-bat-speed-aging.md), the part of the bat-tracking work the Atlas and `bat_power.py` did not cover.
