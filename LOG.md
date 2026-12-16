@@ -2,6 +2,10 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-15: the README says "passing tests"
+**Changed**
+- The README called the tests "hand-checked" and counted 710. My wording is "passing tests". The line now reads "708 passing tests" from the full run on main (`uv run pytest -q`, 2026-12-15: 708 passed, 3 skipped because they need the pitch data), and the pipeline diagram's label matches.
+
 ## 2026-12-14 (earlier): the README's test count
 **Changed**
 - The README said "About 650" hand-checked tests. I counted them on main (`uv run pytest --collect-only -q`, 2026-12-14): 710. The line now gives the count.
