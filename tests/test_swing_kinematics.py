@@ -161,3 +161,41 @@ def test_filtering_steadies_a_noisy_stick_figure():
             raw_err.append(abs(r["shoulder_peak_rate"] - clean["shoulder_peak_rate"]))
             fil_err.append(abs(f["shoulder_peak_rate"] - clean["shoulder_peak_rate"]))
     assert len(fil_err) >= 6 and np.mean(fil_err) < np.mean(raw_err)
+# ---------------------------------------------------------------- the report against its saved output
+@pytest.fixture(scope="module")
+def summary():
+    return json.loads((OUT / "swing_kinematics_summary.json").read_text())
+
+
+def test_saved_output_is_whole(summary):
+    rows = json.loads((OUT / "swing_kinematics_swings.json").read_text())
+    assert len(rows) == summary["swings"] == sum(summary["by_hitter"].values())
+    assert summary["measured_filtered_both"] <= summary["measured_filtered_pass1"] <= summary["swings"]
+    assert summary["fps"] == pytest.approx(59.94, abs=0.01)
+    for m, e in summary["repeatability"].items():
+        f = e["filtered"]
+        assert f["smallest_real_change"] == pytest.approx(1.96 * np.sqrt(2) * f["typical_error"])
+    curves = json.loads((OUT / "swing_kinematics_curves.json").read_text())
+    assert all(len(c["shoulder_sep"]["mean"]) == 101 for c in curves["cycle"].values())
+    assert sum(c["shoulder_sep"]["n"] for c in curves["cycle"].values()) == summary["with_foot_plant"]
+
+
+def test_report_quotes_the_saved_numbers(summary):
+    text = REPORT.read_text()
+    s, rep = summary, summary["repeatability"]
+    assert f"{s['swings']} swings" in text
+    assert f"{s['measured_filtered_both']} of the {s['swings']}" in text
+    lo, hi = s["cutoff_range"]
+    assert f"{lo:.1f} to {hi:.1f} Hz" in text
+    for m, e in rep.items():
+        row = next(line for line in text.splitlines() if line.startswith(f"| {K_LABELS[m]} "))
+        cells = [c.strip() for c in row.strip("|").split("|")]
+        fmt = lambda v: f"{v:.1f}"
+        assert cells[2] == fmt(e["raw"]["typical_error"]) and cells[3] == fmt(e["filtered"]["typical_error"])
+        assert cells[4] == fmt(e["filtered"]["smallest_real_change"]) and cells[5] == fmt(e["between_swing_sd"])
+    assert re.search(r"not lab capture", text) and "blind to depth" in text
+
+
+K_LABELS = {"hip_to_shoulder_ms": "Hip-to-shoulder peak timing", "shoulder_peak_rate": "Peak shoulder-line rate",
+            "hip_peak_rate": "Peak hip-line rate", "knee_at_plant": "Lead-knee angle at foot plant",
+            "knee_at_contact": "Lead-knee angle at contact", "knee_change": "Lead-knee change, plant to contact"}
