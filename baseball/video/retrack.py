@@ -29,7 +29,10 @@ def find_clip(play_id: str, date: str) -> dict | None:
     sched = cl._get_json(f"{cl.API}/v1/schedule?sportId=1&date={date}", cl.RAW / "schedule" / f"{date}.json")
     for day in sched.get("dates", []):
         for g in day["games"]:
-            c = cl.clip_for(int(g["gamePk"]), play_id)
+            try:
+                c = cl.clip_for(int(g["gamePk"]), play_id)
+            except AttributeError:       # a postponed or suspended game's feed has no highlights block
+                c = None
             if c:
                 return dict(game_pk=int(g["gamePk"]), **c)
     return None
