@@ -127,7 +127,7 @@ Every report page opens the same way: the question, the answer and what a club d
   - the dating of front-office ties, and which tie results count as confirmed
   - a reliever's changeup history and the cause of his slider's decline
   - [LOG.md](LOG.md) records each one.
-- **708 passing tests,** with the arithmetic in comments; 3 more need the pitch data and skip without it. The badge at the top shows the latest run.
+- **720 passing tests,** with the arithmetic in comments; 3 more need the pitch data and skip without it. The badge at the top shows the latest run.
 - **Pooling and regression rules.** Seasons are pooled only with standard errors clustered by player (pitcher, batter or both, as each report states). Small samples are regressed before they're compared.
 - **Public data only.** Statcast via Baseball Savant, the Chadwick register for names, MLB Stats API transactions, Baseball-Reference (WAR and front-office listings), Retrosheet, and cited, dated public reporting for contracts, transactions and executive careers. No club's data is in this repository.
 

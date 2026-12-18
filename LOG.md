@@ -2,6 +2,10 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-18 (later): the outfield defense study is merged
+**Changed**
+- Merged the outfield defense pull request (#20) into main. The README's test count is now 720 (`uv run pytest -q` on the branch, 2026-12-18: 720 passed, 3 skipped because they need the pitch data).
+
 ## 2026-12-18: what outfield defense repeats, and how it ages
 **Changed**
 - **New report:** [what outfield defense repeats, and how it ages](reports/2026-outfield-defense.md), from Baseball Savant's catch probability, outfield jump, Outs Above Average and sprint speed leaderboards for 2016–26 (pulled 2026-12-18): 3,232 outfielder-seasons, 107,318 starred opportunities.
