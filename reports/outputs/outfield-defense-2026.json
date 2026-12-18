@@ -1,0 +1,3051 @@
+{
+ "built": "2026-12-18",
+ "pulled": [
+  "2026-12-18"
+ ],
+ "seasons": [
+  2016,
+  2026
+ ],
+ "sample": {
+  "player_seasons": 3232,
+  "players": 978,
+  "opportunities": 107318,
+  "oaa_sum": -52,
+  "with_jump": 2430,
+  "with_sprint": 3107,
+  "with_age": 3195,
+  "pairs": 2103,
+  "opp_by_season": {
+   "2016": 10485,
+   "2017": 10517,
+   "2018": 10711,
+   "2019": 10404,
+   "2020": 3763,
+   "2021": 9950,
+   "2022": 10194,
+   "2023": 10230,
+   "2024": 10369,
+   "2025": 10526,
+   "2026": 10169
+  }
+ },
+ "reliability": {
+  "oaa100": {
+   "label": "OAA per 100 opportunities",
+   "unit": "outs",
+   "M": 39.244,
+   "M_ci": [
+    27.9336,
+    54.4747
+   ],
+   "rho": 1.0133,
+   "rho_ci": [
+    0.8931,
+    1.1664
+   ],
+   "talent_sd": 6.9936,
+   "player_seasons": 2606,
+   "pairs_all": 1674,
+   "regular_min": 75,
+   "regular_pairs": 189,
+   "regular_players": 90,
+   "regular_mean_n": 97.5736,
+   "r_regular": 0.6826,
+   "r_regular_ci": [
+    0.5984,
+    0.7514
+   ],
+   "r_regular_implied": 0.721
+  },
+  "reaction": {
+   "label": "Reaction (0-1.5 s)",
+   "unit": "ft",
+   "M": 0.7307,
+   "M_ci": [
+    -1.8614,
+    4.3936
+   ],
+   "rho": 0.7838,
+   "rho_ci": [
+    0.696,
+    0.8652
+   ],
+   "talent_sd": 1.0829,
+   "player_seasons": 2430,
+   "pairs_all": 1541,
+   "regular_min": 40,
+   "regular_pairs": 384,
+   "regular_players": 169,
+   "regular_mean_n": 61.5687,
+   "r_regular": 0.8182,
+   "r_regular_ci": [
+    0.7449,
+    0.877
+   ],
+   "r_regular_implied": 0.7743
+  },
+  "burst": {
+   "label": "Burst (1.5-3 s)",
+   "unit": "ft",
+   "M": 18.7813,
+   "M_ci": [
+    12.5111,
+    28.3672
+   ],
+   "rho": 0.9482,
+   "rho_ci": [
+    0.8439,
+    1.0934
+   ],
+   "talent_sd": 0.927,
+   "player_seasons": 2430,
+   "pairs_all": 1541,
+   "regular_min": 40,
+   "regular_pairs": 384,
+   "regular_players": 169,
+   "regular_mean_n": 61.5687,
+   "r_regular": 0.7485,
+   "r_regular_ci": [
+    0.6866,
+    0.7992
+   ],
+   "r_regular_implied": 0.7228
+  },
+  "route": {
+   "label": "Route",
+   "unit": "ft",
+   "M": 5.8081,
+   "M_ci": [
+    0.7087,
+    14.559
+   ],
+   "rho": 0.8088,
+   "rho_ci": [
+    0.7039,
+    0.9441
+   ],
+   "talent_sd": 0.6526,
+   "player_seasons": 2429,
+   "pairs_all": 1540,
+   "regular_min": 40,
+   "regular_pairs": 384,
+   "regular_players": 169,
+   "regular_mean_n": 61.5687,
+   "r_regular": 0.8226,
+   "r_regular_ci": [
+    0.7407,
+    0.8771
+   ],
+   "r_regular_implied": 0.7373
+  },
+  "jump": {
+   "label": "Jump (reaction + burst + route)",
+   "unit": "ft",
+   "M": 14.7624,
+   "M_ci": [
+    10.1719,
+    21.3103
+   ],
+   "rho": 0.8687,
+   "rho_ci": [
+    0.783,
+    0.9669
+   ],
+   "talent_sd": 1.3599,
+   "player_seasons": 2429,
+   "pairs_all": 1540,
+   "regular_min": 40,
+   "regular_pairs": 384,
+   "regular_players": 169,
+   "regular_mean_n": 61.5687,
+   "r_regular": 0.7476,
+   "r_regular_ci": [
+    0.6889,
+    0.7948
+   ],
+   "r_regular_implied": 0.6975
+  },
+  "sprint": {
+   "label": "Sprint speed",
+   "unit": "ft/s",
+   "M": 6.4802,
+   "M_ci": [
+    3.1939,
+    10.154
+   ],
+   "rho": 0.9033,
+   "rho_ci": [
+    0.8632,
+    0.9391
+   ],
+   "talent_sd": 1.033,
+   "player_seasons": 3107,
+   "pairs_all": 2013,
+   "regular_min": 75,
+   "regular_pairs": 942,
+   "regular_players": 341,
+   "regular_mean_n": 162.8717,
+   "r_regular": 0.9127,
+   "r_regular_ci": [
+    0.8964,
+    0.9262
+   ],
+   "r_regular_implied": 0.8658
+  }
+ },
+ "star_noise": {
+  "per_opp_variance": 0.1303,
+  "s2_per_100_scale": 1302.6737,
+  "share_by_star": {
+   "1": 0.2833,
+   "2": 0.2467,
+   "3": 0.1366,
+   "4": 0.069,
+   "5": 0.2644
+  }
+ },
+ "aging": {
+  "oaa100": {
+   "pairs": 759,
+   "players": 256,
+   "min_n": 30,
+   "band_means": {
+    "24 and under": 1.4721,
+    "25-26": 1.2567,
+    "27-28": 1.1449,
+    "29-30": -0.8847,
+    "31-32": -2.2182,
+    "33 and over": -3.1706
+   },
+   "absolute_change": -0.9283,
+   "league_relative_change": -0.9144,
+   "raw": {
+    "at_27": -0.9007,
+    "at_27_ci": [
+     -1.2142,
+     -0.5753
+    ],
+    "per_year_of_age": -0.0662,
+    "per_year_of_age_ci": [
+     -0.1682,
+     0.0314
+    ],
+    "at_30": -1.0993,
+    "at_30_ci": [
+     -1.4677,
+     -0.7344
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 148,
+      "change": -0.5734,
+      "ci": [
+       -1.4796,
+       0.3109
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 189,
+      "change": -0.7902,
+      "ci": [
+       -1.656,
+       0.0622
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 157,
+      "change": -1.0831,
+      "ci": [
+       -2.1231,
+       -0.0453
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 139,
+      "change": -1.38,
+      "ci": [
+       -2.3559,
+       -0.4412
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 76,
+      "change": -0.1213,
+      "ci": [
+       -1.4139,
+       1.0776
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 50,
+      "change": -1.9152,
+      "ci": [
+       -2.9965,
+       -0.6894
+      ]
+     }
+    ],
+    "by_age": {
+     "22": 0.1411,
+     "23": -0.6439,
+     "24": -0.9578,
+     "25": -1.4141,
+     "26": -0.2307,
+     "27": -1.3524,
+     "28": -0.7159,
+     "29": -1.1514,
+     "30": -1.6165,
+     "31": -0.2955,
+     "32": 0.1228,
+     "33": -1.2471
+    }
+   },
+   "adj": {
+    "at_27": -0.5762,
+    "at_27_ci": [
+     -0.9904,
+     -0.145
+    ],
+    "per_year_of_age": -0.0867,
+    "per_year_of_age_ci": [
+     -0.2041,
+     0.0274
+    ],
+    "at_30": -0.8362,
+    "at_30_ci": [
+     -1.3048,
+     -0.3398
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 148,
+      "change": -0.0192,
+      "ci": [
+       -1.0445,
+       1.0514
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 189,
+      "change": -0.5266,
+      "ci": [
+       -1.3046,
+       0.2972
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 157,
+      "change": -0.8614,
+      "ci": [
+       -1.8351,
+       0.1018
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 139,
+      "change": -1.1459,
+      "ci": [
+       -2.1873,
+       -0.2391
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 76,
+      "change": 0.0407,
+      "ci": [
+       -1.2077,
+       1.5255
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 50,
+      "change": -1.3362,
+      "ci": [
+       -2.472,
+       -0.1901
+      ]
+     }
+    ],
+    "by_age": {
+     "22": 0.823,
+     "23": 0.1503,
+     "24": -0.5079,
+     "25": -1.1085,
+     "26": -0.0048,
+     "27": -1.0013,
+     "28": -0.6707,
+     "29": -1.0063,
+     "30": -1.2904,
+     "31": -0.0546,
+     "32": 0.1742,
+     "33": -0.1538
+    }
+   }
+  },
+  "reaction": {
+   "pairs": 993,
+   "players": 320,
+   "min_n": 15,
+   "band_means": {
+    "24 and under": 0.1303,
+    "25-26": 0.0326,
+    "27-28": 0.0502,
+    "29-30": -0.0864,
+    "31-32": -0.1397,
+    "33 and over": -0.1589
+   },
+   "absolute_change": -0.0509,
+   "league_relative_change": -0.0485,
+   "raw": {
+    "at_27": -0.0505,
+    "at_27_ci": [
+     -0.0878,
+     -0.012
+    ],
+    "per_year_of_age": 0.0093,
+    "per_year_of_age_ci": [
+     -0.0019,
+     0.0209
+    ],
+    "at_30": -0.0225,
+    "at_30_ci": [
+     -0.0663,
+     0.0185
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": -0.0577,
+      "ci": [
+       -0.1649,
+       0.0487
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": -0.0329,
+      "ci": [
+       -0.0969,
+       0.0384
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": -0.1554,
+      "ci": [
+       -0.2452,
+       -0.0743
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": -0.0363,
+      "ci": [
+       -0.1395,
+       0.0735
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": 0.0776,
+      "ci": [
+       -0.0176,
+       0.1761
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": 0.0068,
+      "ci": [
+       -0.1055,
+       0.1117
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.2546,
+     "22": -0.0712,
+     "23": -0.0454,
+     "24": -0.0412,
+     "25": -0.0671,
+     "26": -0.0011,
+     "27": -0.1615,
+     "28": -0.1476,
+     "29": -0.0556,
+     "30": -0.0162,
+     "31": 0.0944,
+     "32": 0.0564,
+     "33": -0.0081,
+     "34": -0.1392
+    }
+   },
+   "adj": {
+    "at_27": -0.0501,
+    "at_27_ci": [
+     -0.083,
+     -0.0127
+    ],
+    "per_year_of_age": 0.0094,
+    "per_year_of_age_ci": [
+     -0.0022,
+     0.0206
+    ],
+    "at_30": -0.0219,
+    "at_30_ci": [
+     -0.0637,
+     0.022
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": -0.0564,
+      "ci": [
+       -0.161,
+       0.0526
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": -0.0344,
+      "ci": [
+       -0.0985,
+       0.0263
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": -0.1543,
+      "ci": [
+       -0.2388,
+       -0.0714
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": -0.0354,
+      "ci": [
+       -0.1249,
+       0.0788
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": 0.0789,
+      "ci": [
+       -0.0174,
+       0.1777
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": 0.008,
+      "ci": [
+       -0.1027,
+       0.1213
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.2471,
+     "22": -0.0704,
+     "23": -0.0431,
+     "24": -0.0416,
+     "25": -0.068,
+     "26": -0.0034,
+     "27": -0.1608,
+     "28": -0.1459,
+     "29": -0.0537,
+     "30": -0.0163,
+     "31": 0.0962,
+     "32": 0.0571,
+     "33": -0.0062,
+     "34": -0.1361
+    }
+   }
+  },
+  "burst": {
+   "pairs": 993,
+   "players": 320,
+   "min_n": 15,
+   "band_means": {
+    "24 and under": 0.2857,
+    "25-26": 0.1566,
+    "27-28": 0.1084,
+    "29-30": -0.1599,
+    "31-32": -0.4384,
+    "33 and over": -0.453
+   },
+   "absolute_change": -0.1448,
+   "league_relative_change": -0.1495,
+   "raw": {
+    "at_27": -0.1499,
+    "at_27_ci": [
+     -0.1813,
+     -0.1202
+    ],
+    "per_year_of_age": 0.0021,
+    "per_year_of_age_ci": [
+     -0.0085,
+     0.0124
+    ],
+    "at_30": -0.1438,
+    "at_30_ci": [
+     -0.1837,
+     -0.105
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": -0.1302,
+      "ci": [
+       -0.2152,
+       -0.0439
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": -0.1218,
+      "ci": [
+       -0.2062,
+       -0.0332
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": -0.2197,
+      "ci": [
+       -0.3208,
+       -0.1168
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": -0.2192,
+      "ci": [
+       -0.3199,
+       -0.1229
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": 0.0031,
+      "ci": [
+       -0.1353,
+       0.1216
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": -0.1614,
+      "ci": [
+       -0.3187,
+       -0.0127
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.1335,
+     "22": -0.0629,
+     "23": -0.2594,
+     "24": -0.0943,
+     "25": -0.2058,
+     "26": -0.0441,
+     "27": -0.269,
+     "28": -0.1553,
+     "29": -0.1223,
+     "30": -0.3205,
+     "31": -0.1135,
+     "32": 0.1503,
+     "33": -0.2984,
+     "34": -0.158
+    }
+   },
+   "adj": {
+    "at_27": -0.1237,
+    "at_27_ci": [
+     -0.1656,
+     -0.0828
+    ],
+    "per_year_of_age": -0.0005,
+    "per_year_of_age_ci": [
+     -0.0131,
+     0.0116
+    ],
+    "at_30": -0.1253,
+    "at_30_ci": [
+     -0.1811,
+     -0.0715
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": -0.0848,
+      "ci": [
+       -0.1792,
+       0.0064
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": -0.1045,
+      "ci": [
+       -0.1884,
+       -0.0243
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": -0.2021,
+      "ci": [
+       -0.309,
+       -0.0981
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": -0.2021,
+      "ci": [
+       -0.2999,
+       -0.0955
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": 0.0342,
+      "ci": [
+       -0.0907,
+       0.1646
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": -0.1297,
+      "ci": [
+       -0.2609,
+       0.0062
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.0601,
+     "22": -0.0251,
+     "23": -0.1488,
+     "24": -0.0901,
+     "25": -0.1705,
+     "26": -0.0434,
+     "27": -0.2244,
+     "28": -0.1731,
+     "29": -0.1134,
+     "30": -0.2947,
+     "31": -0.0664,
+     "32": 0.1613,
+     "33": -0.201,
+     "34": -0.1251
+    }
+   }
+  },
+  "route": {
+   "pairs": 993,
+   "players": 320,
+   "min_n": 15,
+   "band_means": {
+    "24 and under": -0.1193,
+    "25-26": -0.0563,
+    "27-28": 0.0145,
+    "29-30": 0.058,
+    "31-32": 0.0863,
+    "33 and over": 0.163
+   },
+   "absolute_change": 0.0432,
+   "league_relative_change": 0.0404,
+   "raw": {
+    "at_27": 0.042,
+    "at_27_ci": [
+     0.02,
+     0.0641
+    ],
+    "per_year_of_age": -0.0076,
+    "per_year_of_age_ci": [
+     -0.014,
+     -0.0008
+    ],
+    "at_30": 0.0194,
+    "at_30_ci": [
+     -0.0076,
+     0.0479
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": 0.0543,
+      "ci": [
+       -0.011,
+       0.1124
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": 0.053,
+      "ci": [
+       0.0069,
+       0.0951
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": 0.0612,
+      "ci": [
+       -0.0158,
+       0.1269
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": 0.0317,
+      "ci": [
+       -0.0497,
+       0.1287
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": -0.0128,
+      "ci": [
+       -0.0779,
+       0.0544
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": -0.0077,
+      "ci": [
+       -0.0698,
+       0.052
+      ]
+     }
+    ],
+    "by_age": {
+     "21": 0.0177,
+     "22": -0.0237,
+     "23": 0.1372,
+     "24": 0.0381,
+     "25": 0.0549,
+     "26": 0.0513,
+     "27": 0.0638,
+     "28": 0.0579,
+     "29": 0.1376,
+     "30": -0.0789,
+     "31": 0.0319,
+     "32": -0.0692,
+     "33": 0.0048,
+     "34": 0.0879
+    }
+   },
+   "adj": {
+    "at_27": 0.0404,
+    "at_27_ci": [
+     0.0167,
+     0.0629
+    ],
+    "per_year_of_age": -0.0068,
+    "per_year_of_age_ci": [
+     -0.0138,
+     0.0002
+    ],
+    "at_30": 0.0199,
+    "at_30_ci": [
+     -0.0087,
+     0.0462
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": 0.0462,
+      "ci": [
+       -0.0206,
+       0.1114
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": 0.0596,
+      "ci": [
+       0.0155,
+       0.1025
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": 0.0577,
+      "ci": [
+       -0.0156,
+       0.1247
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": 0.0257,
+      "ci": [
+       -0.0467,
+       0.1047
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": -0.0125,
+      "ci": [
+       -0.0751,
+       0.0476
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": -0.0033,
+      "ci": [
+       -0.0693,
+       0.0542
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.0076,
+     "22": -0.0314,
+     "23": 0.1204,
+     "24": 0.038,
+     "25": 0.0545,
+     "26": 0.0643,
+     "27": 0.0618,
+     "28": 0.0524,
+     "29": 0.1176,
+     "30": -0.0702,
+     "31": 0.0264,
+     "32": -0.0616,
+     "33": 0.0063,
+     "34": 0.0786
+    }
+   }
+  },
+  "jump": {
+   "pairs": 993,
+   "players": 320,
+   "min_n": 15,
+   "band_means": {
+    "24 and under": 0.2983,
+    "25-26": 0.134,
+    "27-28": 0.1785,
+    "29-30": -0.1912,
+    "31-32": -0.4913,
+    "33 and over": -0.4627
+   },
+   "absolute_change": -0.1568,
+   "league_relative_change": -0.1607,
+   "raw": {
+    "at_27": -0.1614,
+    "at_27_ci": [
+     -0.2087,
+     -0.1135
+    ],
+    "per_year_of_age": 0.0032,
+    "per_year_of_age_ci": [
+     -0.0133,
+     0.0194
+    ],
+    "at_30": -0.1518,
+    "at_30_ci": [
+     -0.2188,
+     -0.0886
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": -0.1382,
+      "ci": [
+       -0.2611,
+       -0.009
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": -0.1017,
+      "ci": [
+       -0.2331,
+       0.0285
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": -0.3227,
+      "ci": [
+       -0.4681,
+       -0.1718
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": -0.2155,
+      "ci": [
+       -0.3542,
+       -0.0707
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": 0.0618,
+      "ci": [
+       -0.14,
+       0.2623
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": -0.1819,
+      "ci": [
+       -0.411,
+       0.0454
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.3584,
+     "22": -0.1587,
+     "23": -0.1591,
+     "24": -0.1122,
+     "25": -0.2197,
+     "26": 0.0075,
+     "27": -0.367,
+     "28": -0.2649,
+     "29": -0.039,
+     "30": -0.3998,
+     "31": 0.0181,
+     "32": 0.1171,
+     "33": -0.3126,
+     "34": -0.2785
+    }
+   },
+   "adj": {
+    "at_27": -0.1352,
+    "at_27_ci": [
+     -0.1945,
+     -0.0831
+    ],
+    "per_year_of_age": 0.0028,
+    "per_year_of_age_ci": [
+     -0.0138,
+     0.0203
+    ],
+    "at_30": -0.1267,
+    "at_30_ci": [
+     -0.1991,
+     -0.0562
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 206,
+      "change": -0.0979,
+      "ci": [
+       -0.2254,
+       0.0217
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 243,
+      "change": -0.0949,
+      "ci": [
+       -0.2136,
+       0.0047
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 199,
+      "change": -0.294,
+      "ci": [
+       -0.4495,
+       -0.136
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 169,
+      "change": -0.2013,
+      "ci": [
+       -0.3469,
+       -0.0722
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 105,
+      "change": 0.1099,
+      "ci": [
+       -0.0731,
+       0.2941
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 71,
+      "change": -0.1382,
+      "ci": [
+       -0.3408,
+       0.0678
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.259,
+     "22": -0.135,
+     "23": -0.071,
+     "24": -0.1077,
+     "25": -0.1998,
+     "26": 0.0022,
+     "27": -0.3212,
+     "28": -0.2587,
+     "29": -0.0456,
+     "30": -0.3638,
+     "31": 0.0741,
+     "32": 0.1551,
+     "33": -0.2019,
+     "34": -0.2249
+    }
+   }
+  },
+  "sprint": {
+   "pairs": 1521,
+   "players": 473,
+   "min_n": 30,
+   "band_means": {
+    "24 and under": 0.4976,
+    "25-26": 0.2365,
+    "27-28": 0.092,
+    "29-30": -0.1866,
+    "31-32": -0.46,
+    "33 and over": -0.7119
+   },
+   "absolute_change": -0.1475,
+   "league_relative_change": -0.1802,
+   "raw": {
+    "at_27": -0.1816,
+    "at_27_ci": [
+     -0.2004,
+     -0.1639
+    ],
+    "per_year_of_age": 0.0028,
+    "per_year_of_age_ci": [
+     -0.0035,
+     0.0086
+    ],
+    "at_30": -0.1733,
+    "at_30_ci": [
+     -0.1983,
+     -0.1484
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 305,
+      "change": -0.2349,
+      "ci": [
+       -0.2822,
+       -0.1895
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 359,
+      "change": -0.1496,
+      "ci": [
+       -0.1879,
+       -0.1144
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 315,
+      "change": -0.1663,
+      "ci": [
+       -0.2141,
+       -0.1229
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 256,
+      "change": -0.2041,
+      "ci": [
+       -0.2523,
+       -0.1565
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 168,
+      "change": -0.1447,
+      "ci": [
+       -0.2024,
+       -0.083
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 118,
+      "change": -0.167,
+      "ci": [
+       -0.2621,
+       -0.0912
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.1652,
+     "22": -0.2358,
+     "23": -0.1531,
+     "24": -0.2976,
+     "25": -0.1515,
+     "26": -0.1479,
+     "27": -0.179,
+     "28": -0.1514,
+     "29": -0.2145,
+     "30": -0.1934,
+     "31": -0.1328,
+     "32": -0.1588,
+     "33": -0.128,
+     "34": -0.0824,
+     "35": -0.2032
+    }
+   },
+   "adj": {
+    "at_27": -0.1792,
+    "at_27_ci": [
+     -0.1971,
+     -0.1615
+    ],
+    "per_year_of_age": 0.0027,
+    "per_year_of_age_ci": [
+     -0.0033,
+     0.0084
+    ],
+    "at_30": -0.171,
+    "at_30_ci": [
+     -0.1956,
+     -0.1449
+    ],
+    "bands": [
+     {
+      "ages": "24 and under",
+      "pairs": 305,
+      "change": -0.2334,
+      "ci": [
+       -0.2781,
+       -0.1911
+      ]
+     },
+     {
+      "ages": "25-26",
+      "pairs": 359,
+      "change": -0.1465,
+      "ci": [
+       -0.1874,
+       -0.1096
+      ]
+     },
+     {
+      "ages": "27-28",
+      "pairs": 315,
+      "change": -0.166,
+      "ci": [
+       -0.2103,
+       -0.124
+      ]
+     },
+     {
+      "ages": "29-30",
+      "pairs": 256,
+      "change": -0.2006,
+      "ci": [
+       -0.2528,
+       -0.1509
+      ]
+     },
+     {
+      "ages": "31-32",
+      "pairs": 168,
+      "change": -0.1409,
+      "ci": [
+       -0.1983,
+       -0.0803
+      ]
+     },
+     {
+      "ages": "33 and over",
+      "pairs": 118,
+      "change": -0.1639,
+      "ci": [
+       -0.2491,
+       -0.0806
+      ]
+     }
+    ],
+    "by_age": {
+     "21": -0.1435,
+     "22": -0.2252,
+     "23": -0.1525,
+     "24": -0.3032,
+     "25": -0.1499,
+     "26": -0.1432,
+     "27": -0.1729,
+     "28": -0.1578,
+     "29": -0.2068,
+     "30": -0.1942,
+     "31": -0.128,
+     "32": -0.1561,
+     "33": -0.1261,
+     "34": -0.0787,
+     "35": -0.1956
+    }
+   }
+  }
+ },
+ "forecast": {
+  "train_pairs": 732,
+  "test_pairs": 335,
+  "test_players": 183,
+  "train_targets": [
+   2017,
+   2023
+  ],
+  "test_targets": [
+   2024,
+   2026
+  ],
+  "target_min_opp": 30,
+  "target_sd": 8.8822,
+  "train_constants": {
+   "oaa100": {
+    "M": 34.5834,
+    "rho": 0.9431
+   },
+   "reaction": {
+    "M": 2.2448,
+    "rho": 0.8926
+   },
+   "burst": {
+    "M": 20.1145,
+    "rho": 0.9405
+   },
+   "route": {
+    "M": 8.9944,
+    "rho": 0.9124
+   },
+   "jump": {
+    "M": 17.2149,
+    "rho": 0.893
+   },
+   "sprint": {
+    "M": 8.456,
+    "rho": 0.9318
+   },
+   "oaa3": {
+    "M": 43.7411,
+    "rho": null
+   }
+  },
+  "scores": [
+   {
+    "model": "League average",
+    "rmse": 8.8822,
+    "r": null
+   },
+   {
+    "model": "Last season's OAA, as is",
+    "rmse": 9.3834,
+    "r": 0.5356
+   },
+   {
+    "model": "OAA alone, regressed",
+    "rmse": 6.9125,
+    "r": 0.6257
+   },
+   {
+    "model": "Three-year OAA (5/4/3), regressed",
+    "rmse": 6.589,
+    "r": 0.6693
+   },
+   {
+    "model": "Parts and age, no OAA",
+    "rmse": 6.85,
+    "r": 0.6353
+   },
+   {
+    "model": "OAA plus parts and age",
+    "rmse": 6.5494,
+    "r": 0.6734
+   },
+   {
+    "model": "Three-year OAA plus parts and age",
+    "rmse": 6.2694,
+    "r": 0.7075
+   }
+  ],
+  "by_year_one_sample": [
+   {
+    "year_one_min_opp": 1,
+    "pairs": 335,
+    "League average": 8.8822,
+    "Last season's OAA, as is": 9.3834,
+    "OAA alone, regressed": 6.9125,
+    "Three-year OAA plus parts and age": 6.2694
+   },
+   {
+    "year_one_min_opp": 10,
+    "pairs": 308,
+    "League average": 8.698,
+    "Last season's OAA, as is": 7.4938,
+    "OAA alone, regressed": 6.5741,
+    "Three-year OAA plus parts and age": 5.8753
+   },
+   {
+    "year_one_min_opp": 30,
+    "pairs": 249,
+    "League average": 8.6014,
+    "Last season's OAA, as is": 6.9434,
+    "OAA alone, regressed": 6.3653,
+    "Three-year OAA plus parts and age": 5.7141
+   },
+   {
+    "year_one_min_opp": 75,
+    "pairs": 118,
+    "League average": 8.6106,
+    "Last season's OAA, as is": 6.4058,
+    "OAA alone, regressed": 6.0075,
+    "Three-year OAA plus parts and age": 5.309
+   }
+  ],
+  "gaps": [
+   {
+    "model": "OAA plus parts and age",
+    "against": "OAA alone, regressed",
+    "rmse_gap": -0.3631,
+    "ci": [
+     -0.6337,
+     -0.1103
+    ]
+   },
+   {
+    "model": "Three-year OAA plus parts and age",
+    "against": "Three-year OAA (5/4/3), regressed",
+    "rmse_gap": -0.3196,
+    "ci": [
+     -0.5605,
+     -0.0975
+    ]
+   },
+   {
+    "model": "Three-year OAA (5/4/3), regressed",
+    "against": "OAA alone, regressed",
+    "rmse_gap": -0.3234,
+    "ci": [
+     -0.5263,
+     -0.1047
+    ]
+   },
+   {
+    "model": "Parts and age, no OAA",
+    "against": "OAA alone, regressed",
+    "rmse_gap": -0.0625,
+    "ci": [
+     -0.4308,
+     0.2994
+    ]
+   },
+   {
+    "model": "OAA plus parts and age",
+    "against": "Three-year OAA (5/4/3), regressed",
+    "rmse_gap": -0.0397,
+    "ci": [
+     -0.4133,
+     0.2884
+    ]
+   }
+  ],
+  "coefficients": {
+   "OAA alone, regressed": {
+    "intercept": -0.0486,
+    "oaa100": 0.9669
+   },
+   "Three-year OAA (5/4/3), regressed": {
+    "intercept": -0.1793,
+    "oaa3": 1.0564
+   },
+   "Parts and age, no OAA": {
+    "intercept": -0.0778,
+    "reaction": 2.2741,
+    "burst": 3.695,
+    "route": 1.086,
+    "sprint": 3.1001,
+    "age": 0.0059
+   },
+   "OAA plus parts and age": {
+    "intercept": -0.2711,
+    "oaa100": 0.509,
+    "reaction": 1.5751,
+    "burst": 1.6265,
+    "route": 0.5479,
+    "sprint": 2.5279,
+    "age": -0.0093
+   },
+   "Three-year OAA plus parts and age": {
+    "intercept": -0.3728,
+    "oaa3": 0.7229,
+    "reaction": 1.2905,
+    "burst": 0.9271,
+    "route": 0.5355,
+    "sprint": 2.1629,
+    "age": -0.028
+   }
+  }
+ },
+ "projection_2027": {
+  "min_opp": 30,
+  "n": 124,
+  "free_agents": [
+   {
+    "rank": 4,
+    "name": "Seiya Suzuki",
+    "pos": "OF",
+    "savant_name": "Suzuki, Seiya"
+   },
+   {
+    "rank": 5,
+    "name": "Randy Arozarena",
+    "pos": "OF",
+    "savant_name": "Arozarena, Randy"
+   },
+   {
+    "rank": 17,
+    "name": "Ian Happ",
+    "pos": "OF",
+    "savant_name": "Happ, Ian"
+   },
+   {
+    "rank": 34,
+    "name": "Daulton Varsho",
+    "pos": "CF",
+    "savant_name": "Varsho, Daulton"
+   },
+   {
+    "rank": 37,
+    "name": "Mauricio Dubón",
+    "pos": "SS/2B/3B/OF",
+    "savant_name": "Dubón, Mauricio"
+   },
+   {
+    "rank": 43,
+    "name": "Luis Robert Jr.",
+    "pos": "CF",
+    "savant_name": "Robert Jr., Luis"
+   },
+   {
+    "rank": 49,
+    "name": "Taylor Ward",
+    "pos": "OF",
+    "savant_name": "Ward, Taylor"
+   }
+  ],
+  "free_agent_source": "https://www.mlbtraderumors.com/2026/11/2026-27-top-50-free-agents-with-predictions.html",
+  "coefficients": {
+   "intercept": -0.5369,
+   "oaa3": 0.7596,
+   "reaction": 1.1083,
+   "burst": 1.0476,
+   "route": 0.5231,
+   "sprint": 2.0354,
+   "age": -0.0566
+  },
+  "players": [
+   {
+    "name": "Crow-Armstrong, Pete",
+    "player_id": 691718,
+    "age_2026": 24,
+    "pos": "CF",
+    "opp_2026": 128,
+    "oaa_2026": 26,
+    "oaa100_2026": 20.3,
+    "sprint_2026": 29.5,
+    "proj_2027_per_100": 18.21
+   },
+   {
+    "name": "Rafaela, Ceddanne",
+    "player_id": 678882,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 92,
+    "oaa_2026": 16,
+    "oaa100_2026": 17.4,
+    "sprint_2026": 29.0,
+    "proj_2027_per_100": 15.21
+   },
+   {
+    "name": "Young, Jacob",
+    "player_id": 696285,
+    "age_2026": 26,
+    "pos": "CF",
+    "opp_2026": 94,
+    "oaa_2026": 11,
+    "oaa100_2026": 11.7,
+    "sprint_2026": 29.1,
+    "proj_2027_per_100": 15.14
+   },
+   {
+    "name": "DeLuca, Jonny",
+    "player_id": 676356,
+    "age_2026": 27,
+    "pos": "CF",
+    "opp_2026": 84,
+    "oaa_2026": 14,
+    "oaa100_2026": 16.7,
+    "sprint_2026": 29.4,
+    "proj_2027_per_100": 12.53
+   },
+   {
+    "name": "Mesa Jr., Victor",
+    "player_id": 683748,
+    "age_2026": 24,
+    "pos": "RF",
+    "opp_2026": 48,
+    "oaa_2026": 8,
+    "oaa100_2026": 16.7,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": 11.68
+   },
+   {
+    "name": "Carroll, Corbin",
+    "player_id": 682998,
+    "age_2026": 25,
+    "pos": "RF",
+    "opp_2026": 106,
+    "oaa_2026": 10,
+    "oaa100_2026": 9.4,
+    "sprint_2026": 29.7,
+    "proj_2027_per_100": 9.87
+   },
+   {
+    "name": "Barrosa, Jorge",
+    "player_id": 678489,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 37,
+    "oaa_2026": 6,
+    "oaa100_2026": 16.2,
+    "sprint_2026": 28.4,
+    "proj_2027_per_100": 9.54
+   },
+   {
+    "name": "Scott II, Victor",
+    "player_id": 687363,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 48,
+    "oaa_2026": 4,
+    "oaa100_2026": 8.3,
+    "sprint_2026": 29.7,
+    "proj_2027_per_100": 9.24
+   },
+   {
+    "name": "White, Eli",
+    "player_id": 642201,
+    "age_2026": 32,
+    "pos": "RF",
+    "opp_2026": 35,
+    "oaa_2026": 4,
+    "oaa100_2026": 11.4,
+    "sprint_2026": 30.3,
+    "proj_2027_per_100": 8.95
+   },
+   {
+    "name": "Mitchell, Garrett",
+    "player_id": 669003,
+    "age_2026": 27,
+    "pos": "CF",
+    "opp_2026": 106,
+    "oaa_2026": 7,
+    "oaa100_2026": 6.6,
+    "sprint_2026": 29.8,
+    "proj_2027_per_100": 8.29
+   },
+   {
+    "name": "Simpson, Chandler",
+    "player_id": 802415,
+    "age_2026": 25,
+    "pos": "LF",
+    "opp_2026": 120,
+    "oaa_2026": 9,
+    "oaa100_2026": 7.5,
+    "sprint_2026": 29.5,
+    "proj_2027_per_100": 8.23
+   },
+   {
+    "name": "Straw, Myles",
+    "player_id": 664702,
+    "age_2026": 31,
+    "pos": "CF",
+    "opp_2026": 62,
+    "oaa_2026": 4,
+    "oaa100_2026": 6.5,
+    "sprint_2026": 29.7,
+    "proj_2027_per_100": 7.99
+   },
+   {
+    "name": "Carter, Evan",
+    "player_id": 694497,
+    "age_2026": 23,
+    "pos": "CF",
+    "opp_2026": 78,
+    "oaa_2026": 11,
+    "oaa100_2026": 14.1,
+    "sprint_2026": 28.9,
+    "proj_2027_per_100": 7.66
+   },
+   {
+    "name": "Peters, Tristan",
+    "player_id": 671976,
+    "age_2026": 26,
+    "pos": "CF",
+    "opp_2026": 93,
+    "oaa_2026": 11,
+    "oaa100_2026": 11.8,
+    "sprint_2026": 28.7,
+    "proj_2027_per_100": 7.44
+   },
+   {
+    "name": "Ewing, A.J.",
+    "player_id": 805999,
+    "age_2026": 21,
+    "pos": "CF",
+    "opp_2026": 76,
+    "oaa_2026": 6,
+    "oaa100_2026": 7.9,
+    "sprint_2026": 29.4,
+    "proj_2027_per_100": 7.2
+   },
+   {
+    "name": "Isbel, Kyle",
+    "player_id": 664728,
+    "age_2026": 29,
+    "pos": "CF",
+    "opp_2026": 65,
+    "oaa_2026": 7,
+    "oaa100_2026": 10.8,
+    "sprint_2026": 27.3,
+    "proj_2027_per_100": 7.12
+   },
+   {
+    "name": "Langford, Wyatt",
+    "player_id": 694671,
+    "age_2026": 24,
+    "pos": "LF",
+    "opp_2026": 69,
+    "oaa_2026": 6,
+    "oaa100_2026": 8.7,
+    "sprint_2026": 28.2,
+    "proj_2027_per_100": 7.02
+   },
+   {
+    "name": "Bolte, Henry",
+    "player_id": 703607,
+    "age_2026": 22,
+    "pos": "CF",
+    "opp_2026": 99,
+    "oaa_2026": 3,
+    "oaa100_2026": 3.0,
+    "sprint_2026": 30.5,
+    "proj_2027_per_100": 6.91
+   },
+   {
+    "name": "Cowser, Colton",
+    "player_id": 681297,
+    "age_2026": 26,
+    "pos": "CF",
+    "opp_2026": 68,
+    "oaa_2026": 10,
+    "oaa100_2026": 14.7,
+    "sprint_2026": 28.1,
+    "proj_2027_per_100": 6.76
+   },
+   {
+    "name": "Harris II, Michael",
+    "player_id": 671739,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 102,
+    "oaa_2026": 13,
+    "oaa100_2026": 12.7,
+    "sprint_2026": 27.7,
+    "proj_2027_per_100": 6.73
+   },
+   {
+    "name": "Chourio, Jackson",
+    "player_id": 694192,
+    "age_2026": 22,
+    "pos": "LF",
+    "opp_2026": 75,
+    "oaa_2026": 7,
+    "oaa100_2026": 9.3,
+    "sprint_2026": 29.0,
+    "proj_2027_per_100": 6.42
+   },
+   {
+    "name": "Dunn, Blake",
+    "player_id": 694362,
+    "age_2026": 27,
+    "pos": "CF",
+    "opp_2026": 30,
+    "oaa_2026": 2,
+    "oaa100_2026": 6.7,
+    "sprint_2026": 29.6,
+    "proj_2027_per_100": 6.32
+   },
+   {
+    "name": "Pages, Andy",
+    "player_id": 681624,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 101,
+    "oaa_2026": 10,
+    "oaa100_2026": 9.9,
+    "sprint_2026": 28.3,
+    "proj_2027_per_100": 6.23
+   },
+   {
+    "name": "McCarthy, Jake",
+    "player_id": 664983,
+    "age_2026": 28,
+    "pos": "CF",
+    "opp_2026": 98,
+    "oaa_2026": 1,
+    "oaa100_2026": 1.0,
+    "sprint_2026": 30.0,
+    "proj_2027_per_100": 6.14
+   },
+   {
+    "name": "Matthews, Brice",
+    "player_id": 694728,
+    "age_2026": 24,
+    "pos": "CF",
+    "opp_2026": 35,
+    "oaa_2026": 5,
+    "oaa100_2026": 14.3,
+    "sprint_2026": 28.6,
+    "proj_2027_per_100": 6.01
+   },
+   {
+    "name": "Crews, Dylan",
+    "player_id": 686611,
+    "age_2026": 24,
+    "pos": "RF",
+    "opp_2026": 70,
+    "oaa_2026": 4,
+    "oaa100_2026": 5.7,
+    "sprint_2026": 29.3,
+    "proj_2027_per_100": 5.94
+   },
+   {
+    "name": "Mullins, Cedric",
+    "player_id": 656775,
+    "age_2026": 31,
+    "pos": "CF",
+    "opp_2026": 90,
+    "oaa_2026": 11,
+    "oaa100_2026": 12.2,
+    "sprint_2026": 27.9,
+    "proj_2027_per_100": 5.79
+   },
+   {
+    "name": "Siri, Jose",
+    "player_id": 642350,
+    "age_2026": 30,
+    "pos": "LF",
+    "opp_2026": 53,
+    "oaa_2026": -4,
+    "oaa100_2026": -7.5,
+    "sprint_2026": 30.0,
+    "proj_2027_per_100": 5.72
+   },
+   {
+    "name": "Hill, Derek",
+    "player_id": 656537,
+    "age_2026": 30,
+    "pos": "CF",
+    "opp_2026": 42,
+    "oaa_2026": 2,
+    "oaa100_2026": 4.8,
+    "sprint_2026": 29.5,
+    "proj_2027_per_100": 5.47
+   },
+   {
+    "name": "Merrill, Jackson",
+    "player_id": 701538,
+    "age_2026": 23,
+    "pos": "CF",
+    "opp_2026": 122,
+    "oaa_2026": 7,
+    "oaa100_2026": 5.7,
+    "sprint_2026": 29.0,
+    "proj_2027_per_100": 5.41
+   },
+   {
+    "name": "Marsee, Jakob",
+    "player_id": 805300,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 92,
+    "oaa_2026": 9,
+    "oaa100_2026": 9.8,
+    "sprint_2026": 27.9,
+    "proj_2027_per_100": 5.29
+   },
+   {
+    "name": "Doyle, Brenton",
+    "player_id": 686668,
+    "age_2026": 28,
+    "pos": "CF",
+    "opp_2026": 42,
+    "oaa_2026": 1,
+    "oaa100_2026": 2.4,
+    "sprint_2026": 29.3,
+    "proj_2027_per_100": 5.08
+   },
+   {
+    "name": "Varsho, Daulton",
+    "player_id": 662139,
+    "age_2026": 29,
+    "pos": "CF",
+    "opp_2026": 99,
+    "oaa_2026": 7,
+    "oaa100_2026": 7.1,
+    "sprint_2026": 27.4,
+    "proj_2027_per_100": 4.82
+   },
+   {
+    "name": "Abreu, Wilyer",
+    "player_id": 677800,
+    "age_2026": 27,
+    "pos": "RF",
+    "opp_2026": 78,
+    "oaa_2026": 2,
+    "oaa100_2026": 2.6,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": 4.58
+   },
+   {
+    "name": "Smith, Cam",
+    "player_id": 701358,
+    "age_2026": 23,
+    "pos": "RF",
+    "opp_2026": 102,
+    "oaa_2026": 6,
+    "oaa100_2026": 5.9,
+    "sprint_2026": 29.2,
+    "proj_2027_per_100": 4.31
+   },
+   {
+    "name": "Mangum, Jake",
+    "player_id": 663968,
+    "age_2026": 30,
+    "pos": "CF",
+    "opp_2026": 87,
+    "oaa_2026": -1,
+    "oaa100_2026": -1.1,
+    "sprint_2026": 29.6,
+    "proj_2027_per_100": 4.1
+   },
+   {
+    "name": "Hernández, Heriberto",
+    "player_id": 681715,
+    "age_2026": 26,
+    "pos": "LF",
+    "opp_2026": 70,
+    "oaa_2026": 2,
+    "oaa100_2026": 2.9,
+    "sprint_2026": 28.3,
+    "proj_2027_per_100": 4.0
+   },
+   {
+    "name": "Frelick, Sal",
+    "player_id": 686217,
+    "age_2026": 26,
+    "pos": "RF",
+    "opp_2026": 77,
+    "oaa_2026": 3,
+    "oaa100_2026": 3.9,
+    "sprint_2026": 28.8,
+    "proj_2027_per_100": 3.77
+   },
+   {
+    "name": "Gilbert, Drew",
+    "player_id": 687551,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 78,
+    "oaa_2026": 4,
+    "oaa100_2026": 5.1,
+    "sprint_2026": 27.5,
+    "proj_2027_per_100": 3.58
+   },
+   {
+    "name": "Taylor, Tyrone",
+    "player_id": 621438,
+    "age_2026": 32,
+    "pos": "LF",
+    "opp_2026": 41,
+    "oaa_2026": 1,
+    "oaa100_2026": 2.4,
+    "sprint_2026": 29.2,
+    "proj_2027_per_100": 3.35
+   },
+   {
+    "name": "Tatis Jr., Fernando",
+    "player_id": 665487,
+    "age_2026": 27,
+    "pos": "RF",
+    "opp_2026": 56,
+    "oaa_2026": 2,
+    "oaa100_2026": 3.6,
+    "sprint_2026": 29.0,
+    "proj_2027_per_100": 3.3
+   },
+   {
+    "name": "Buxton, Byron",
+    "player_id": 621439,
+    "age_2026": 32,
+    "pos": "CF",
+    "opp_2026": 50,
+    "oaa_2026": 3,
+    "oaa100_2026": 6.0,
+    "sprint_2026": 29.7,
+    "proj_2027_per_100": 3.27
+   },
+   {
+    "name": "Ruiz, Esteury",
+    "player_id": 665923,
+    "age_2026": 27,
+    "pos": "RF",
+    "opp_2026": 46,
+    "oaa_2026": -1,
+    "oaa100_2026": -2.2,
+    "sprint_2026": 29.9,
+    "proj_2027_per_100": 2.89
+   },
+   {
+    "name": "Suzuki, Seiya",
+    "player_id": 673548,
+    "age_2026": 31,
+    "pos": "RF",
+    "opp_2026": 76,
+    "oaa_2026": 5,
+    "oaa100_2026": 6.6,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": 2.76
+   },
+   {
+    "name": "Church, Nathan",
+    "player_id": 701675,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 89,
+    "oaa_2026": 2,
+    "oaa100_2026": 2.2,
+    "sprint_2026": 28.5,
+    "proj_2027_per_100": 2.7
+   },
+   {
+    "name": "Rodríguez, Julio",
+    "player_id": 677594,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 91,
+    "oaa_2026": -3,
+    "oaa100_2026": -3.3,
+    "sprint_2026": 28.7,
+    "proj_2027_per_100": 2.58
+   },
+   {
+    "name": "Robert Jr., Luis",
+    "player_id": 673357,
+    "age_2026": 28,
+    "pos": "CF",
+    "opp_2026": 38,
+    "oaa_2026": 0,
+    "oaa100_2026": 0.0,
+    "sprint_2026": 28.9,
+    "proj_2027_per_100": 2.58
+   },
+   {
+    "name": "Duran, Jarren",
+    "player_id": 680776,
+    "age_2026": 29,
+    "pos": "LF",
+    "opp_2026": 78,
+    "oaa_2026": 5,
+    "oaa100_2026": 6.4,
+    "sprint_2026": 29.0,
+    "proj_2027_per_100": 2.48
+   },
+   {
+    "name": "McKinstry, Zach",
+    "player_id": 656716,
+    "age_2026": 31,
+    "pos": "2B",
+    "opp_2026": 30,
+    "oaa_2026": 2,
+    "oaa100_2026": 6.7,
+    "sprint_2026": 27.9,
+    "proj_2027_per_100": 1.85
+   },
+   {
+    "name": "Bellinger, Cody",
+    "player_id": 641355,
+    "age_2026": 30,
+    "pos": "LF",
+    "opp_2026": 71,
+    "oaa_2026": 6,
+    "oaa100_2026": 8.5,
+    "sprint_2026": 27.3,
+    "proj_2027_per_100": 1.83
+   },
+   {
+    "name": "Valdez, Esmerlyn",
+    "player_id": 699013,
+    "age_2026": 22,
+    "pos": "RF",
+    "opp_2026": 43,
+    "oaa_2026": 2,
+    "oaa100_2026": 4.7,
+    "sprint_2026": 28.1,
+    "proj_2027_per_100": 1.82
+   },
+   {
+    "name": "Lara, Luis",
+    "player_id": 800325,
+    "age_2026": 21,
+    "pos": "RF",
+    "opp_2026": 35,
+    "oaa_2026": 1,
+    "oaa100_2026": 2.9,
+    "sprint_2026": 28.4,
+    "proj_2027_per_100": 1.59
+   },
+   {
+    "name": "Benge, Carson",
+    "player_id": 701807,
+    "age_2026": 23,
+    "pos": "RF",
+    "opp_2026": 124,
+    "oaa_2026": 1,
+    "oaa100_2026": 0.8,
+    "sprint_2026": 28.6,
+    "proj_2027_per_100": 1.53
+   },
+   {
+    "name": "Meckler, Wade",
+    "player_id": 685133,
+    "age_2026": 26,
+    "pos": "LF",
+    "opp_2026": 47,
+    "oaa_2026": 1,
+    "oaa100_2026": 2.1,
+    "sprint_2026": 28.8,
+    "proj_2027_per_100": 1.36
+   },
+   {
+    "name": "Waldschmidt, Ryan",
+    "player_id": 814439,
+    "age_2026": 23,
+    "pos": "CF",
+    "opp_2026": 61,
+    "oaa_2026": 1,
+    "oaa100_2026": 1.6,
+    "sprint_2026": 29.1,
+    "proj_2027_per_100": 1.04
+   },
+   {
+    "name": "Kwan, Steven",
+    "player_id": 680757,
+    "age_2026": 28,
+    "pos": "CF",
+    "opp_2026": 97,
+    "oaa_2026": 6,
+    "oaa100_2026": 6.2,
+    "sprint_2026": 27.6,
+    "proj_2027_per_100": 0.93
+   },
+   {
+    "name": "Myers, Dane",
+    "player_id": 667472,
+    "age_2026": 30,
+    "pos": "CF",
+    "opp_2026": 65,
+    "oaa_2026": 1,
+    "oaa100_2026": 1.5,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": 0.82
+   },
+   {
+    "name": "Vilade, Ryan",
+    "player_id": 668723,
+    "age_2026": 27,
+    "pos": "RF",
+    "opp_2026": 36,
+    "oaa_2026": -2,
+    "oaa100_2026": -5.6,
+    "sprint_2026": 28.5,
+    "proj_2027_per_100": 0.57
+   },
+   {
+    "name": "Robles, Victor",
+    "player_id": 645302,
+    "age_2026": 29,
+    "pos": "RF",
+    "opp_2026": 31,
+    "oaa_2026": 0,
+    "oaa100_2026": 0.0,
+    "sprint_2026": 28.4,
+    "proj_2027_per_100": 0.25
+   },
+   {
+    "name": "Montgomery, Braden",
+    "player_id": 695731,
+    "age_2026": 23,
+    "pos": "RF",
+    "opp_2026": 72,
+    "oaa_2026": 0,
+    "oaa100_2026": 0.0,
+    "sprint_2026": 28.4,
+    "proj_2027_per_100": 0.25
+   },
+   {
+    "name": "Taveras, Leody",
+    "player_id": 665750,
+    "age_2026": 27,
+    "pos": "CF",
+    "opp_2026": 94,
+    "oaa_2026": -2,
+    "oaa100_2026": -2.1,
+    "sprint_2026": 28.9,
+    "proj_2027_per_100": -0.02
+   },
+   {
+    "name": "Cruz, Oneil",
+    "player_id": 665833,
+    "age_2026": 27,
+    "pos": "CF",
+    "opp_2026": 52,
+    "oaa_2026": -1,
+    "oaa100_2026": -1.9,
+    "sprint_2026": 28.5,
+    "proj_2027_per_100": -0.05
+   },
+   {
+    "name": "Happ, Ian",
+    "player_id": 664023,
+    "age_2026": 31,
+    "pos": "LF",
+    "opp_2026": 109,
+    "oaa_2026": 1,
+    "oaa100_2026": 0.9,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": -0.11
+   },
+   {
+    "name": "Carrigg, Cole",
+    "player_id": 694249,
+    "age_2026": 24,
+    "pos": "CF",
+    "opp_2026": 66,
+    "oaa_2026": -3,
+    "oaa100_2026": -4.5,
+    "sprint_2026": 28.7,
+    "proj_2027_per_100": -0.34
+   },
+   {
+    "name": "DeLauter, Chase",
+    "player_id": 800050,
+    "age_2026": 24,
+    "pos": "RF",
+    "opp_2026": 55,
+    "oaa_2026": 2,
+    "oaa100_2026": 3.6,
+    "sprint_2026": 26.8,
+    "proj_2027_per_100": -0.45
+   },
+   {
+    "name": "Vierling, Matt",
+    "player_id": 663837,
+    "age_2026": 29,
+    "pos": "CF",
+    "opp_2026": 43,
+    "oaa_2026": 2,
+    "oaa100_2026": 4.7,
+    "sprint_2026": 28.3,
+    "proj_2027_per_100": -0.55
+   },
+   {
+    "name": "Collins, Isaac",
+    "player_id": 686555,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 91,
+    "oaa_2026": -2,
+    "oaa100_2026": -2.2,
+    "sprint_2026": 27.6,
+    "proj_2027_per_100": -0.67
+   },
+   {
+    "name": "Crawford, Justin",
+    "player_id": 702222,
+    "age_2026": 22,
+    "pos": "CF",
+    "opp_2026": 70,
+    "oaa_2026": -2,
+    "oaa100_2026": -2.9,
+    "sprint_2026": 29.6,
+    "proj_2027_per_100": -0.76
+   },
+   {
+    "name": "Pérez, Wenceel",
+    "player_id": 672761,
+    "age_2026": 26,
+    "pos": "RF",
+    "opp_2026": 31,
+    "oaa_2026": -3,
+    "oaa100_2026": -9.7,
+    "sprint_2026": 28.2,
+    "proj_2027_per_100": -0.87
+   },
+   {
+    "name": "Friedl, TJ",
+    "player_id": 670770,
+    "age_2026": 30,
+    "pos": "CF",
+    "opp_2026": 54,
+    "oaa_2026": 4,
+    "oaa100_2026": 7.4,
+    "sprint_2026": 26.7,
+    "proj_2027_per_100": -1.24
+   },
+   {
+    "name": "Trammell, Taylor",
+    "player_id": 666211,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 47,
+    "oaa_2026": 0,
+    "oaa100_2026": 0.0,
+    "sprint_2026": 27.4,
+    "proj_2027_per_100": -1.62
+   },
+   {
+    "name": "Lile, Daylen",
+    "player_id": 695734,
+    "age_2026": 23,
+    "pos": "LF",
+    "opp_2026": 81,
+    "oaa_2026": 1,
+    "oaa100_2026": 1.2,
+    "sprint_2026": 29.3,
+    "proj_2027_per_100": -1.77
+   },
+   {
+    "name": "Martin, Austin",
+    "player_id": 668885,
+    "age_2026": 27,
+    "pos": "LF",
+    "opp_2026": 63,
+    "oaa_2026": 2,
+    "oaa100_2026": 3.2,
+    "sprint_2026": 27.8,
+    "proj_2027_per_100": -2.06
+   },
+   {
+    "name": "Jones, Spencer",
+    "player_id": 682987,
+    "age_2026": 25,
+    "pos": "CF",
+    "opp_2026": 53,
+    "oaa_2026": -4,
+    "oaa100_2026": -7.5,
+    "sprint_2026": 28.9,
+    "proj_2027_per_100": -2.18
+   },
+   {
+    "name": "Lowe, Josh",
+    "player_id": 666139,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 50,
+    "oaa_2026": 2,
+    "oaa100_2026": 4.0,
+    "sprint_2026": 28.1,
+    "proj_2027_per_100": -2.49
+   },
+   {
+    "name": "Lukes, Nathan",
+    "player_id": 664770,
+    "age_2026": 31,
+    "pos": "RF",
+    "opp_2026": 68,
+    "oaa_2026": 2,
+    "oaa100_2026": 2.9,
+    "sprint_2026": 27.0,
+    "proj_2027_per_100": -2.6
+   },
+   {
+    "name": "Ward, Taylor",
+    "player_id": 621493,
+    "age_2026": 32,
+    "pos": "LF",
+    "opp_2026": 69,
+    "oaa_2026": -2,
+    "oaa100_2026": -2.9,
+    "sprint_2026": 27.5,
+    "proj_2027_per_100": -2.72
+   },
+   {
+    "name": "Keaschall, Luke",
+    "player_id": 807712,
+    "age_2026": 23,
+    "pos": "2B",
+    "opp_2026": 61,
+    "oaa_2026": -5,
+    "oaa100_2026": -8.2,
+    "sprint_2026": 28.8,
+    "proj_2027_per_100": -2.73
+   },
+   {
+    "name": "Marsh, Brandon",
+    "player_id": 669016,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 80,
+    "oaa_2026": -1,
+    "oaa100_2026": -1.2,
+    "sprint_2026": 28.1,
+    "proj_2027_per_100": -2.8
+   },
+   {
+    "name": "Dubón, Mauricio",
+    "player_id": 643289,
+    "age_2026": 31,
+    "pos": "SS",
+    "opp_2026": 47,
+    "oaa_2026": -1,
+    "oaa100_2026": -2.1,
+    "sprint_2026": 26.8,
+    "proj_2027_per_100": -2.88
+   },
+   {
+    "name": "Beck, Jordan",
+    "player_id": 687597,
+    "age_2026": 25,
+    "pos": "RF",
+    "opp_2026": 31,
+    "oaa_2026": -2,
+    "oaa100_2026": -6.5,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": -2.92
+   },
+   {
+    "name": "Halpin, Petey",
+    "player_id": 690984,
+    "age_2026": 24,
+    "pos": "CF",
+    "opp_2026": 48,
+    "oaa_2026": -2,
+    "oaa100_2026": -4.2,
+    "sprint_2026": 28.6,
+    "proj_2027_per_100": -3.06
+   },
+   {
+    "name": "Moniak, Mickey",
+    "player_id": 666160,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 51,
+    "oaa_2026": 0,
+    "oaa100_2026": 0.0,
+    "sprint_2026": 28.1,
+    "proj_2027_per_100": -3.4
+   },
+   {
+    "name": "Marte, Noelvi",
+    "player_id": 682622,
+    "age_2026": 24,
+    "pos": "RF",
+    "opp_2026": 32,
+    "oaa_2026": -4,
+    "oaa100_2026": -12.5,
+    "sprint_2026": 29.1,
+    "proj_2027_per_100": -3.42
+   },
+   {
+    "name": "Caissie, Owen",
+    "player_id": 683357,
+    "age_2026": 23,
+    "pos": "RF",
+    "opp_2026": 57,
+    "oaa_2026": -7,
+    "oaa100_2026": -12.3,
+    "sprint_2026": 28.3,
+    "proj_2027_per_100": -3.56
+   },
+   {
+    "name": "Conine, Griffin",
+    "player_id": 665052,
+    "age_2026": 28,
+    "pos": "RF",
+    "opp_2026": 30,
+    "oaa_2026": 0,
+    "oaa100_2026": 0.0,
+    "sprint_2026": 26.8,
+    "proj_2027_per_100": -3.73
+   },
+   {
+    "name": "Soderstrom, Tyler",
+    "player_id": 691016,
+    "age_2026": 24,
+    "pos": "LF",
+    "opp_2026": 75,
+    "oaa_2026": -7,
+    "oaa100_2026": -9.3,
+    "sprint_2026": 27.1,
+    "proj_2027_per_100": -3.86
+   },
+   {
+    "name": "Steer, Spencer",
+    "player_id": 668715,
+    "age_2026": 28,
+    "pos": "1B",
+    "opp_2026": 38,
+    "oaa_2026": -2,
+    "oaa100_2026": -5.3,
+    "sprint_2026": 28.5,
+    "proj_2027_per_100": -4.0
+   },
+   {
+    "name": "Nootbaar, Lars",
+    "player_id": 663457,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 40,
+    "oaa_2026": 1,
+    "oaa100_2026": 2.5,
+    "sprint_2026": 27.5,
+    "proj_2027_per_100": -4.05
+   },
+   {
+    "name": "Grisham, Trent",
+    "player_id": 663757,
+    "age_2026": 29,
+    "pos": "CF",
+    "opp_2026": 61,
+    "oaa_2026": -6,
+    "oaa100_2026": -9.8,
+    "sprint_2026": 26.8,
+    "proj_2027_per_100": -4.61
+   },
+   {
+    "name": "Nimmo, Brandon",
+    "player_id": 607043,
+    "age_2026": 33,
+    "pos": "RF",
+    "opp_2026": 73,
+    "oaa_2026": -5,
+    "oaa100_2026": -6.8,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": -4.7
+   },
+   {
+    "name": "Yastrzemski, Mike",
+    "player_id": 573262,
+    "age_2026": 35,
+    "pos": "LF",
+    "opp_2026": 60,
+    "oaa_2026": -2,
+    "oaa100_2026": -3.3,
+    "sprint_2026": 27.1,
+    "proj_2027_per_100": -4.94
+   },
+   {
+    "name": "Greene, Riley",
+    "player_id": 682985,
+    "age_2026": 25,
+    "pos": "LF",
+    "opp_2026": 66,
+    "oaa_2026": -5,
+    "oaa100_2026": -7.6,
+    "sprint_2026": 26.6,
+    "proj_2027_per_100": -4.99
+   },
+   {
+    "name": "Schneider, Davis",
+    "player_id": 676914,
+    "age_2026": 27,
+    "pos": "LF",
+    "opp_2026": 30,
+    "oaa_2026": -3,
+    "oaa100_2026": -10.0,
+    "sprint_2026": 26.9,
+    "proj_2027_per_100": -5.02
+   },
+   {
+    "name": "Laureano, Ramón",
+    "player_id": 657656,
+    "age_2026": 31,
+    "pos": "LF",
+    "opp_2026": 30,
+    "oaa_2026": 0,
+    "oaa100_2026": 0.0,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": -5.37
+   },
+   {
+    "name": "Lee, Jung Hoo",
+    "player_id": 808982,
+    "age_2026": 27,
+    "pos": "RF",
+    "opp_2026": 108,
+    "oaa_2026": -6,
+    "oaa100_2026": -5.6,
+    "sprint_2026": 27.5,
+    "proj_2027_per_100": -5.52
+   },
+   {
+    "name": "Bleday, JJ",
+    "player_id": 668709,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 82,
+    "oaa_2026": -2,
+    "oaa100_2026": -2.4,
+    "sprint_2026": 27.5,
+    "proj_2027_per_100": -5.54
+   },
+   {
+    "name": "Osuna, Alejandro",
+    "player_id": 696030,
+    "age_2026": 23,
+    "pos": "LF",
+    "opp_2026": 39,
+    "oaa_2026": -7,
+    "oaa100_2026": -17.9,
+    "sprint_2026": 28.5,
+    "proj_2027_per_100": -5.62
+   },
+   {
+    "name": "Trout, Mike",
+    "player_id": 545361,
+    "age_2026": 34,
+    "pos": "CF",
+    "opp_2026": 83,
+    "oaa_2026": -5,
+    "oaa100_2026": -6.0,
+    "sprint_2026": 28.6,
+    "proj_2027_per_100": -5.65
+   },
+   {
+    "name": "Walker, Jordan",
+    "player_id": 691023,
+    "age_2026": 24,
+    "pos": "RF",
+    "opp_2026": 97,
+    "oaa_2026": -8,
+    "oaa100_2026": -8.2,
+    "sprint_2026": 29.1,
+    "proj_2027_per_100": -5.78
+   },
+   {
+    "name": "Beavers, Dylan",
+    "player_id": 687637,
+    "age_2026": 24,
+    "pos": "LF",
+    "opp_2026": 62,
+    "oaa_2026": -9,
+    "oaa100_2026": -14.5,
+    "sprint_2026": 29.1,
+    "proj_2027_per_100": -5.83
+   },
+   {
+    "name": "Martínez, Angel",
+    "player_id": 682657,
+    "age_2026": 24,
+    "pos": "LF",
+    "opp_2026": 64,
+    "oaa_2026": -2,
+    "oaa100_2026": -3.1,
+    "sprint_2026": 27.6,
+    "proj_2027_per_100": -5.84
+   },
+   {
+    "name": "Antonacci, Sam",
+    "player_id": 803011,
+    "age_2026": 23,
+    "pos": "LF",
+    "opp_2026": 74,
+    "oaa_2026": -7,
+    "oaa100_2026": -9.5,
+    "sprint_2026": 28.2,
+    "proj_2027_per_100": -5.94
+   },
+   {
+    "name": "Reynolds, Bryan",
+    "player_id": 668804,
+    "age_2026": 31,
+    "pos": "LF",
+    "opp_2026": 70,
+    "oaa_2026": -3,
+    "oaa100_2026": -4.3,
+    "sprint_2026": 28.2,
+    "proj_2027_per_100": -6.15
+   },
+   {
+    "name": "O'Neill, Tyler",
+    "player_id": 641933,
+    "age_2026": 31,
+    "pos": "RF",
+    "opp_2026": 41,
+    "oaa_2026": -2,
+    "oaa100_2026": -4.9,
+    "sprint_2026": 28.0,
+    "proj_2027_per_100": -6.27
+   },
+   {
+    "name": "Raley, Luke",
+    "player_id": 670042,
+    "age_2026": 31,
+    "pos": "RF",
+    "opp_2026": 53,
+    "oaa_2026": -6,
+    "oaa100_2026": -11.3,
+    "sprint_2026": 28.6,
+    "proj_2027_per_100": -6.28
+   },
+   {
+    "name": "Johnston, Troy",
+    "player_id": 687859,
+    "age_2026": 29,
+    "pos": "RF",
+    "opp_2026": 51,
+    "oaa_2026": -4,
+    "oaa100_2026": -7.8,
+    "sprint_2026": 26.2,
+    "proj_2027_per_100": -6.55
+   },
+   {
+    "name": "Butler, Lawrence",
+    "player_id": 671732,
+    "age_2026": 25,
+    "pos": "RF",
+    "opp_2026": 80,
+    "oaa_2026": -11,
+    "oaa100_2026": -13.8,
+    "sprint_2026": 26.7,
+    "proj_2027_per_100": -6.84
+   },
+   {
+    "name": "Thomas, Lane",
+    "player_id": 657041,
+    "age_2026": 30,
+    "pos": "CF",
+    "opp_2026": 53,
+    "oaa_2026": -7,
+    "oaa100_2026": -13.2,
+    "sprint_2026": 29.1,
+    "proj_2027_per_100": -7.68
+   },
+   {
+    "name": "Adell, Jo",
+    "player_id": 666176,
+    "age_2026": 27,
+    "pos": "RF",
+    "opp_2026": 86,
+    "oaa_2026": -6,
+    "oaa100_2026": -7.0,
+    "sprint_2026": 28.3,
+    "proj_2027_per_100": -7.77
+   },
+   {
+    "name": "O'Hearn, Ryan",
+    "player_id": 656811,
+    "age_2026": 32,
+    "pos": "1B",
+    "opp_2026": 31,
+    "oaa_2026": -4,
+    "oaa100_2026": -12.9,
+    "sprint_2026": 26.7,
+    "proj_2027_per_100": -7.78
+   },
+   {
+    "name": "Sánchez, Jesús",
+    "player_id": 660821,
+    "age_2026": 28,
+    "pos": "LF",
+    "opp_2026": 37,
+    "oaa_2026": -8,
+    "oaa100_2026": -21.6,
+    "sprint_2026": 26.4,
+    "proj_2027_per_100": -8.16
+   },
+   {
+    "name": "Tucker, Kyle",
+    "player_id": 663656,
+    "age_2026": 29,
+    "pos": "RF",
+    "opp_2026": 89,
+    "oaa_2026": -8,
+    "oaa100_2026": -9.0,
+    "sprint_2026": 26.7,
+    "proj_2027_per_100": -8.56
+   },
+   {
+    "name": "Arozarena, Randy",
+    "player_id": 668227,
+    "age_2026": 31,
+    "pos": "LF",
+    "opp_2026": 95,
+    "oaa_2026": -5,
+    "oaa100_2026": -5.3,
+    "sprint_2026": 27.1,
+    "proj_2027_per_100": -8.64
+   },
+   {
+    "name": "Wood, James",
+    "player_id": 695578,
+    "age_2026": 23,
+    "pos": "RF",
+    "opp_2026": 80,
+    "oaa_2026": -7,
+    "oaa100_2026": -8.8,
+    "sprint_2026": 27.1,
+    "proj_2027_per_100": -8.85
+   },
+   {
+    "name": "Ramos, Heliot",
+    "player_id": 671218,
+    "age_2026": 26,
+    "pos": "LF",
+    "opp_2026": 57,
+    "oaa_2026": -10,
+    "oaa100_2026": -17.5,
+    "sprint_2026": 27.2,
+    "proj_2027_per_100": -8.91
+   },
+   {
+    "name": "Hernández, Teoscar",
+    "player_id": 606192,
+    "age_2026": 33,
+    "pos": "LF",
+    "opp_2026": 56,
+    "oaa_2026": -6,
+    "oaa100_2026": -10.7,
+    "sprint_2026": 28.4,
+    "proj_2027_per_100": -8.96
+   },
+   {
+    "name": "Larnach, Trevor",
+    "player_id": 663616,
+    "age_2026": 29,
+    "pos": "LF",
+    "opp_2026": 68,
+    "oaa_2026": -5,
+    "oaa100_2026": -7.4,
+    "sprint_2026": 26.7,
+    "proj_2027_per_100": -9.55
+   },
+   {
+    "name": "Carpenter, Kerry",
+    "player_id": 681481,
+    "age_2026": 28,
+    "pos": "RF",
+    "opp_2026": 31,
+    "oaa_2026": -8,
+    "oaa100_2026": -25.8,
+    "sprint_2026": 26.9,
+    "proj_2027_per_100": -9.87
+   },
+   {
+    "name": "Freeman, Tyler",
+    "player_id": 671289,
+    "age_2026": 27,
+    "pos": "RF",
+    "opp_2026": 40,
+    "oaa_2026": -6,
+    "oaa100_2026": -15.0,
+    "sprint_2026": 27.7,
+    "proj_2027_per_100": -10.02
+   },
+   {
+    "name": "Cortes, Carlos",
+    "player_id": 666126,
+    "age_2026": 29,
+    "pos": "RF",
+    "opp_2026": 44,
+    "oaa_2026": -9,
+    "oaa100_2026": -20.5,
+    "sprint_2026": 26.1,
+    "proj_2027_per_100": -11.51
+   },
+   {
+    "name": "Soto, Juan",
+    "player_id": 665742,
+    "age_2026": 27,
+    "pos": "LF",
+    "opp_2026": 49,
+    "oaa_2026": -3,
+    "oaa100_2026": -6.1,
+    "sprint_2026": 25.6,
+    "proj_2027_per_100": -11.7
+   },
+   {
+    "name": "Caglianone, Jac",
+    "player_id": 695506,
+    "age_2026": 23,
+    "pos": "RF",
+    "opp_2026": 64,
+    "oaa_2026": -9,
+    "oaa100_2026": -14.1,
+    "sprint_2026": 27.0,
+    "proj_2027_per_100": -12.73
+   },
+   {
+    "name": "Acuña Jr., Ronald",
+    "player_id": 660670,
+    "age_2026": 28,
+    "pos": "RF",
+    "opp_2026": 79,
+    "oaa_2026": -10,
+    "oaa100_2026": -12.7,
+    "sprint_2026": 27.2,
+    "proj_2027_per_100": -13.65
+   }
+  ]
+ },
+ "runs_check": {
+  "player_seasons": 2539,
+  "runs_per_out": 0.8945,
+  "by_pos": {
+   "CF": 0.9011,
+   "LF": 0.8849,
+   "RF": 0.8909
+  },
+  "r": 0.9964,
+  "max_abs_gap_runs": 1.5231,
+  "share_within_1_run": 0.9972
+ },
+ "same_season": {
+  "player_seasons": 460,
+  "jump parts": {
+   "r2": 0.6657,
+   "coef": {
+    "intercept": 1.1671,
+    "reaction_c": 1.7229,
+    "burst_c": 5.7753,
+    "route_c": 1.2575
+   }
+  },
+  "jump parts and sprint speed": {
+   "r2": 0.6858,
+   "coef": {
+    "intercept": 0.9298,
+    "reaction_c": 2.5366,
+    "burst_c": 4.7132,
+    "route_c": 2.1105,
+    "sprint_c": 1.4876
+   }
+  },
+  "sprint speed alone": {
+   "r2": 0.2627,
+   "coef": {
+    "intercept": 1.3112,
+    "sprint_c": 4.2191
+   }
+  },
+  "corr": {
+   "reaction_c~burst_c": 0.4201,
+   "reaction_c~route_c": -0.8436,
+   "burst_c~route_c": -0.1714,
+   "burst_c~sprint_c": 0.5386,
+   "reaction_c~sprint_c": 0.037
+  }
+ },
+ "position_load": {
+  "CF": {
+   "median_opp": 101.5,
+   "mean_age": 25.65
+  },
+  "LF": {
+   "median_opp": 93.5,
+   "mean_age": 28.2833
+  },
+  "RF": {
+   "median_opp": 92.5,
+   "mean_age": 27.4667
+  }
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "catch_prob_2016.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2016&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 310
+ },
+ "catch_prob_2017.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2017&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 309
+ },
+ "catch_prob_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2018&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 295
+ },
+ "catch_prob_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2019&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 319
+ },
+ "catch_prob_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2020&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 266
+ },
+ "catch_prob_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2021&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 340
+ },
+ "catch_prob_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2022&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 337
+ },
+ "catch_prob_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2023&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 312
+ },
+ "catch_prob_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2024&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 301
+ },
+ "catch_prob_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2025&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 326
+ },
+ "catch_prob_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catch_probability?type=player&min=0&year=2026&total=&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 328
+ },
+ "jump_2016.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2016&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 212
+ },
+ "jump_2017.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2017&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 218
+ },
+ "jump_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2018&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 221
+ },
+ "jump_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2019&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 235
+ },
+ "jump_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2020&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 161
+ },
+ "jump_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2021&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 235
+ },
+ "jump_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2022&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 240
+ },
+ "jump_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2023&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 231
+ },
+ "jump_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2024&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 213
+ },
+ "jump_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2025&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 234
+ },
+ "jump_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outfield_jump?year=2026&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 230
+ },
+ "oaa_2016.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2016&endYear=2016&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 544
+ },
+ "oaa_2017.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2017&endYear=2017&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 534
+ },
+ "oaa_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2018&endYear=2018&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 537
+ },
+ "oaa_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2019&endYear=2019&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 548
+ },
+ "oaa_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2020&endYear=2020&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 487
+ },
+ "oaa_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2021&endYear=2021&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 568
+ },
+ "oaa_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2022&endYear=2022&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 587
+ },
+ "oaa_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2023&endYear=2023&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 558
+ },
+ "oaa_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2024&endYear=2024&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 552
+ },
+ "oaa_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2025&endYear=2025&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 568
+ },
+ "oaa_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/outs_above_average?type=Fielder&startYear=2026&endYear=2026&split=no&team=&range=year&min=0&pos=&roles=&viz=hide&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 563
+ },
+ "sprint_2016.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2016&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 590
+ },
+ "sprint_2017.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2017&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 584
+ },
+ "sprint_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2018&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 587
+ },
+ "sprint_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2019&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 601
+ },
+ "sprint_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2020&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 507
+ },
+ "sprint_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2021&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 602
+ },
+ "sprint_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2022&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 628
+ },
+ "sprint_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2023&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 614
+ },
+ "sprint_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2024&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 606
+ },
+ "sprint_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2025&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 617
+ },
+ "sprint_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/sprint_speed?year=2026&position=&team=&min=0&csv=true",
+  "pulled": "2026-12-18",
+  "rows": 612
+ }
+}
