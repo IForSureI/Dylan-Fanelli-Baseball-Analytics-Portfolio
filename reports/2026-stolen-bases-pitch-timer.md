@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← IL early warning](2026-il-early-warning.md) &nbsp;|&nbsp; [Roster and CBA engine →](2026-roster-cba-engine.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← IL early warning](2026-il-early-warning.md) &nbsp;|&nbsp; [Outfield defense →](2026-outfield-defense.md)</sub>
 <!-- /portfolio:header -->
 
 # Stolen bases in the pitch-timer era: how much the 2023 rules changed, and for whom (MLB 2016–26)
@@ -151,7 +151,7 @@ Savant's counts can differ from a runner's season line. The leaderboard's steal 
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← IL early warning](2026-il-early-warning.md) &nbsp;|&nbsp; [Roster and CBA engine →](2026-roster-cba-engine.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← IL early warning](2026-il-early-warning.md) &nbsp;|&nbsp; [Outfield defense →](2026-outfield-defense.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *Stolen bases in the pitch-timer era: how much the 2023 rules changed, and for whom (MLB 2016–26)*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-stolen-bases-pitch-timer.md</sub>
 <!-- /portfolio:footer -->
