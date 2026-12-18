@@ -2,6 +2,31 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-18 (later): the outfield defense study is merged
+**Changed**
+- Merged the outfield defense pull request (#20) into main. The README's test count is now 720 (`uv run pytest -q` on the branch, 2026-12-18: 720 passed, 3 skipped because they need the pitch data).
+
+## 2026-12-18: what outfield defense repeats, and how it ages
+**Changed**
+- **New report:** [what outfield defense repeats, and how it ages](reports/2026-outfield-defense.md), from Baseball Savant's catch probability, outfield jump, Outs Above Average and sprint speed leaderboards for 2016–26 (pulled 2026-12-18): 3,232 outfielder-seasons, 107,318 starred opportunities.
+  - One season of OAA per 100 opportunities is half signal at M = 39 opportunities (95% interval 28 to 54), so a regular's season is about 72% the player.
+  - Sprint speed (r = 0.91), reaction (0.82) and route (0.82) repeat better for regulars than OAA itself (0.68).
+  - Age takes sprint speed (0.18 ft/s a year against the league, 0.15 in absolute terms, at every age) and burst; reaction and routes change little. At 30 OAA falls about one out per 100 opportunities a year (0.8 with year one regressed toward its age band, 1.1 without). The loss does not measurably speed up with age.
+  - Fit through 2023 and scored on 2024–26, three-year OAA plus the parts and age has an error of 6.27 per 100 against 6.59 for three-year OAA alone (gap −0.32, −0.56 to −0.10). Across years one of any length, last season's OAA taken as is (9.38) is worse than calling everyone average (8.88); after 75 or more opportunities it is 6.41 against 6.01 regressed.
+  - Savant's fielding runs prevented is 0.89 runs per out above average for outfielders (r = 0.996).
+- **New data module:** `baseball/ingest/savant_fielding.py` pulls the four leaderboards for each season into `market/savant/fielding/`, with a manifest of URLs, pull dates and row counts.
+- **New study module:** `baseball/evaluation/outfield_defense.py`: a method-of-moments variance model (talent spread, M and year-to-year persistence from season totals), delta-method aging with year one regressed first, forecasts with a 2024–26 holdout, a 2027 projection for every 2026 outfielder, and the runs check. Eleven tests.
+- **Review pass (same day):** it recomputed the sample, the year-to-year correlation, the variance model and the test-set errors from the raw files and they matched. I made these changes:
+  - Year one is regressed toward its age band's mean, not the league mean; regressing toward the league mean had manufactured a loss that grew with age.
+  - The speed loss is given in absolute terms as well as against the league.
+  - The raw-rate result is shown by the size of year one.
+  - Took out two sentences the data did not test, and added the limits on who gets a second season, model choice and multiple comparisons.
+- **Opened as a pull request** for review.
+
+**Learned**
+- **Reaction is nearly all signal from the first few plays** (M under 4), and it trades off with route (r = −0.84 among regulars).
+- **What year one is regressed toward decides the shape of an aging curve.** Toward the league mean, the yearly OAA loss grew by 0.23 per year of age; toward the age band's mean it is 0.09 with an interval that includes zero.
+
 ## 2026-12-16: swing kinematics, filtered the lab way
 **Built**
 - `baseball/video/kinematics.py`: gap fill (PCHIP, up to 5 frames), a zero-lag fourth-order Butterworth low-pass, Winter's residual analysis for the cutoff by joint and axis, events by the rules of `measure.py`, shoulder-line and hip-line separation and rates, the lead-knee angle, hip-to-shoulder peak timing, curves on a foot-plant-to-contact swing cycle, and typical error from two passes. `baseball/video/retrack.py` finds each measured swing's clip again from its play id and tracks it twice, the second time on mirrored frames. `bb swing-kinematics [--track]` runs it.
