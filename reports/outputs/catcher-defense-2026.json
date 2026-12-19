@@ -1,0 +1,1762 @@
+{
+ "built": "2026-12-19",
+ "pulled": "2026-12-19",
+ "source": "Baseball Savant catcher framing, blocking and throwing leaderboards, 2018-2026",
+ "seasons": [
+  2018,
+  2026
+ ],
+ "run_value": {
+  "per_block": 0.2473,
+  "per_caught_stealing": 0.65
+ },
+ "counts": {
+  "catcher_seasons_blocking": 981,
+  "catcher_seasons_throwing": 927,
+  "catcher_seasons_framing": 538,
+  "catcher_seasons_all_three": 538,
+  "block_chances": 1616343,
+  "steal_attempts": 23854,
+  "called_pitches": 2730953
+ },
+ "workload": {
+  "framing": 5350.0,
+  "blocking": 2769.0,
+  "throwing": 39.0
+ },
+ "framing_noise": {
+  "pre": {
+   "s2": 1041.9593,
+   "T": 1.2468,
+   "catcher_seasons": 179
+  },
+  "abs": {
+   "s2": 1269.562,
+   "T": 0.4394,
+   "catcher_seasons": 103
+  }
+ },
+ "reliability": {
+  "framing": {
+   "label": "Framing runs per 1,000 called pitches",
+   "sample": "called pitches",
+   "M": 887.1718,
+   "M_ci": [
+    732.5487,
+    1080.2647
+   ],
+   "rho": 0.6211,
+   "rho_uncapped": 0.6211,
+   "rho_ci": [
+    0.4871,
+    0.7415
+   ],
+   "talent_sd_rate": 1.0837,
+   "noise_free_fit_over_assumed": 1.9462,
+   "M_free_fit": 2071.8638,
+   "signal_share_regular_free_fit": 0.7208,
+   "catcher_seasons": 482,
+   "pairs": 308,
+   "regular_sample": 5350.0,
+   "signal_share_regular": 0.8578,
+   "r_runs_regulars": 0.5293,
+   "regular_pairs": 308
+  },
+  "blocking": {
+   "label": "Blocks above average per 1,000 block chances",
+   "sample": "block chances",
+   "M": 2641.9086,
+   "M_ci": [
+    1930.6886,
+    3932.6418
+   ],
+   "rho": 0.8615,
+   "rho_uncapped": 0.8615,
+   "rho_ci": [
+    0.646,
+    1.133
+   ],
+   "talent_sd_rate": 1.9201,
+   "noise_free_fit_over_assumed": 1.2853,
+   "M_free_fit": 5388.7742,
+   "signal_share_regular_free_fit": 0.3394,
+   "catcher_seasons": 727,
+   "pairs": 482,
+   "regular_sample": 2769.0,
+   "signal_share_regular": 0.5117,
+   "r_runs_regulars": 0.4744,
+   "regular_pairs": 308
+  },
+  "throwing": {
+   "label": "Caught stealing above average per 100 attempts",
+   "sample": "steal attempts",
+   "M": 65.1968,
+   "M_ci": [
+    43.9689,
+    110.8641
+   ],
+   "rho": 1.0,
+   "rho_uncapped": 1.0411,
+   "rho_ci": [
+    0.7763,
+    1.5027
+   ],
+   "talent_sd_rate": 5.0787,
+   "noise_free_fit_over_assumed": 0.9479,
+   "M_free_fit": 53.4122,
+   "signal_share_regular_free_fit": 0.422,
+   "catcher_seasons": 680,
+   "pairs": 436,
+   "regular_sample": 39.0,
+   "signal_share_regular": 0.3743,
+   "r_runs_regulars": 0.3693,
+   "regular_pairs": 308
+  },
+  "total": {
+   "r_runs_regulars": 0.5336,
+   "regular_pairs": 308
+  }
+ },
+ "talent_spread": {
+  "2018-22": {
+   "framing": {
+    "sd_runs": 6.0408,
+    "ci": [
+     5.4058,
+     6.722
+    ]
+   },
+   "blocking": {
+    "sd_runs": 1.4825,
+    "ci": [
+     1.1789,
+     1.7223
+    ]
+   },
+   "throwing": {
+    "sd_runs": 1.2692,
+    "ci": [
+     0.805,
+     1.6806
+    ]
+   },
+   "share": {
+    "framing": 0.9055,
+    "blocking": 0.0545,
+    "throwing": 0.04
+   }
+  },
+  "2023-25": {
+   "framing": {
+    "sd_runs": 5.4263,
+    "ci": [
+     4.4767,
+     6.4741
+    ]
+   },
+   "blocking": {
+    "sd_runs": 1.0243,
+    "ci": [
+     0.6205,
+     1.3398
+    ]
+   },
+   "throwing": {
+    "sd_runs": 1.3058,
+    "ci": [
+     0.9093,
+     1.6437
+    ]
+   },
+   "share": {
+    "framing": 0.9145,
+    "blocking": 0.0326,
+    "throwing": 0.053
+   }
+  },
+  "2026": {
+   "framing": {
+    "sd_runs": 3.7928,
+    "ci": [
+     2.8639,
+     4.5954
+    ]
+   },
+   "blocking": {
+    "sd_runs": 0.9094,
+    "ci": [
+     0.4541,
+     1.2394
+    ]
+   },
+   "throwing": {
+    "sd_runs": 0.9801,
+    "ci": [
+     0.2676,
+     1.393
+    ]
+   },
+   "share": {
+    "framing": 0.8895,
+    "blocking": 0.0511,
+    "throwing": 0.0594
+   }
+  }
+ },
+ "observed_spread": {
+  "2018-22": {
+   "catcher_seasons": 243,
+   "sd_total": 8.0094,
+   "parts": {
+    "framing": {
+     "sd_runs": 6.6686,
+     "share": 0.7717,
+     "share_ci": [
+      0.71,
+      0.8328
+     ]
+    },
+    "blocking": {
+     "sd_runs": 2.0228,
+     "share": 0.1398,
+     "share_ci": [
+      0.1021,
+      0.1743
+     ]
+    },
+    "throwing": {
+     "sd_runs": 2.0394,
+     "share": 0.0885,
+     "share_ci": [
+      0.0449,
+      0.1361
+     ]
+    }
+   }
+  },
+  "2023-25": {
+   "catcher_seasons": 178,
+   "sd_total": 7.719,
+   "parts": {
+    "framing": {
+     "sd_runs": 6.5678,
+     "share": 0.7817,
+     "share_ci": [
+      0.7228,
+      0.8398
+     ]
+    },
+    "blocking": {
+     "sd_runs": 1.6897,
+     "share": 0.0877,
+     "share_ci": [
+      0.0428,
+      0.1423
+     ]
+    },
+    "throwing": {
+     "sd_runs": 2.5476,
+     "share": 0.1306,
+     "share_ci": [
+      0.0651,
+      0.1821
+     ]
+    }
+   }
+  },
+  "2026": {
+   "catcher_seasons": 56,
+   "sd_total": 6.0465,
+   "parts": {
+    "framing": {
+     "sd_runs": 4.6225,
+     "share": 0.6959,
+     "share_ci": [
+      0.6201,
+      0.7732
+     ]
+    },
+    "blocking": {
+     "sd_runs": 1.5377,
+     "share": 0.0786,
+     "share_ci": [
+      0.0064,
+      0.1435
+     ]
+    },
+    "throwing": {
+     "sd_runs": 2.3156,
+     "share": 0.2255,
+     "share_ci": [
+      0.1481,
+      0.3052
+     ]
+    }
+   }
+  },
+  "change_2026_vs_2023_25": {
+   "framing": {
+    "diff": -0.0858,
+    "ci": [
+     -0.1827,
+     0.0112
+    ]
+   },
+   "blocking": {
+    "diff": -0.009,
+    "ci": [
+     -0.1011,
+     0.0689
+    ]
+   },
+   "throwing": {
+    "diff": 0.0949,
+    "ci": [
+     0.0024,
+     0.2007
+    ]
+   }
+  }
+ },
+ "own_framing_check": {
+  "2024-25": {
+   "catcher_seasons": 140,
+   "raw_runs": {
+    "share": {
+     "framing": 0.7843,
+     "blocking": 0.0842,
+     "throwing": 0.1315
+    },
+    "sd_framing": 6.6175
+   },
+   "adj_runs": {
+    "share": {
+     "framing": 0.7578,
+     "blocking": 0.0944,
+     "throwing": 0.1478
+    },
+    "sd_framing": 5.768
+   }
+  },
+  "2026": {
+   "catcher_seasons": 77,
+   "raw_runs": {
+    "share": {
+     "framing": 0.6924,
+     "blocking": 0.088,
+     "throwing": 0.2196
+    },
+    "sd_framing": 3.9902
+   },
+   "adj_runs": {
+    "share": {
+     "framing": 0.6554,
+     "blocking": 0.0946,
+     "throwing": 0.25
+    },
+    "sd_framing": 3.5661
+   }
+  }
+ },
+ "forecast": {
+  "models": [
+   "full",
+   "framing_only",
+   "raw_last_season",
+   "league_average"
+  ],
+  "by_target": {
+   "2024": {
+    "catchers": 46,
+    "rmse": {
+     "full": 6.0516,
+     "framing_only": 6.3795,
+     "raw_last_season": 6.7501,
+     "league_average": 7.9653
+    },
+    "full_minus_framing_only": -0.3279,
+    "diff_ci": [
+     -0.6486,
+     -0.0136
+    ],
+    "r_full": 0.6706,
+    "r_framing_only": 0.6262,
+    "sd_actual": 8.0325,
+    "sd_actual_framing": 6.7548,
+    "framing_slope": 1.253
+   },
+   "2025": {
+    "catchers": 44,
+    "rmse": {
+     "full": 5.5727,
+     "framing_only": 6.1369,
+     "raw_last_season": 5.5565,
+     "league_average": 8.1662
+    },
+    "full_minus_framing_only": -0.5642,
+    "diff_ci": [
+     -0.932,
+     -0.1716
+    ],
+    "r_full": 0.7728,
+    "r_framing_only": 0.7031,
+    "sd_actual": 8.246,
+    "sd_actual_framing": 6.8139,
+    "framing_slope": 1.2894
+   },
+   "2026": {
+    "catchers": 42,
+    "rmse": {
+     "full": 4.9638,
+     "framing_only": 5.2347,
+     "raw_last_season": 6.5483,
+     "league_average": 6.145
+    },
+    "full_minus_framing_only": -0.2709,
+    "diff_ci": [
+     -0.6564,
+     0.1523
+    ],
+    "r_full": 0.6017,
+    "r_framing_only": 0.527,
+    "sd_actual": 6.2195,
+    "sd_actual_framing": 4.6901,
+    "framing_slope": 0.6897
+   },
+   "all": {
+    "catchers": 132,
+    "rmse": {
+     "full": 5.5636,
+     "framing_only": 5.9545,
+     "raw_last_season": 6.3098,
+     "league_average": 7.5069
+    },
+    "full_minus_framing_only": -0.3909,
+    "diff_ci": [
+     -0.6231,
+     -0.166
+    ],
+    "r_full": 0.6841,
+    "r_framing_only": 0.6249,
+    "sd_actual": 7.5273,
+    "sd_actual_framing": 6.1516,
+    "framing_slope": 1.0882
+   }
+  }
+ },
+ "forecast_free_fit": {
+  "models": [
+   "full",
+   "framing_only",
+   "raw_last_season",
+   "league_average"
+  ],
+  "by_target": {
+   "2024": {
+    "catchers": 46,
+    "rmse": {
+     "full": 6.047,
+     "framing_only": 6.3428,
+     "raw_last_season": 6.7501,
+     "league_average": 7.9653
+    },
+    "full_minus_framing_only": -0.2958,
+    "diff_ci": [
+     -0.577,
+     0.0205
+    ],
+    "r_full": 0.6701,
+    "r_framing_only": 0.6282,
+    "sd_actual": 8.0325,
+    "sd_actual_framing": 6.7548,
+    "framing_slope": 1.2148
+   },
+   "2025": {
+    "catchers": 44,
+    "rmse": {
+     "full": 5.5399,
+     "framing_only": 6.0797,
+     "raw_last_season": 5.5565,
+     "league_average": 8.1662
+    },
+    "full_minus_framing_only": -0.5399,
+    "diff_ci": [
+     -0.8637,
+     -0.1531
+    ],
+    "r_full": 0.7726,
+    "r_framing_only": 0.7045,
+    "sd_actual": 8.246,
+    "sd_actual_framing": 6.8139,
+    "framing_slope": 1.2408
+   },
+   "2026": {
+    "catchers": 42,
+    "rmse": {
+     "full": 5.0022,
+     "framing_only": 5.2397,
+     "raw_last_season": 6.5483,
+     "league_average": 6.145
+    },
+    "full_minus_framing_only": -0.2376,
+    "diff_ci": [
+     -0.5893,
+     0.183
+    ],
+    "r_full": 0.5956,
+    "r_framing_only": 0.528,
+    "sd_actual": 6.2195,
+    "sd_actual_framing": 4.6901,
+    "framing_slope": 0.6692
+   },
+   "all": {
+    "catchers": 132,
+    "rmse": {
+     "full": 5.5619,
+     "framing_only": 5.9225,
+     "raw_last_season": 6.3098,
+     "league_average": 7.5069
+    },
+    "full_minus_framing_only": -0.3607,
+    "diff_ci": [
+     -0.5655,
+     -0.1598
+    ],
+    "r_full": 0.6822,
+    "r_framing_only": 0.6268,
+    "sd_actual": 7.5273,
+    "sd_actual_framing": 6.1516,
+    "framing_slope": 1.0534
+   }
+  }
+ },
+ "line_2027": {
+  "catchers": 56,
+  "min_chances": 1000,
+  "workload": {
+   "framing": 5350.0,
+   "blocking": 2769.0,
+   "throwing": 39.0
+  },
+  "constants": {
+   "framing": {
+    "M": 2526.0585,
+    "rho": 0.6211
+   },
+   "blocking": {
+    "M": 2768.6545,
+    "rho": 0.911
+   },
+   "throwing": {
+    "M": 68.949,
+    "rho": 1.0
+   }
+  },
+  "framing_M_2026_only": 2526.0585,
+  "framing_M_pre": 887.1718,
+  "rank_r_framing_vs_total": 0.9253,
+  "table": [
+   {
+    "player_id": 678218,
+    "name": "Valenzuela, Brandon",
+    "frm_n": 5373.0,
+    "blk_n": 2820,
+    "thr_n": 57.0,
+    "framing_runs": 8.5025,
+    "blocking_runs": -0.6463,
+    "throwing_runs": 5.0685,
+    "total_runs": 12.9247,
+    "p_framing": 3.5766,
+    "p_blocking": -0.2917,
+    "p_throwing": 1.5694,
+    "p_total": 4.8543,
+    "rank_framing": 1,
+    "rank_total": 1,
+    "moved": 0,
+    "pop_time": 1.8577,
+    "arm_strength": 82.3911
+   },
+   {
+    "player_id": 693307,
+    "name": "Dingler, Dillon",
+    "frm_n": 8377.0,
+    "blk_n": 4280,
+    "thr_n": 52.0,
+    "framing_runs": 8.2164,
+    "blocking_runs": 2.732,
+    "throwing_runs": 3.1486,
+    "total_runs": 14.0969,
+    "p_framing": 2.504,
+    "p_blocking": 0.9777,
+    "p_throwing": 1.0153,
+    "p_total": 4.497,
+    "rank_framing": 6,
+    "rank_total": 2,
+    "moved": 4,
+    "pop_time": 1.8319,
+    "arm_strength": 84.239
+   },
+   {
+    "player_id": 672386,
+    "name": "Kirk, Alejandro",
+    "frm_n": 5350.0,
+    "blk_n": 2770,
+    "thr_n": 79.0,
+    "framing_runs": 6.7817,
+    "blocking_runs": 3.7312,
+    "throwing_runs": -0.8957,
+    "total_runs": 9.6172,
+    "p_framing": 2.8611,
+    "p_blocking": 1.6994,
+    "p_throwing": -0.2361,
+    "p_total": 4.3244,
+    "rank_framing": 3,
+    "rank_total": 3,
+    "moved": 0,
+    "pop_time": 1.9449,
+    "arm_strength": 76.9625
+   },
+   {
+    "player_id": 668939,
+    "name": "Rutschman, Adley",
+    "frm_n": 5726.0,
+    "blk_n": 3113,
+    "thr_n": 47.0,
+    "framing_runs": 6.2034,
+    "blocking_runs": 1.2295,
+    "throwing_runs": 3.6235,
+    "total_runs": 11.0564,
+    "p_framing": 2.4979,
+    "p_blocking": 0.5273,
+    "p_throwing": 1.2188,
+    "p_total": 4.2439,
+    "rank_framing": 7,
+    "rank_total": 4,
+    "moved": 3,
+    "pop_time": 1.9139,
+    "arm_strength": 81.6416
+   },
+   {
+    "player_id": 620443,
+    "name": "Torrens, Luis",
+    "frm_n": 5674.0,
+    "blk_n": 3028,
+    "thr_n": 30.0,
+    "framing_runs": 5.4004,
+    "blocking_runs": 1.1852,
+    "throwing_runs": 2.615,
+    "total_runs": 9.2006,
+    "p_framing": 2.1883,
+    "p_blocking": 0.5158,
+    "p_throwing": 1.0307,
+    "p_total": 3.7348,
+    "rank_framing": 9,
+    "rank_total": 5,
+    "moved": 4,
+    "pop_time": 1.7835,
+    "arm_strength": 80.8218
+   },
+   {
+    "player_id": 691740,
+    "name": "Susac, Daniel",
+    "frm_n": 3136.0,
+    "blk_n": 1665,
+    "thr_n": 28.0,
+    "framing_runs": 5.0922,
+    "blocking_runs": -0.6383,
+    "throwing_runs": 2.4076,
+    "total_runs": 6.8615,
+    "p_framing": 2.9883,
+    "p_blocking": -0.3632,
+    "p_throwing": 0.9685,
+    "p_total": 3.5937,
+    "rank_framing": 2,
+    "rank_total": 6,
+    "moved": -4,
+    "pop_time": 1.8305,
+    "arm_strength": 81.0373
+   },
+   {
+    "player_id": 691788,
+    "name": "Mack, Joe",
+    "frm_n": 6616.0,
+    "blk_n": 3390,
+    "thr_n": 60.0,
+    "framing_runs": 4.7012,
+    "blocking_runs": 0.2289,
+    "throwing_runs": 5.1398,
+    "total_runs": 10.0699,
+    "p_framing": 1.7087,
+    "p_blocking": 0.0938,
+    "p_throwing": 1.5545,
+    "p_total": 3.357,
+    "rank_framing": 13,
+    "rank_total": 7,
+    "moved": 6,
+    "pop_time": 1.8402,
+    "arm_strength": 80.7417
+   },
+   {
+    "player_id": 666023,
+    "name": "Fermin, Freddy",
+    "frm_n": 5735.0,
+    "blk_n": 2888,
+    "thr_n": 62.0,
+    "framing_runs": 2.4909,
+    "blocking_runs": 2.445,
+    "throwing_runs": 4.1413,
+    "total_runs": 9.0772,
+    "p_framing": 1.0019,
+    "p_blocking": 1.0904,
+    "p_throwing": 1.2334,
+    "p_total": 3.3256,
+    "rank_framing": 17,
+    "rank_total": 8,
+    "moved": 9,
+    "pop_time": 1.8305,
+    "arm_strength": 82.0318
+   },
+   {
+    "player_id": 623168,
+    "name": "Heineman, Tyler",
+    "frm_n": 4506.0,
+    "blk_n": 2427,
+    "thr_n": 44.0,
+    "framing_runs": 5.5351,
+    "blocking_runs": -0.141,
+    "throwing_runs": 2.0826,
+    "total_runs": 7.4767,
+    "p_framing": 2.6154,
+    "p_blocking": -0.0685,
+    "p_throwing": 0.7191,
+    "p_total": 3.2661,
+    "rank_framing": 4,
+    "rank_total": 9,
+    "moved": -5,
+    "pop_time": 1.9045,
+    "arm_strength": 74.2838
+   },
+   {
+    "player_id": 672515,
+    "name": "Moreno, Gabriel",
+    "frm_n": 7065.0,
+    "blk_n": 3485,
+    "thr_n": 45.0,
+    "framing_runs": 5.0262,
+    "blocking_runs": 1.2745,
+    "throwing_runs": 2.0456,
+    "total_runs": 8.3463,
+    "p_framing": 1.7413,
+    "p_blocking": 0.5141,
+    "p_throwing": 0.7001,
+    "p_total": 2.9555,
+    "rank_framing": 12,
+    "rank_total": 10,
+    "moved": 2,
+    "pop_time": 1.8383,
+    "arm_strength": 79.4792
+   },
+   {
+    "player_id": 669224,
+    "name": "Wells, Austin",
+    "frm_n": 8055.0,
+    "blk_n": 4031,
+    "thr_n": 35.0,
+    "framing_runs": 6.5657,
+    "blocking_runs": 2.3195,
+    "throwing_runs": -1.9699,
+    "total_runs": 6.9153,
+    "p_framing": 2.0618,
+    "p_blocking": 0.8605,
+    "p_throwing": -0.7391,
+    "p_total": 2.1833,
+    "rank_framing": 11,
+    "rank_total": 11,
+    "moved": 0,
+    "pop_time": 1.9714,
+    "arm_strength": 76.9634
+   },
+   {
+    "player_id": 686780,
+    "name": "Pagés, Pedro",
+    "frm_n": 4838.0,
+    "blk_n": 2672,
+    "thr_n": 48.0,
+    "framing_runs": 3.1123,
+    "blocking_runs": 0.058,
+    "throwing_runs": 1.7175,
+    "total_runs": 4.8878,
+    "p_framing": 1.4043,
+    "p_blocking": 0.0269,
+    "p_throwing": 0.5727,
+    "p_total": 2.004,
+    "rank_framing": 14,
+    "rank_total": 12,
+    "moved": 2,
+    "pop_time": 1.8983,
+    "arm_strength": 81.1357
+   },
+   {
+    "player_id": 665966,
+    "name": "Narváez, Carlos",
+    "frm_n": 6128.0,
+    "blk_n": 3448,
+    "thr_n": 49.0,
+    "framing_runs": 1.8461,
+    "blocking_runs": 3.1752,
+    "throwing_runs": -0.2249,
+    "total_runs": 4.7964,
+    "p_framing": 0.7088,
+    "p_blocking": 1.2885,
+    "p_throwing": -0.0744,
+    "p_total": 1.9229,
+    "rank_framing": 22,
+    "rank_total": 13,
+    "moved": 9,
+    "pop_time": 1.9234,
+    "arm_strength": 74.514
+   },
+   {
+    "player_id": 624431,
+    "name": "Trevino, Jose",
+    "frm_n": 3494.0,
+    "blk_n": 1816,
+    "thr_n": 39.0,
+    "framing_runs": 1.5883,
+    "blocking_runs": 1.115,
+    "throwing_runs": 0.7071,
+    "total_runs": 3.4104,
+    "p_framing": 0.8767,
+    "p_blocking": 0.6135,
+    "p_throwing": 0.2555,
+    "p_total": 1.7456,
+    "rank_framing": 21,
+    "rank_total": 14,
+    "moved": 7,
+    "pop_time": 1.9783,
+    "arm_strength": 74.5718
+   },
+   {
+    "player_id": 686452,
+    "name": "Millas, Drew",
+    "frm_n": 3352.0,
+    "blk_n": 1732,
+    "thr_n": 21.0,
+    "framing_runs": 4.4837,
+    "blocking_runs": -0.9722,
+    "throwing_runs": -0.9212,
+    "total_runs": 2.5903,
+    "p_framing": 2.5346,
+    "p_blocking": -0.5449,
+    "p_throwing": -0.3994,
+    "p_total": 1.5902,
+    "rank_framing": 5,
+    "rank_total": 15,
+    "moved": -10,
+    "pop_time": 1.8554,
+    "arm_strength": 82.8544
+   },
+   {
+    "player_id": 672275,
+    "name": "Bailey, Patrick",
+    "frm_n": 7174.0,
+    "blk_n": 3727,
+    "thr_n": 62.0,
+    "framing_runs": 3.8297,
+    "blocking_runs": -1.9447,
+    "throwing_runs": 3.4261,
+    "total_runs": 5.3112,
+    "p_framing": 1.3119,
+    "p_blocking": -0.7552,
+    "p_throwing": 1.0204,
+    "p_total": 1.577,
+    "rank_framing": 15,
+    "rank_total": 16,
+    "moved": -1,
+    "pop_time": 1.8268,
+    "arm_strength": 81.5932
+   },
+   {
+    "player_id": 543877,
+    "name": "Vázquez, Christian",
+    "frm_n": 5799.0,
+    "blk_n": 3178,
+    "thr_n": 64.0,
+    "framing_runs": 5.7461,
+    "blocking_runs": -1.4311,
+    "throwing_runs": -1.0731,
+    "total_runs": 3.242,
+    "p_framing": 2.2934,
+    "p_blocking": -0.6071,
+    "p_throwing": -0.3148,
+    "p_total": 1.3716,
+    "rank_framing": 8,
+    "rank_total": 17,
+    "moved": -9,
+    "pop_time": 1.9394,
+    "arm_strength": 75.8583
+   },
+   {
+    "player_id": 680779,
+    "name": "Davis, Henry",
+    "frm_n": 6507.0,
+    "blk_n": 3388,
+    "thr_n": 25.0,
+    "framing_runs": 0.148,
+    "blocking_runs": 0.9996,
+    "throwing_runs": 1.911,
+    "total_runs": 3.0586,
+    "p_framing": 0.0544,
+    "p_blocking": 0.4096,
+    "p_throwing": 0.7933,
+    "p_total": 1.2573,
+    "rank_framing": 28,
+    "rank_total": 18,
+    "moved": 10,
+    "pop_time": 1.8691,
+    "arm_strength": 85.7663
+   },
+   {
+    "player_id": 695600,
+    "name": "Jensen, Carter",
+    "frm_n": 7593.0,
+    "blk_n": 3833,
+    "thr_n": 43.0,
+    "framing_runs": 2.8584,
+    "blocking_runs": -2.0734,
+    "throwing_runs": 1.5076,
+    "total_runs": 2.2926,
+    "p_framing": 0.9386,
+    "p_blocking": -0.7923,
+    "p_throwing": 0.5252,
+    "p_total": 0.6715,
+    "rank_framing": 18,
+    "rank_total": 19,
+    "moved": -1,
+    "pop_time": 1.8743,
+    "arm_strength": 81.923
+   },
+   {
+    "player_id": 553869,
+    "name": "Díaz, Elias",
+    "frm_n": 4481.0,
+    "blk_n": 2522,
+    "thr_n": 26.0,
+    "framing_runs": -0.2058,
+    "blocking_runs": 0.4097,
+    "throwing_runs": 1.0332,
+    "total_runs": 1.2371,
+    "p_framing": -0.0976,
+    "p_blocking": 0.1954,
+    "p_throwing": 0.4244,
+    "p_total": 0.5221,
+    "rank_framing": 31,
+    "rank_total": 20,
+    "moved": 11,
+    "pop_time": 1.8069,
+    "arm_strength": 81.5767
+   },
+   {
+    "player_id": 676439,
+    "name": "Feduccia, Hunter",
+    "frm_n": 5062.0,
+    "blk_n": 2480,
+    "thr_n": 56.0,
+    "framing_runs": 4.7607,
+    "blocking_runs": -1.3899,
+    "throwing_runs": -2.8923,
+    "total_runs": 0.4784,
+    "p_framing": 2.0847,
+    "p_blocking": -0.668,
+    "p_throwing": -0.9028,
+    "p_total": 0.5139,
+    "rank_framing": 10,
+    "rank_total": 21,
+    "moved": -11,
+    "pop_time": 1.9907,
+    "arm_strength": 80.0135
+   },
+   {
+    "player_id": 665804,
+    "name": "Amaya, Miguel",
+    "frm_n": 4693.0,
+    "blk_n": 2309,
+    "thr_n": 30.0,
+    "framing_runs": 1.5335,
+    "blocking_runs": -0.4318,
+    "throwing_runs": -0.1638,
+    "total_runs": 0.9378,
+    "p_framing": 0.7058,
+    "p_blocking": -0.2145,
+    "p_throwing": -0.0646,
+    "p_total": 0.4267,
+    "rank_framing": 23,
+    "rank_total": 22,
+    "moved": 1,
+    "pop_time": 1.9445,
+    "arm_strength": 80.0169
+   },
+   {
+    "player_id": 605170,
+    "name": "Caratini, Victor",
+    "frm_n": 5539.0,
+    "blk_n": 2995,
+    "thr_n": 54.0,
+    "framing_runs": 2.6589,
+    "blocking_runs": 0.9577,
+    "throwing_runs": -3.9241,
+    "total_runs": -0.3075,
+    "p_framing": 1.0954,
+    "p_blocking": 0.4192,
+    "p_throwing": -1.2448,
+    "p_total": 0.2699,
+    "rank_framing": 16,
+    "rank_total": 23,
+    "moved": -7,
+    "pop_time": 2.0368,
+    "arm_strength": 75.9675
+   },
+   {
+    "player_id": 689414,
+    "name": "Hicks, Liam",
+    "frm_n": 4416.0,
+    "blk_n": 2130,
+    "thr_n": 50.0,
+    "framing_runs": 0.9184,
+    "blocking_runs": -1.4109,
+    "throwing_runs": 1.6388,
+    "total_runs": 1.1463,
+    "p_framing": 0.4396,
+    "p_blocking": -0.7266,
+    "p_throwing": 0.5373,
+    "p_total": 0.2503,
+    "rank_framing": 26,
+    "rank_total": 24,
+    "moved": 2,
+    "pop_time": 1.914,
+    "arm_strength": 79.2701
+   },
+   {
+    "player_id": 592663,
+    "name": "Realmuto, J.T.",
+    "frm_n": 9037.0,
+    "blk_n": 4621,
+    "thr_n": 66.0,
+    "framing_runs": -0.245,
+    "blocking_runs": -1.066,
+    "throwing_runs": 2.0334,
+    "total_runs": 0.7224,
+    "p_framing": -0.0704,
+    "p_blocking": -0.3639,
+    "p_throwing": 0.5877,
+    "p_total": 0.1533,
+    "rank_framing": 30,
+    "rank_total": 25,
+    "moved": 5,
+    "pop_time": 1.8024,
+    "arm_strength": 82.5512
+   },
+   {
+    "player_id": 691011,
+    "name": "Romo, Drew",
+    "frm_n": 4411.0,
+    "blk_n": 2361,
+    "thr_n": 47.0,
+    "framing_runs": 0.7061,
+    "blocking_runs": -0.9009,
+    "throwing_runs": 0.7441,
+    "total_runs": 0.5494,
+    "p_framing": 0.3382,
+    "p_blocking": -0.443,
+    "p_throwing": 0.2503,
+    "p_total": 0.1455,
+    "rank_framing": 27,
+    "rank_total": 26,
+    "moved": 1,
+    "pop_time": 1.8678,
+    "arm_strength": 80.461
+   },
+   {
+    "player_id": 660688,
+    "name": "Ruiz, Keibert",
+    "frm_n": 7111.0,
+    "blk_n": 3805,
+    "thr_n": 59.0,
+    "framing_runs": 1.963,
+    "blocking_runs": 0.0825,
+    "throwing_runs": -2.1071,
+    "total_runs": -0.0616,
+    "p_framing": 0.6768,
+    "p_blocking": 0.0317,
+    "p_throwing": -0.6423,
+    "p_total": 0.0662,
+    "rank_framing": 24,
+    "rank_total": 27,
+    "moved": -3,
+    "pop_time": 1.9813,
+    "arm_strength": 75.8109
+   },
+   {
+    "player_id": 686948,
+    "name": "Baldwin, Drake",
+    "frm_n": 5670.0,
+    "blk_n": 2803,
+    "thr_n": 37.0,
+    "framing_runs": 2.1979,
+    "blocking_runs": 0.4483,
+    "throwing_runs": -3.2191,
+    "total_runs": -0.5729,
+    "p_framing": 0.8911,
+    "p_blocking": 0.203,
+    "p_throwing": -1.185,
+    "p_total": -0.0909,
+    "rank_framing": 20,
+    "rank_total": 28,
+    "moved": -8,
+    "pop_time": 1.873,
+    "arm_strength": 76.6276
+   },
+   {
+    "player_id": 682626,
+    "name": "Alvarez, Francisco",
+    "frm_n": 6231.0,
+    "blk_n": 3319,
+    "thr_n": 44.0,
+    "framing_runs": 2.3696,
+    "blocking_runs": -3.197,
+    "throwing_runs": 0.902,
+    "total_runs": 0.0745,
+    "p_framing": 0.8991,
+    "p_blocking": -1.3248,
+    "p_throwing": 0.3114,
+    "p_total": -0.1142,
+    "rank_framing": 19,
+    "rank_total": 29,
+    "moved": -10,
+    "pop_time": 1.8896,
+    "arm_strength": 82.851
+   },
+   {
+    "player_id": 608348,
+    "name": "Kelly, Carson",
+    "frm_n": 7179.0,
+    "blk_n": 3403,
+    "thr_n": 61.0,
+    "framing_runs": -0.1202,
+    "blocking_runs": 1.6307,
+    "throwing_runs": -2.781,
+    "total_runs": -1.2705,
+    "p_framing": -0.0411,
+    "p_blocking": 0.6665,
+    "p_throwing": -0.8346,
+    "p_total": -0.2093,
+    "rank_framing": 29,
+    "rank_total": 30,
+    "moved": -1,
+    "pop_time": 1.8976,
+    "arm_strength": 79.3799
+   },
+   {
+    "player_id": 669257,
+    "name": "Smith, Will",
+    "frm_n": 4225.0,
+    "blk_n": 1988,
+    "thr_n": 41.0,
+    "framing_runs": -1.4039,
+    "blocking_runs": 0.7682,
+    "throwing_runs": -0.2409,
+    "total_runs": -0.8766,
+    "p_framing": -0.691,
+    "p_blocking": 0.4074,
+    "p_throwing": -0.0855,
+    "p_total": -0.369,
+    "rank_framing": 36,
+    "rank_total": 31,
+    "moved": 5,
+    "pop_time": 1.8977,
+    "arm_strength": 79.41
+   },
+   {
+    "player_id": 668670,
+    "name": "Rogers, Jake",
+    "frm_n": 3599.0,
+    "blk_n": 1908,
+    "thr_n": 33.0,
+    "framing_runs": -0.2872,
+    "blocking_runs": -1.1878,
+    "throwing_runs": 0.6014,
+    "total_runs": -0.8737,
+    "p_framing": -0.1558,
+    "p_blocking": -0.6407,
+    "p_throwing": 0.23,
+    "p_total": -0.5665,
+    "rank_framing": 32,
+    "rank_total": 32,
+    "moved": 0,
+    "pop_time": 1.9244,
+    "arm_strength": 76.5141
+   },
+   {
+    "player_id": 663743,
+    "name": "Fortes, Nick",
+    "frm_n": 5748.0,
+    "blk_n": 2933,
+    "thr_n": 75.0,
+    "framing_runs": -1.9757,
+    "blocking_runs": 0.2258,
+    "throwing_runs": 0.2757,
+    "total_runs": -1.4743,
+    "p_framing": -0.7934,
+    "p_blocking": 0.0999,
+    "p_throwing": 0.0747,
+    "p_total": -0.6188,
+    "rank_framing": 38,
+    "rank_total": 33,
+    "moved": 5,
+    "pop_time": 1.8732,
+    "arm_strength": 78.958
+   },
+   {
+    "player_id": 595978,
+    "name": "Hedges, Austin",
+    "frm_n": 5264.0,
+    "blk_n": 2769,
+    "thr_n": 36.0,
+    "framing_runs": 1.2136,
+    "blocking_runs": -0.7126,
+    "throwing_runs": -2.3554,
+    "total_runs": -1.8545,
+    "p_framing": 0.5176,
+    "p_blocking": -0.3246,
+    "p_throwing": -0.8753,
+    "p_total": -0.6823,
+    "rank_framing": 25,
+    "rank_total": 34,
+    "moved": -9,
+    "pop_time": 1.8695,
+    "arm_strength": 80.6418
+   },
+   {
+    "player_id": 701852,
+    "name": "Cavanaugh, Drew",
+    "frm_n": 3289.0,
+    "blk_n": 1775,
+    "thr_n": 38.0,
+    "framing_runs": -3.4905,
+    "blocking_runs": 1.0536,
+    "throwing_runs": 0.3804,
+    "total_runs": -2.0566,
+    "p_framing": -1.9945,
+    "p_blocking": 0.5849,
+    "p_throwing": 0.1387,
+    "p_total": -1.2709,
+    "rank_framing": 46,
+    "rank_total": 35,
+    "moved": 11,
+    "pop_time": 1.8512,
+    "arm_strength": 80.364
+   },
+   {
+    "player_id": 661388,
+    "name": "Contreras, William",
+    "frm_n": 9064.0,
+    "blk_n": 4361,
+    "thr_n": 54.0,
+    "framing_runs": -5.9698,
+    "blocking_runs": -1.6036,
+    "throwing_runs": 3.0482,
+    "total_runs": -4.5252,
+    "p_framing": -1.7115,
+    "p_blocking": -0.5674,
+    "p_throwing": 0.9669,
+    "p_total": -1.312,
+    "rank_framing": 44,
+    "rank_total": 36,
+    "moved": 8,
+    "pop_time": 1.8758,
+    "arm_strength": 79.1995
+   },
+   {
+    "player_id": 696100,
+    "name": "Goodman, Hunter",
+    "frm_n": 7097.0,
+    "blk_n": 3866,
+    "thr_n": 68.0,
+    "framing_runs": -1.6044,
+    "blocking_runs": -0.5937,
+    "throwing_runs": -1.8774,
+    "total_runs": -4.0755,
+    "p_framing": -0.554,
+    "p_blocking": -0.2257,
+    "p_throwing": -0.5346,
+    "p_total": -1.3144,
+    "rank_framing": 34,
+    "rank_total": 37,
+    "moved": -3,
+    "pop_time": 1.8996,
+    "arm_strength": 81.0827
+   },
+   {
+    "player_id": 669134,
+    "name": "Campusano, Luis",
+    "frm_n": 3941.0,
+    "blk_n": 2114,
+    "thr_n": 36.0,
+    "framing_runs": -4.5023,
+    "blocking_runs": -0.1422,
+    "throwing_runs": 2.7781,
+    "total_runs": -1.8664,
+    "p_framing": -2.3133,
+    "p_blocking": -0.0735,
+    "p_throwing": 1.0324,
+    "p_total": -1.3544,
+    "rank_framing": 49,
+    "rank_total": 38,
+    "moved": 11,
+    "pop_time": 1.9083,
+    "arm_strength": 79.1428
+   },
+   {
+    "player_id": 669127,
+    "name": "Langeliers, Shea",
+    "frm_n": 5774.0,
+    "blk_n": 3231,
+    "thr_n": 37.0,
+    "framing_runs": -4.6792,
+    "blocking_runs": -0.6133,
+    "throwing_runs": 1.8331,
+    "total_runs": -3.4594,
+    "p_framing": -1.8732,
+    "p_blocking": -0.2579,
+    "p_throwing": 0.6748,
+    "p_total": -1.4563,
+    "rank_framing": 45,
+    "rank_total": 39,
+    "moved": 6,
+    "pop_time": 1.8209,
+    "arm_strength": 84.0192
+   },
+   {
+    "player_id": 663728,
+    "name": "Raleigh, Cal",
+    "frm_n": 7091.0,
+    "blk_n": 3687,
+    "thr_n": 68.0,
+    "framing_runs": -4.926,
+    "blocking_runs": 2.7281,
+    "throwing_runs": -3.4283,
+    "total_runs": -5.6263,
+    "p_framing": -1.702,
+    "p_blocking": 1.066,
+    "p_throwing": -0.9763,
+    "p_total": -1.6123,
+    "rank_framing": 43,
+    "rank_total": 40,
+    "moved": 3,
+    "pop_time": 1.9874,
+    "arm_strength": 79.1877
+   },
+   {
+    "player_id": 543309,
+    "name": "Higashioka, Kyle",
+    "frm_n": 3093.0,
+    "blk_n": 1645,
+    "thr_n": 35.0,
+    "framing_runs": -1.5923,
+    "blocking_runs": 0.1299,
+    "throwing_runs": -2.2056,
+    "total_runs": -3.668,
+    "p_framing": -0.9416,
+    "p_blocking": 0.0743,
+    "p_throwing": -0.8275,
+    "p_total": -1.6948,
+    "rank_framing": 39,
+    "rank_total": 41,
+    "moved": -2,
+    "pop_time": 2.031,
+    "arm_strength": 74.1635
+   },
+   {
+    "player_id": 673237,
+    "name": "Diaz, Yainer",
+    "frm_n": 6298.0,
+    "blk_n": 3221,
+    "thr_n": 62.0,
+    "framing_runs": -4.3624,
+    "blocking_runs": -0.3483,
+    "throwing_runs": -0.0531,
+    "total_runs": -4.7638,
+    "p_framing": -1.6427,
+    "p_blocking": -0.1467,
+    "p_throwing": -0.0158,
+    "p_total": -1.8052,
+    "rank_framing": 41,
+    "rank_total": 42,
+    "moved": -1,
+    "pop_time": 1.9196,
+    "arm_strength": 83.5566
+   },
+   {
+    "player_id": 680777,
+    "name": "Jeffers, Ryan",
+    "frm_n": 5855.0,
+    "blk_n": 3116,
+    "thr_n": 43.0,
+    "framing_runs": -1.4549,
+    "blocking_runs": 0.1173,
+    "throwing_runs": -3.8271,
+    "total_runs": -5.1648,
+    "p_framing": -0.5768,
+    "p_blocking": 0.0503,
+    "p_throwing": -1.3333,
+    "p_total": -1.8598,
+    "rank_framing": 35,
+    "rank_total": 43,
+    "moved": -8,
+    "pop_time": 1.932,
+    "arm_strength": 80.0003
+   },
+   {
+    "player_id": 694212,
+    "name": "Basallo, Samuel",
+    "frm_n": 4311.0,
+    "blk_n": 2221,
+    "thr_n": 39.0,
+    "framing_runs": -5.9826,
+    "blocking_runs": 1.0232,
+    "throwing_runs": 1.3735,
+    "total_runs": -3.5859,
+    "p_framing": -2.9075,
+    "p_blocking": 0.5173,
+    "p_throwing": 0.4962,
+    "p_total": -1.894,
+    "rank_framing": 51,
+    "rank_total": 44,
+    "moved": 7,
+    "pop_time": 1.9155,
+    "arm_strength": 84.8243
+   },
+   {
+    "player_id": 643376,
+    "name": "Jansen, Danny",
+    "frm_n": 4339.0,
+    "blk_n": 2334,
+    "thr_n": 41.0,
+    "framing_runs": -5.6005,
+    "blocking_runs": 2.0328,
+    "throwing_runs": -0.8787,
+    "total_runs": -4.4464,
+    "p_framing": -2.7107,
+    "p_blocking": 1.005,
+    "p_throwing": -0.3117,
+    "p_total": -2.0174,
+    "rank_framing": 50,
+    "rank_total": 45,
+    "moved": 5,
+    "pop_time": 1.9605,
+    "arm_strength": 75.9795
+   },
+   {
+    "player_id": 671056,
+    "name": "Herrera, Iván",
+    "frm_n": 4142.0,
+    "blk_n": 2094,
+    "thr_n": 38.0,
+    "framing_runs": -1.0985,
+    "blocking_runs": 0.1883,
+    "throwing_runs": -4.5527,
+    "total_runs": -5.4629,
+    "p_framing": -0.5474,
+    "p_blocking": 0.0977,
+    "p_throwing": -1.6602,
+    "p_total": -2.1099,
+    "rank_framing": 33,
+    "rank_total": 46,
+    "moved": -13,
+    "pop_time": 1.982,
+    "arm_strength": 76.6176
+   },
+   {
+    "player_id": 687221,
+    "name": "Rushing, Dalton",
+    "frm_n": 3900.0,
+    "blk_n": 1873,
+    "thr_n": 28.0,
+    "framing_runs": -3.2407,
+    "blocking_runs": -0.7459,
+    "throwing_runs": -0.1279,
+    "total_runs": -4.1146,
+    "p_framing": -1.6757,
+    "p_blocking": -0.4054,
+    "p_throwing": -0.0514,
+    "p_total": -2.1325,
+    "rank_framing": 42,
+    "rank_total": 47,
+    "moved": -5,
+    "pop_time": 1.9063,
+    "arm_strength": 79.0566
+   },
+   {
+    "player_id": 641680,
+    "name": "Heim, Jonah",
+    "frm_n": 5605.0,
+    "blk_n": 3130,
+    "thr_n": 58.0,
+    "framing_runs": -1.798,
+    "blocking_runs": -2.2777,
+    "throwing_runs": -1.7931,
+    "total_runs": -5.8688,
+    "p_framing": -0.7348,
+    "p_blocking": -0.9741,
+    "p_throwing": -0.5509,
+    "p_total": -2.2597,
+    "rank_framing": 37,
+    "rank_total": 48,
+    "moved": -11,
+    "pop_time": 1.9351,
+    "arm_strength": 79.6967
+   },
+   {
+    "player_id": 596142,
+    "name": "Sánchez, Gary",
+    "frm_n": 2884.0,
+    "blk_n": 1480,
+    "thr_n": 19.0,
+    "framing_runs": -2.2272,
+    "blocking_runs": -1.5411,
+    "throwing_runs": -0.3012,
+    "total_runs": -4.0695,
+    "p_framing": -1.3679,
+    "p_blocking": -0.915,
+    "p_throwing": -0.1336,
+    "p_total": -2.4165,
+    "rank_framing": 40,
+    "rank_total": 49,
+    "moved": -9,
+    "pop_time": 1.8889,
+    "arm_strength": 83.4219
+   },
+   {
+    "player_id": 663886,
+    "name": "Stephenson, Tyler",
+    "frm_n": 8570.0,
+    "blk_n": 4812,
+    "thr_n": 88.0,
+    "framing_runs": -9.8324,
+    "blocking_runs": 3.1244,
+    "throwing_runs": -2.2484,
+    "total_runs": -8.9565,
+    "p_framing": -2.9444,
+    "p_blocking": 1.0397,
+    "p_throwing": -0.5587,
+    "p_total": -2.4634,
+    "rank_framing": 52,
+    "rank_total": 50,
+    "moved": 2,
+    "pop_time": 1.9568,
+    "arm_strength": 79.1965
+   },
+   {
+    "player_id": 664954,
+    "name": "Sullivan, Brett",
+    "frm_n": 4528.0,
+    "blk_n": 2525,
+    "thr_n": 44.0,
+    "framing_runs": -4.701,
+    "blocking_runs": 0.1231,
+    "throwing_runs": -1.0685,
+    "total_runs": -5.6465,
+    "p_framing": -2.2144,
+    "p_blocking": 0.0586,
+    "p_throwing": -0.369,
+    "p_total": -2.5247,
+    "rank_framing": 48,
+    "rank_total": 51,
+    "moved": -3,
+    "pop_time": 1.9729,
+    "arm_strength": 80.2831
+   },
+   {
+    "player_id": 700337,
+    "name": "Quero, Edgar",
+    "frm_n": 3977.0,
+    "blk_n": 2105,
+    "thr_n": 28.0,
+    "framing_runs": -4.2881,
+    "blocking_runs": -1.946,
+    "throwing_runs": -0.2225,
+    "total_runs": -6.4566,
+    "p_framing": -2.191,
+    "p_blocking": -1.0073,
+    "p_throwing": -0.0895,
+    "p_total": -3.2878,
+    "rank_framing": 47,
+    "rank_total": 52,
+    "moved": -5,
+    "pop_time": 1.9341,
+    "arm_strength": 77.805
+   },
+   {
+    "player_id": 543510,
+    "name": "McCann, James",
+    "frm_n": 3140.0,
+    "blk_n": 1684,
+    "thr_n": 39.0,
+    "framing_runs": -5.2674,
+    "blocking_runs": 0.318,
+    "throwing_runs": -1.2687,
+    "total_runs": -6.218,
+    "p_framing": -3.089,
+    "p_blocking": 0.1802,
+    "p_throwing": -0.4583,
+    "p_total": -3.3671,
+    "rank_framing": 53,
+    "rank_total": 53,
+    "moved": 0,
+    "pop_time": 1.9303,
+    "arm_strength": 78.0535
+   },
+   {
+    "player_id": 521692,
+    "name": "Perez, Salvador",
+    "frm_n": 3316.0,
+    "blk_n": 1775,
+    "thr_n": 20.0,
+    "framing_runs": -6.6457,
+    "blocking_runs": -1.0943,
+    "throwing_runs": 0.9406,
+    "total_runs": -6.7994,
+    "p_framing": -3.7798,
+    "p_blocking": -0.6076,
+    "p_throwing": 0.4124,
+    "p_total": -3.975,
+    "rank_framing": 55,
+    "rank_total": 54,
+    "moved": 1,
+    "pop_time": 1.9453,
+    "arm_strength": 76.8804
+   },
+   {
+    "player_id": 657136,
+    "name": "Wong, Connor",
+    "frm_n": 4440.0,
+    "blk_n": 2371,
+    "thr_n": 46.0,
+    "framing_runs": -7.8197,
+    "blocking_runs": 0.0962,
+    "throwing_runs": -1.1883,
+    "total_runs": -8.9118,
+    "p_framing": -3.73,
+    "p_blocking": 0.0472,
+    "p_throwing": -0.4032,
+    "p_total": -4.0859,
+    "rank_framing": 54,
+    "rank_total": 55,
+    "moved": -1,
+    "pop_time": 1.9431,
+    "arm_strength": 80.6761
+   },
+   {
+    "player_id": 681351,
+    "name": "O'Hoppe, Logan",
+    "frm_n": 5471.0,
+    "blk_n": 2962,
+    "thr_n": 45.0,
+    "framing_runs": -11.1285,
+    "blocking_runs": -2.4102,
+    "throwing_runs": -1.023,
+    "total_runs": -14.5617,
+    "p_framing": -4.6239,
+    "p_blocking": -1.061,
+    "p_throwing": -0.3501,
+    "p_total": -6.0349,
+    "rank_framing": 56,
+    "rank_total": 56,
+    "moved": 0,
+    "pop_time": 1.988,
+    "arm_strength": 81.9294
+   }
+  ]
+ },
+ "blocking_check": {
+  "2024": {
+   "pitches": 445742,
+   "chances": 184326,
+   "away": 1625,
+   "away_rate": 0.0088,
+   "savant_pbwp": 1626,
+   "savant_chances": 189378,
+   "in_dirt_share_of_away": 0.5569,
+   "top5pct_expected": 0.1125,
+   "top5pct_actual": 0.1085,
+   "top5pct_share_of_away": 0.6154,
+   "catchers": 64,
+   "r_baa": 0.9347,
+   "slope": 0.9706,
+   "r_chances": 0.9995,
+   "chances_ratio": 0.9735,
+   "r_away": 0.9972,
+   "sd_mine": 7.143,
+   "sd_savant": 6.8788
+  },
+  "2025": {
+   "pitches": 447159,
+   "chances": 186883,
+   "away": 1600,
+   "away_rate": 0.0086,
+   "savant_pbwp": 1616,
+   "savant_chances": 192874,
+   "in_dirt_share_of_away": 0.5431,
+   "top5pct_expected": 0.1118,
+   "top5pct_actual": 0.1079,
+   "top5pct_share_of_away": 0.63,
+   "catchers": 65,
+   "r_baa": 0.9443,
+   "slope": 0.9315,
+   "r_chances": 0.9998,
+   "chances_ratio": 0.9688,
+   "r_away": 0.9986,
+   "sd_mine": 6.4206,
+   "sd_savant": 6.5083
+  },
+  "2026": {
+   "pitches": 449247,
+   "chances": 189482,
+   "away": 1598,
+   "away_rate": 0.0084,
+   "savant_pbwp": 1622,
+   "savant_chances": 195464,
+   "in_dirt_share_of_away": 0.5275,
+   "top5pct_expected": 0.1144,
+   "top5pct_actual": 0.1129,
+   "top5pct_share_of_away": 0.6696,
+   "catchers": 68,
+   "r_baa": 0.9169,
+   "slope": 0.8803,
+   "r_chances": 0.9998,
+   "chances_ratio": 0.9695,
+   "r_away": 0.9968,
+   "sd_mine": 5.6417,
+   "sd_savant": 5.8764
+  },
+  "year_to_year_r_mine": {
+   "pairs": 95,
+   "r": 0.4388
+  },
+  "features": [
+   "px_arm",
+   "pz",
+   "speed",
+   "same_side",
+   "swing",
+   "on3"
+  ],
+  "min_chances": 1000,
+  "pulled": "2026-12-19",
+  "games": {
+   "2024": 2429,
+   "2025": 2430,
+   "2026": 2429
+  }
+ }
+}

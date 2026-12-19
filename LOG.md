@@ -2,6 +2,27 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-19: catcher defense after ABS, framing against blocking and throwing
+**Changed**
+- **New report:** [catcher defense after ABS](reports/2026-catcher-defense.md), from Baseball Savant's catcher framing, blocking and throwing leaderboards for 2018–26 (pulled 2026-12-19): 981 catcher-seasons with blocking, 927 with throwing, 538 qualified for framing; 1,616,343 block chances and 23,854 steal attempts.
+  - Framing was 78% of the spread in qualified catchers' season totals in 2023–25 and 70% in 2026. Throwing went from 13% to 23% (+9.5 points, 95% interval +0.2 to +20.1); blocking stayed at 9% and 8%.
+  - With sampling noise out, framing's real spread fell from 5.4 runs over a regular's season to 3.8; blocking is 1.0 and 0.9, throwing 1.3 and 1.0.
+  - M = 887 called pitches for framing, 2,642 block chances for blocking and 65 steal attempts for throwing; persistence a year later 0.62, 0.86 and 1.00 (capped). A regular's season is 86%, 51% and 37% signal.
+  - With constants fit only on earlier seasons, framing plus regressed blocking and throwing has an error of 5.56 runs on next season's total against 5.95 for framing alone across 2024–26 (gap −0.39, −0.62 to −0.17). On 2026 alone it is 4.96 against 5.23 (−0.27, −0.66 to +0.15).
+  - A forecast run of framing was worth 0.69 runs in 2026, against 1.25 and 1.29 in 2024 and 2025.
+- **New data modules:**
+  - `baseball/ingest/savant_catching.py` pulls the three leaderboards for each season into `market/savant/catching/`, with a manifest of URLs, pull dates and row counts.
+  - `baseball/ingest/catcher_pitches.py` reads MLB Stats API play-by-play and box scores (7,288 games, 2024–26, pulled 2026-12-19) into one row per pitch that was taken or swung through, with the catcher behind the plate, the bases before the pitch, and whether it was a wild pitch or passed ball.
+- **New study module:** `baseball/evaluation/catcher_defense.py`: the three parts on one runs scale, shares of the spread by era with catcher-bootstrap intervals, a variance model with the sampling noise taken from the expected counts, forecasts scored on 2024, 2025 and 2026, a 2027 line for 56 catchers, and my own blocks above average from play-by-play. Ten tests.
+- **Check against Savant:** my blocks above average match Savant's at r = 0.93, 0.94 and 0.92 for 2024, 2025 and 2026 (64, 65 and 68 catchers with 1,000 or more chances); my block chances per catcher match at 0.9995 or better.
+- **Linked** from the [catcher framing report](reports/2026-catcher-framing.md), the README table and the report index. The README's test count is 730 on this branch (`uv run pytest -q`).
+- **Opened as a pull request** for review. It has not had a separate review pass yet.
+
+**Learned**
+- **Statcast's pitch file doesn't mark a wild pitch or passed ball in the middle of a plate appearance;** the league's play-by-play does, as a runner movement tied to the pitch.
+- **Savant's framing list is too narrow to fit a noise model on:** every catcher on it has 2,500 or more called pitches, so noise and talent can't be separated from it alone. My own framing file, which has part-time catchers, gives the noise.
+- **Blocking has about 29% more scatter than rare-event counting explains,** most likely the pitching staff.
+
 ## 2026-12-18 (later): the outfield defense study is merged
 **Changed**
 - Merged the outfield defense pull request (#20) into main. The README's test count is now 720 (`uv run pytest -q` on the branch, 2026-12-18: 720 passed, 3 skipped because they need the pitch data).

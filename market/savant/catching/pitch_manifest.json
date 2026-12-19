@@ -1,0 +1,23 @@
+{
+ "2024": {
+  "source": "https://statsapi.mlb.com/api/v1/game/<gamePk>/playByPlay and /boxscore",
+  "games": 2429,
+  "games_failed": 0,
+  "rows": 445742,
+  "pulled": "2026-12-19"
+ },
+ "2025": {
+  "source": "https://statsapi.mlb.com/api/v1/game/<gamePk>/playByPlay and /boxscore",
+  "games": 2430,
+  "games_failed": 0,
+  "rows": 447159,
+  "pulled": "2026-12-19"
+ },
+ "2026": {
+  "source": "https://statsapi.mlb.com/api/v1/game/<gamePk>/playByPlay and /boxscore",
+  "games": 2429,
+  "games_failed": 0,
+  "rows": 449247,
+  "pulled": "2026-12-19"
+ }
+}
