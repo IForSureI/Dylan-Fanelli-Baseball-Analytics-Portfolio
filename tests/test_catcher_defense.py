@@ -156,6 +156,18 @@ def test_a_catcher_moved_off_the_position_is_no_longer_the_catcher():
     assert P.parse_game(1, pbp, box)[0]["catcher"] is None
 
 
+def test_a_pinch_runner_does_not_leave_the_man_he_replaced_on_base():
+    box = {"teams": {"home": {"players": {"ID10": {"person": {"id": 10}, "battingOrder": "200", "allPositions": [{"abbreviation": "C"}]}}},
+                     "away": {"players": {}}}}
+    pbp = {"allPlays": [
+        _play(0, 1, "top", [_pitch(0, "D", 1)], [_move(101, None, "1B", "single", 0)]),
+        # 201 runs for 101 (no movement entry for the swap) and steals second; first base must now be empty
+        _play(1, 1, "top", [_pitch(0, "B", 1), _pitch(1, "B", 2)], [_move(201, "1B", "2B", "stolen_base_2b", 0)]),
+    ]}
+    r = pd.DataFrame(P.parse_game(1, pbp, box))
+    assert r.on1.tolist() == [True, False] and r.on2.tolist() == [False, True]
+
+
 # ---------------------------------------------------------------- the saved output and the report
 
 def test_saved_output_is_coherent():

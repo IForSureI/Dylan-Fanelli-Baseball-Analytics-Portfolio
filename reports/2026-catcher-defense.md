@@ -24,14 +24,14 @@
 - **2026** is the first season with the ABS challenge system. My [framing report](2026-catcher-framing.md) covers what it did to framing; this one asks what it did to the rest of the job.
 - **Not in here:** game calling, fielding bunts and pickoffs, and the run value of a won or lost challenge.
 
-*Written 2026-12-19; Dylan Fanelli. Data: Baseball Savant catcher framing, blocking and throwing leaderboards, 2018–26, pulled 2026-12-19 UTC (URLs and row counts in [`market/savant/catching/manifest.json`](../market/savant/catching/manifest.json)); MLB Stats API play-by-play and box scores for 7,288 regular-season games, 2024–26, pulled 2026-12-19 UTC ([`pitch_manifest.json`](../market/savant/catching/pitch_manifest.json)); my framing model's catcher file from the framing report. Code: `baseball/ingest/savant_catching.py`, `baseball/ingest/catcher_pitches.py`, `baseball/evaluation/catcher_defense.py`. Saved output: [`catcher-defense-2026.json`](outputs/catcher-defense-2026.json). This report has not had a separate review pass yet.*
+*Written 2026-12-19; Dylan Fanelli. Data: Baseball Savant catcher framing, blocking and throwing leaderboards, 2018–26, pulled 2026-12-19 UTC (URLs and row counts in [`market/savant/catching/manifest.json`](../market/savant/catching/manifest.json)); MLB Stats API play-by-play and box scores for 7,288 regular-season games, 2024–26, pulled 2026-12-19 UTC ([`pitch_manifest.json`](../market/savant/catching/pitch_manifest.json)); my framing model's catcher file from the framing report. Code: `baseball/ingest/savant_catching.py`, `baseball/ingest/catcher_pitches.py`, `baseball/evaluation/catcher_defense.py`. Saved output: [`catcher-defense-2026.json`](outputs/catcher-defense-2026.json). Revised the same day after a separate review pass, which recomputed the tables from the raw files (they matched) and whose points on wording, the bootstrap and the play-by-play parser are applied.*
 
 ## Answer
 - **Framing is still most of it.** Among qualified catchers, framing made up 78% of the spread in season totals in 2023–25 and 70% in 2026. Throwing went from 13% to 23% and blocking from 9% to 8%.
-- **The mix moved toward throwing, not toward blocking.** Throwing's share rose 9.5 points (95% interval +0.2 to +20.1). Framing's fell 8.6 points (−18.3 to +1.1), which I can't separate from no change with one challenge season. Blocking did not move (−0.9, −10.1 to +6.9).
+- **The mix moved toward throwing, not toward blocking, and one season can only half show it.** Throwing's share rose 9.5 points (95% interval +1.7 to +19.0) and framing's fell 8.6 (−17.4 to +0.5). Both are borderline: the low end of throwing's interval moves across zero with the resampling seed. Blocking did not move (−0.9, −8.8 to +6.1).
 - **The reason is that framing shrank, not that the other two grew.** With sampling noise taken out, the real spread between catchers in framing fell from 5.4 runs over a regular's season (2023–25) to 3.8 in 2026. Blocking is 1.0 and 0.9; throwing is 1.3 and 1.0. Framing is still about four times either one.
-- **Blocking and throwing are small but they are real and they last.** Almost all of a catcher's blocking and throwing talent is still there a year later (persistence 0.86 and 1.00, against 0.62 for framing). They are measured on few events, so a regular's season is 51% signal for blocking and 37% for throwing, against 86% for framing.
-- **The full line forecasts better than framing alone.** With constants fit only on earlier seasons, the error on next season's total is 5.56 runs for the full line against 5.95 for framing alone across 2024–26 (gap −0.39, 95% interval −0.62 to −0.17). On 2026 alone it is 4.96 against 5.23 (−0.27, −0.66 to +0.15): same direction, not clear by itself with 42 catchers.
+- **Blocking and throwing are small but they are real and they last.** Most of a catcher's blocking and throwing talent is still there a year later (persistence 0.86 and 1.00, against 0.62 for framing). They are measured on few events, so a regular's season is 51% signal for blocking and 37% for throwing, against 86% for framing.
+- **The full line forecasts better than framing alone.** With constants fit only on earlier seasons, the error on next season's total is 5.56 runs for the full line against 5.95 for framing alone across 2024–26 (gap −0.39, 95% interval −0.60 to −0.18). On 2026 alone it is 4.96 against 5.23 (−0.27, −0.67 to +0.16): same direction, not clear by itself with 42 catchers.
 - **Pre-challenge framing over-forecast 2026.** A run of forecast framing was worth 0.69 runs in 2026, against 1.25 and 1.29 in the two seasons before. Taking a catcher's 2025 line as is did worse in 2026 than calling every catcher average (6.55 against 6.15).
 - **For 2027 the full line mostly re-orders the middle.** The order by framing alone and the order by the full line correlate at 0.93. The largest moves are 9 to 13 places out of 56 (section 4).
 - **The check holds.** My own blocks above average, rebuilt from play-by-play with my own model of which pitches get away, match Savant's at r = 0.93, 0.94 and 0.92 for 2024, 2025 and 2026.
@@ -77,9 +77,9 @@
 
 - **308 pairs of back-to-back qualified seasons** are behind the last column; the total's year-to-year r is 0.53.
 - **Throwing's persistence came out at 1.04** and is capped at 1, since talent can't more than fully carry over. The interval says it is high, not what it is.
-- **Framing is measured well and moves more.** A season pins down a catcher's framing (86% signal), but only 62% of that talent difference is there the next year: staffs change, umpires change, and catchers change how they receive.
+- **Framing looks better measured and less steady, but that contrast leans on one constant.** With the noise I took from my own model, a season is 86% signal and 62% of the talent difference is there the next year. Fitting the noise from Savant's qualified list instead gives 1.95 times as much noise, a season that is 72% signal and persistence of 0.75. The truth is somewhere in that range; the noise constant itself is not pinned down (resampling the catchers behind it moves it by a factor of two either way).
 - **Blocking and throwing are the reverse:** poorly measured in one season and steady underneath. That is the case for using more than one season of them, and for regressing hard.
-- **A check on the noise I assumed.** Fitting the noise from the data instead (the model in my [outfield defense report](2026-outfield-defense.md)) gives 0.95 times the assumed noise for throwing and 1.29 times for blocking. So blocking has more scatter than rare-event counting alone explains, most likely the pitching staff. With the fitted noise, blocking's M would be 5,389 and a regular's season 34% signal.
+- **The same check for the other two.** Fitting the noise from the data (the model in my [outfield defense report](2026-outfield-defense.md)) gives 0.95 times the assumed noise for throwing and 1.29 times for blocking. So blocking has more scatter than rare-event counting alone explains, most likely the pitching staff. With the fitted noise, blocking's M would be 5,389 and a regular's season 34% signal.
 
 ## 3. Does the full line forecast better than framing alone?
 
@@ -87,12 +87,12 @@
 
 | Target season | Catchers | Full line | Framing alone | Last season as is | Everyone average | Full minus framing alone (95%) |
 |---|---|---|---|---|---|---|
-| 2024 | 46 | 6.05 | 6.38 | 6.75 | 7.97 | −0.33 (−0.65 to −0.01) |
-| 2025 | 44 | 5.57 | 6.14 | 5.56 | 8.17 | −0.56 (−0.93 to −0.17) |
-| 2026 | 42 | 4.96 | 5.23 | 6.55 | 6.15 | −0.27 (−0.66 to +0.15) |
-| All three | 132 | 5.56 | 5.95 | 6.31 | 7.51 | −0.39 (−0.62 to −0.17) |
+| 2024 | 46 | 6.05 | 6.38 | 6.75 | 7.97 | −0.33 (−0.64 to +0.03) |
+| 2025 | 44 | 5.57 | 6.14 | 5.56 | 8.17 | −0.56 (−0.90 to −0.18) |
+| 2026 | 42 | 4.96 | 5.23 | 6.55 | 6.15 | −0.27 (−0.67 to +0.16) |
+| All three | 132 | 5.56 | 5.95 | 6.31 | 7.51 | −0.39 (−0.60 to −0.18) |
 
-- **Blocking and throwing add about 0.4 runs of accuracy a catcher.** That is small next to the 7.5-run spread in totals, and it is there in each of the three seasons.
+- **Blocking and throwing add about 0.4 runs of accuracy a catcher.** That is small next to the 7.5-run spread in totals, and it has the same sign in each of the three seasons (clear in 2025 and in the three together).
 - **2026 is the season the question is about, and it is the weakest of the three.** The gap is the same sign and about two thirds the size, with an interval that includes zero.
 - **2026 broke the old framing constants.** In 2024 and 2025 a forecast run of framing was worth more than a run (1.25, 1.29), so the pre-challenge regression was, if anything, too cautious. In 2026 it was worth 0.69.
 - **Sensitivity:** with the noise fitted from the data instead of assumed, the pooled result is 5.56 against 5.92 (gap −0.36, −0.57 to −0.16).
@@ -139,19 +139,19 @@
 
 | Season | Games | My block chances | Pitches that got away, mine (Savant) | Catchers, 1,000+ chances | r with Savant's blocks above average | Slope |
 |---|---|---|---|---|---|---|
-| 2024 | 2,429 | 184,326 | 1,625 (1,626) | 64 | 0.93 | 0.97 |
-| 2025 | 2,430 | 186,883 | 1,600 (1,616) | 65 | 0.94 | 0.93 |
-| 2026 | 2,429 | 189,482 | 1,598 (1,622) | 68 | 0.92 | 0.88 |
+| 2024 | 2,429 | 184,625 | 1,628 (1,626) | 64 | 0.93 | 0.97 |
+| 2025 | 2,430 | 187,186 | 1,602 (1,616) | 65 | 0.94 | 0.92 |
+| 2026 | 2,429 | 189,670 | 1,601 (1,622) | 68 | 0.92 | 0.90 |
 
-- **The catcher assignment is right:** my chances per catcher correlate with Savant's at 0.9995 or better each season. I count 3% fewer chances than Savant, which also counts some chances with the bases empty (a third strike in the dirt); 53 to 65 pitches a season got away with nobody on.
-- **The model is calibrated where it matters:** on the hardest 5% of pitches in 2024 it expected 11.3% to get away and 10.9% did. Those pitches hold 62% to 67% of everything that got away; 53% to 56% of them were below half a foot at the plate.
-- **My blocking repeats about as Savant's does:** year-to-year r = 0.44 per 1,000 chances on 95 pairs with 1,000 or more chances in both seasons.
+- **The catcher assignment is right** (and the base state: a pinch runner no longer leaves the man he replaced on base, a fix from the review pass)**:** my chances per catcher correlate with Savant's at 0.9996 or better each season. I count 3% fewer chances than Savant and can't say why; the pitches that got away match almost one for one with runners on, so Savant's extra chances are not the bases-empty third strikes (50 to 62 pitches a season got away with nobody on, and they are not in Savant's totals either).
+- **The model is calibrated where it matters:** on the hardest 5% of pitches in 2024 it expected 11.2% to get away and 11.0% did. Those pitches hold 62% to 66% of everything that got away. Of all the pitches that got away, 53% to 56% were below half a foot at the plate.
+- **My blocking repeats about as Savant's does:** year-to-year r = 0.42 per 1,000 chances on 95 pairs with 1,000 or more chances in both seasons.
 
 ## What a club does with this
 
 1. **Price framing first, at its 2026 size.** It is still about four times the spread of either other part. Use the 2026 spread, not the 2023–25 one.
 2. **Add blocking and throwing, regressed hard.** One season of either is about half signal or less, and the talent underneath persists. Pooling two or three seasons is the natural next step; I have not scored it here.
-3. **Use them as a tiebreaker in the middle of the market.** Among catchers with about average framing, the full line moves a catcher by ten places; at the top and bottom it changes little.
+3. **Use them as a tiebreaker.** The full line moves a typical catcher about 5 places out of 56 and the largest moves are 9 to 13, including three catchers who were top ten on framing alone (Millas, Feduccia, Vázquez).
 4. **Don't pay for a catcher's 2025 defensive line as is.** In 2026 that was worse than assuming he was average.
 
 ## Limits
@@ -159,7 +159,7 @@
 - **One challenge season.** Every 2026 number here rests on 56 qualified catchers. The share changes have wide intervals, and framing's persistence under challenges can't be measured until a second season; the 2027 line borrows the old one.
 - **Qualified catchers only for totals.** Savant lists framing for about 60 catchers a season, so backups are outside sections 1, 3 and 4. Catchers who keep a job are not a random sample of catchers.
 - **Blocking is partly the staff.** Savant's expected count handles the pitch's location, but a staff that is hard to catch in ways location doesn't capture would show up as extra scatter, and section 2's check finds some.
-- **The framing noise constant is from 2024–25** and is applied to 2018–23 as well. It is the one number in the 2024 and 2025 forecasts that saw those seasons; the sensitivity run in section 3 does not use it.
+- **The framing noise constant is from 2024–25,** from my model (whose runs run a little larger than Savant's), and is applied to 2018–23 as well. It is treated as exact, so the intervals on framing's M, persistence and talent spread are too narrow; section 2 gives the range. It is also the one number in the 2024 and 2025 forecasts that saw those seasons; the sensitivity run in section 3 does not use it, and the forecasts barely change.
 - **Run values are averages.** 0.247 a block and 0.65 a caught stealing are the same in every base-out state here. Throwing also leaves out the attempts a catcher's arm deters.
 - **Playing time is given** in the forecasts, so they test the rates, not who plays.
 - **My blocking model is a check, not a replacement.** It agrees with Savant's at 0.92 to 0.94; I use Savant's blocks in every other section because they cover 2018–26.

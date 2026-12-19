@@ -125,15 +125,25 @@ def parse_game(pk: int, pbp: dict, box: dict) -> list[dict]:
                         catcher[s] = None
                 if et in AWAY and last_pitch is not None:
                     last_pitch["wp" if et == "wild_pitch" else "pb"] = True
-            for r in moves.get(i, []):
+            group = moves.get(i, [])
+            movers = {r["details"]["runner"]["id"] for r in group}
+            for r in group:                       # first take every mover off the base he left ...
                 et = r["details"].get("eventType")
                 if et in AWAY and last_pitch is not None:
                     last_pitch["wp" if et == "wild_pitch" else "pb"] = True
                 mv, rid = r["movement"], r["details"]["runner"]["id"]
                 for b in [b for b, who in state.items() if who == rid]:
                     del state[b]
+                # a pinch runner moves from a base still held under the name of the man he replaced
+                if mv.get("start") in state and state[mv["start"]] not in movers:
+                    del state[mv["start"]]
+            for r in group:                       # ... then put each one where he ended up
+                mv = r["movement"]
                 if not mv.get("isOut") and mv.get("end") in BASES:
-                    state[mv["end"]] = rid
+                    state[mv["end"]] = r["details"]["runner"]["id"]
+                elif mv.get("isOut") or mv.get("end") == "score":
+                    for b in [b for b, who in state.items() if who == r["details"]["runner"]["id"]]:
+                        del state[b]
     return rows
 
 

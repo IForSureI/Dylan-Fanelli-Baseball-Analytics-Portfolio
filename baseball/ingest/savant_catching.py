@@ -6,7 +6,7 @@ Sources (all public pages; a plain HTTP GET, one request at a time):
   https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_start=Y&season_end=Y&...&csv=true
 - Catcher throwing (steal attempts, caught stealing above average, stealing runs, pop time, exchange, arm strength):
   https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_start=Y&season_end=Y&...&csv=true
-- Catcher framing (called pitches in the shadow zone, framing runs; Savant lists a catcher from its own minimum):
+- Catcher framing (called pitches, framing runs in total and by zone; Savant lists a catcher from its own minimum):
   https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=Y&seasonEnd=Y&team=&min=1&...&csv=true
 
 Savant has blocking and throwing from 2018 (earlier seasons come back as a header with no rows and are skipped).

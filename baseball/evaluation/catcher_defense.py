@@ -172,11 +172,12 @@ def reliability(d: pd.DataFrame, rng, workload: dict, last: int = ABS_SEASON - 1
             bM.append(cb["M"]); brho.append(cb["rho_uncapped"])
         g = z[z[f"{col}_c"].notna() & (z[ncol] >= nmin)]
         Tf, s2f = variance_model(g[f"{col}_c"], g[ncol])
+        rho_f = constants(z, pr, k, free=True)["rho_uncapped"]
         q = pr[pr.total_runs.notna() & pr.total_runs_n.notna()]
         full = workload[k]
         out[k] = {"label": label, "sample": nlabel, "M": c["M"], "M_ci": _ci(bM), "rho": c["rho"], "rho_uncapped": c["rho_uncapped"], "rho_ci": _ci(brho),
                   "talent_sd_rate": float(np.sqrt(max(c["T"], 0))),
-                  "noise_free_fit_over_assumed": float(s2f / c["s2"]), "M_free_fit": float(s2f / Tf) if Tf > 0 else None,
+                  "noise_free_fit_over_assumed": float(s2f / c["s2"]), "M_free_fit": float(s2f / Tf) if Tf > 0 else None, "rho_free_fit": rho_f,
                   "signal_share_regular_free_fit": float(full / (full + s2f / Tf)) if Tf > 0 else None, "catcher_seasons": c["seasons"], "pairs": c["pairs"],
                   "regular_sample": full, "signal_share_regular": float(full / (full + c["M"])),
                   "r_runs_regulars": float(np.corrcoef(q[f"{k}_runs"], q[f"{k}_runs_n"])[0, 1]), "regular_pairs": int(len(q))}
@@ -220,10 +221,11 @@ def observed_spread(d: pd.DataFrame, rng) -> dict:
     lists (Savant's qualified framing list). Catcher bootstrap for the shares and for 2026 minus 2023-25."""
     cols = [f"{k}_runs" for k in PARTS]
     z = d[d.total_runs.notna() & (d.season != 2020)]
-    out, boots = {}, {}
+    out, boots, frames = {}, {}, {}
     for era, (lo, hi) in ERAS.items():
         g = z[(z.season >= lo) & (z.season <= hi)]
         g = g.assign(**{c: g[c] - g.groupby("season")[c].transform("mean") for c in cols})
+        frames[era] = g
         ix = _index(g.player_id.to_numpy())
         b = [shares(g.iloc[_take(ix, rng.choice(ix[0], len(ix[0])))], cols) for _ in range(N_BOOT)]
         boots[era] = b
@@ -231,9 +233,17 @@ def observed_spread(d: pd.DataFrame, rng) -> dict:
         out[era] = {"catcher_seasons": int(len(g)), "sd_total": float(g[cols].sum(axis=1).std()),
                     "parts": {k: {"sd_runs": float(g[f"{k}_runs"].std()), "share": s[f"{k}_runs"],
                                   "share_ci": _ci([x[f"{k}_runs"] for x in b])} for k in PARTS}}
+    # the change between eras: the same catchers are in both, so one draw of catchers is applied to both eras
+    new, old = frames["2026"], frames["2023-25"]
+    ix_n, ix_o = _index(new.player_id.to_numpy()), _index(old.player_id.to_numpy())
+    ids = np.union1d(ix_n[0], ix_o[0])
+    diffs = []
+    for _ in range(N_BOOT):
+        picked = rng.choice(ids, len(ids))
+        a, b = shares(new.iloc[_take(ix_n, picked)], cols), shares(old.iloc[_take(ix_o, picked)], cols)
+        diffs.append({k: a[f"{k}_runs"] - b[f"{k}_runs"] for k in PARTS})
     out["change_2026_vs_2023_25"] = {k: {"diff": out["2026"]["parts"][k]["share"] - out["2023-25"]["parts"][k]["share"],
-                                         "ci": _ci([a[f"{k}_runs"] - b[f"{k}_runs"] for a, b in zip(boots["2026"], boots["2023-25"])])}
-                                     for k in PARTS}
+                                         "ci": _ci([x[k] for x in diffs])} for k in PARTS}
     return out
 
 
