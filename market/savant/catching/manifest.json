@@ -1,0 +1,137 @@
+{
+ "blocking_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2018&season_start=2018&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 115
+ },
+ "blocking_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2019&season_start=2019&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 113
+ },
+ "blocking_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2020&season_start=2020&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 100
+ },
+ "blocking_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2021&season_start=2021&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 114
+ },
+ "blocking_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2022&season_start=2022&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 119
+ },
+ "blocking_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2023&season_start=2023&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 101
+ },
+ "blocking_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2024&season_start=2024&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 98
+ },
+ "blocking_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2025&season_start=2025&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 110
+ },
+ "blocking_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-blocking?game_type=Regular&n=1&season_end=2026&season_start=2026&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 111
+ },
+ "framing_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2018&seasonEnd=2018&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 60
+ },
+ "framing_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2019&seasonEnd=2019&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 64
+ },
+ "framing_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2020&seasonEnd=2020&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 61
+ },
+ "framing_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2021&seasonEnd=2021&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 59
+ },
+ "framing_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2022&seasonEnd=2022&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 60
+ },
+ "framing_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2023&seasonEnd=2023&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 63
+ },
+ "framing_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2024&seasonEnd=2024&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 58
+ },
+ "framing_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2025&seasonEnd=2025&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 57
+ },
+ "framing_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-framing?type=catcher&seasonStart=2026&seasonEnd=2026&team=&min=1&sortColumn=rv_tot&sortDirection=desc&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 56
+ },
+ "throwing_2018.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2018&season_start=2018&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 108
+ },
+ "throwing_2019.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2019&season_start=2019&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 105
+ },
+ "throwing_2020.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2020&season_start=2020&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 95
+ },
+ "throwing_2021.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2021&season_start=2021&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 106
+ },
+ "throwing_2022.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2022&season_start=2022&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 111
+ },
+ "throwing_2023.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2023&season_start=2023&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 99
+ },
+ "throwing_2024.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2024&season_start=2024&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 94
+ },
+ "throwing_2025.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2025&season_start=2025&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 101
+ },
+ "throwing_2026.csv": {
+  "url": "https://baseballsavant.mlb.com/leaderboard/catcher-throwing?game_type=Regular&n=1&season_end=2026&season_start=2026&split=no&team=&type=Cat&with_team_only=1&csv=true",
+  "pulled": "2026-12-19",
+  "rows": 108
+ }
+}
