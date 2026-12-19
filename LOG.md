@@ -54,6 +54,20 @@ Newest first. One entry per working session: what was built, what was decided, w
 - **Reaction is nearly all signal from the first few plays** (M under 4), and it trades off with route (r = −0.84 among regulars).
 - **What year one is regressed toward decides the shape of an aging curve.** Toward the league mean, the yearly OAA loss grew by 0.23 per year of age; toward the age band's mean it is 0.09 with an interval that includes zero.
 
+## 2026-12-16: swing kinematics, filtered the lab way
+**Built**
+- `baseball/video/kinematics.py`: gap fill (PCHIP, up to 5 frames), a zero-lag fourth-order Butterworth low-pass, Winter's residual analysis for the cutoff by joint and axis, events by the rules of `measure.py`, shoulder-line and hip-line separation and rates, the lead-knee angle, hip-to-shoulder peak timing, curves on a foot-plant-to-contact swing cycle, and typical error from two passes. `baseball/video/retrack.py` finds each measured swing's clip again from its play id and tracks it twice, the second time on mirrored frames. `bb swing-kinematics [--track]` runs it.
+- Report `reports/2026-swing-kinematics.md` with one figure, on the 59 measured home-run swings of Arozarena (23), Chisholm (12) and Lowe (24) from MLB's highlight clips (MLB Stats API content feed, found and tracked Dec. 16, 2026). 14 new tests: the filter math on made-up signals and the report's tables against `reports/outputs/swing_kinematics_summary.json`.
+
+**Found**
+- Residual analysis sets cutoffs of 3.6 to 4.7 Hz. Filtering cuts the pose model's wobble (peak shoulder-line rate: typical error 2.4 to 0.7 torso lengths a second; hip-to-shoulder timing 26.5 to 17.2 ms) and takes 40% off the peak shoulder-line rate.
+- Every single-swing measure has a smallest real change larger than the spread between a hitter's swings. Hip-to-shoulder timing needs 47.6 ms, close to three frames, so one camera at 60 frames a second can't grade one swing's sequence. The lead-knee angle at foot plant repeats best (typical error 3.1 degrees).
+- Gap-filled only, the contact frame matches my first study's on 58 of 59 swings, so the tracking was reproduced before anything was filtered.
+
+**Decided**
+- The report opens on what this is not: 2D, one broadcast camera, about 60 frames a second, blind to depth, and never to be set beside lab or in-stadium values.
+- Residual analysis runs on the stride and swing only (1.3 s before contact to 0.2 s after). On the whole shot, the seconds of standing still pulled the cutoffs lower.
+
 ## 2026-12-15: the README says "passing tests"
 **Changed**
 - The README called the tests "hand-checked" and counted 710. My wording is "passing tests". The line now reads "708 passing tests" from the full run on main (`uv run pytest -q`, 2026-12-15: 708 passed, 3 skipped because they need the pitch data), and the pipeline diagram's label matches.
