@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Catcher framing](2026-catcher-framing.md) &nbsp;|&nbsp; [Swing kinematics →](2026-swing-kinematics.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Catcher defense](2026-catcher-defense.md) &nbsp;|&nbsp; [Swing kinematics →](2026-swing-kinematics.md)</sub>
 <!-- /portfolio:header -->
 
 # Randy Arozarena, frame by frame: is the 2026 power real?
@@ -398,7 +398,7 @@ Code: `baseball/video/` (`clips.py`, `pose.py`, `measure.py`, `breakdown.py`), `
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Catcher framing](2026-catcher-framing.md) &nbsp;|&nbsp; [Swing kinematics →](2026-swing-kinematics.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Catcher defense](2026-catcher-defense.md) &nbsp;|&nbsp; [Swing kinematics →](2026-swing-kinematics.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *Randy Arozarena, frame by frame: is the 2026 power real?*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-arozarena-swing-breakdown.md</sub>
 <!-- /portfolio:footer -->

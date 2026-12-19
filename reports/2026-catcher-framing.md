@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Hitter evaluation](2026-hitter-evaluation-torres.md) &nbsp;|&nbsp; [Swing breakdown →](2026-arozarena-swing-breakdown.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Hitter evaluation](2026-hitter-evaluation-torres.md) &nbsp;|&nbsp; [Catcher defense →](2026-catcher-defense.md)</sub>
 <!-- /portfolio:header -->
 
 # Catcher framing after the ABS challenge system: what it was worth, what it is worth now
@@ -126,6 +126,7 @@ At 10 runs a win and FanGraphs' $11.23M per win on the 2025-26 market (Ben Cleme
    - If Statcast logs the call that stood after a challenge, a strike a catcher wins on challenge is already in his framing runs here. I believe it does, from the near-disappearance of deep-zone balls, but I haven't confirmed it against Savant's ABS challenge leaderboard.
    - The new skill worth measuring is the decision itself: which pitches and counts a catcher challenges, and what a lost challenge costs his club later in the game.
 3. **Keep measuring framing,** because it still repeats within a season.
+4. **Weigh it against the rest of the job.** My [catcher defense report](2026-catcher-defense.md) puts framing, blocking and throwing on one runs scale: framing is still about 70% of the spread in 2026.
 
 ## Limits
 
@@ -147,7 +148,7 @@ Code: `baseball/evaluation/framing.py` (`uv run bb framing`). Outputs: `reports/
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Hitter evaluation](2026-hitter-evaluation-torres.md) &nbsp;|&nbsp; [Swing breakdown →](2026-arozarena-swing-breakdown.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Hitter evaluation](2026-hitter-evaluation-torres.md) &nbsp;|&nbsp; [Catcher defense →](2026-catcher-defense.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *Catcher framing after the ABS challenge system: what it was worth, what it is worth now*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-catcher-framing.md</sub>
 <!-- /portfolio:footer -->
