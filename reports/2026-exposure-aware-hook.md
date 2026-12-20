@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Shape exposure](2026-shape-exposure.md) &nbsp;|&nbsp; [Reliability Atlas →](2026-reliability-atlas.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Pitch tunneling](2026-pitch-tunneling.md) &nbsp;|&nbsp; [Reliability Atlas →](2026-reliability-atlas.md)</sub>
 <!-- /portfolio:header -->
 
 # The exposure-aware hook: should what a hitter has seen decide when the starter comes out? MLB 2024–26
@@ -368,7 +368,7 @@ uv run bb hook-card 823907 669373      # the card for Skubal's September 3, 2026
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Shape exposure](2026-shape-exposure.md) &nbsp;|&nbsp; [Reliability Atlas →](2026-reliability-atlas.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Pitch tunneling](2026-pitch-tunneling.md) &nbsp;|&nbsp; [Reliability Atlas →](2026-reliability-atlas.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *The exposure-aware hook: should what a hitter has seen decide when the starter comes out? MLB 2024–26*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-exposure-aware-hook.md</sub>
 <!-- /portfolio:footer -->
