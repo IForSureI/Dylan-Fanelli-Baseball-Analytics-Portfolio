@@ -1,6 +1,6 @@
 """Pitch tunneling: does a pitch do better when its path matches the previous pitch's path until the hitter commits?
 
-The plan was written into reports/2026-pitch-tunneling.md and committed before any 2026 outcome was fit.
+The plan is reports/2026-pitch-tunneling-plan.md, committed before any outcome was fit.
 
   uv run bb tunneling build 2024 2025     # pairs for the development seasons -> data/edge/tunneling/pairs_<season>.parquet
   uv run bb tunneling fit-dev             # development fit, 2024-25
@@ -41,7 +41,10 @@ SAVED = Path(__file__).resolve().parents[2] / "reports" / "outputs" / "pitch-tun
 
 Y50 = 50.0               # Statcast reports velocity and acceleration at y = 50 ft
 Y_PLATE = 17.0 / 12.0    # front of home plate, where plate_x and plate_z are measured
-COMMIT = 0.167           # seconds before the plate
+# Where Statcast measures plate_x and plate_z. Through 2025 the fitted path meets them at the front of the plate; in
+# 2026 it meets them at mid-plate, 8.5 in. from the back point (found on the data: see `anchor_check`).
+ANCHOR_Y = {2026: 8.5 / 12.0}
+COMMIT = 0.167           # seconds before the front of the plate
 COMMIT_SENS = (0.150, 0.175)
 
 RAW_COLUMNS = [
@@ -75,10 +78,12 @@ def plate_time(vy0, ay, y_from: float = Y50, y_to: float = Y_PLATE):
 def position(d: pd.DataFrame, before_plate) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """(x, y, z) in feet `before_plate` seconds before each pitch reaches the front of the plate.
 
-    The fit is anchored at the measured plate crossing, so position(d, 0) returns plate_x and plate_z exactly."""
-    tp = plate_time(d["vy0"], d["ay"])
+    The fit is anchored at the measured plate crossing: plate_x and plate_z at depth `y_anchor` (a column, in feet;
+    the front of the plate when the column is absent, in which case position(d, 0) returns plate_x and plate_z)."""
+    tf = plate_time(d["vy0"], d["ay"])                            # time from y = 50 to the front of the plate
+    tp = plate_time(d["vy0"], d["ay"], Y50, d["y_anchor"].to_numpy(float)) if "y_anchor" in d else tf
     s = np.asarray(before_plate, float)
-    u = tp - s                                                    # time since y = 50
+    u = tf - s                                                    # time since y = 50
     x = d["plate_x"].to_numpy(float) + d["vx0"].to_numpy(float) * (u - tp) + 0.5 * d["ax"].to_numpy(float) * (u**2 - tp**2)
     z = d["plate_z"].to_numpy(float) + d["vz0"].to_numpy(float) * (u - tp) + 0.5 * d["az"].to_numpy(float) * (u**2 - tp**2)
     y = Y50 + d["vy0"].to_numpy(float) * u + 0.5 * d["ay"].to_numpy(float) * u**2
@@ -93,6 +98,7 @@ def add_flight(d: pd.DataFrame) -> pd.DataFrame:
     t_rel = plate_time(d["vy0"], d["ay"], Y50, d["release_pos_y"].to_numpy(float))    # negative: release is behind y = 50
     d["t_plate"] = tp
     d["flight"] = tp - t_rel
+    d["fx"], _, d["fz"] = position(d, 0.0)                          # where it crosses the front of the plate
     for c in (COMMIT, *COMMIT_SENS):
         x, y, z = position(d, c)
         tag = f"{int(round(c * 1000))}"
@@ -110,6 +116,16 @@ def add_flight(d: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
+def anchor_check(d: pd.DataFrame, depths_in=(17.0, 8.5, 0.0)) -> dict:
+    """Median miss (inches) between the fitted path and the listed release point when plate_x and plate_z are taken
+    to be measured at each depth (inches from the back point of the plate). The right depth is the one near zero."""
+    out = {}
+    for depth in depths_in:
+        f = add_flight(d.assign(y_anchor=depth / 12.0))
+        out[str(depth)] = float(f["release_miss_in"].median())
+    return out
+
+
 # ---------------------------------------------------------------- data
 
 def load(season: int) -> pd.DataFrame:
@@ -121,6 +137,7 @@ def load(season: int) -> pd.DataFrame:
     d = d[~d["description"].isin(NOT_A_PITCH) & d["pitch_type"].notna() & ~d["pitch_type"].isin(["PO", "IN", "EP", "FA"])]
     d = d[d[TRAJ].notna().all(axis=1)].copy()
     d["season"] = int(season)
+    d["y_anchor"] = ANCHOR_Y.get(int(season), Y_PLATE)
     d["family"] = d["pitch_type"].map(GROUP)
     d = d[d["family"].notna()]
     return d.sort_values(["game_pk", "at_bat_number", "pitch_number"]).reset_index(drop=True)
@@ -202,7 +219,7 @@ def pairs(d: pd.DataFrame, seed: int = 7) -> pd.DataFrame:
     p["prev_called"] = (pdesc == "called_strike").astype(float)
     for name, other in (("", prev), ("placebo_", plc), ("lead_", lead)):
         p[f"{name}tunnel"] = _sep(d, target, other, f"cx_{tag}", f"cz_{tag}")
-        p[f"{name}plate_sep"] = _sep(d, target, other, "plate_x", "plate_z")
+        p[f"{name}plate_sep"] = _sep(d, target, other, "fx", "fz")
         p[f"{name}rel_sep"] = _sep(d, target, other, "release_pos_x", "release_pos_z")
         v = d["release_speed"].to_numpy(float)
         dv = v[target] - v[other]
@@ -214,8 +231,8 @@ def pairs(d: pd.DataFrame, seed: int = 7) -> pd.DataFrame:
     p["tunnel_rel"] = _sep(d, target, prev, "cx_rel", "cz_rel")
     side = np.where(d["stand"].eq("L"), -1.0, 1.0)
     h = (d["sz_top"] - d["sz_bot"]).where(lambda s: s > 0.5).to_numpy(float)
-    px = d["plate_x"].to_numpy(float) * side
-    pz = (d["plate_z"].to_numpy(float) - (d["sz_top"].to_numpy(float) + d["sz_bot"].to_numpy(float)) / 2) / h
+    px = d["fx"].to_numpy(float) * side
+    pz = (d["fz"].to_numpy(float) - (d["sz_top"].to_numpy(float) + d["sz_bot"].to_numpy(float)) / 2) / h
     p["px"], p["pz"], p["ppx"], p["ppz"] = px[target], pz[target], px[prev], pz[prev]
     p["lead_type"] = np.where(lead >= 0, d["pitch_type"].to_numpy()[np.maximum(lead, 0)], None)
     return p.reset_index(drop=True)
@@ -228,6 +245,7 @@ def build(season: int, log=print) -> pd.DataFrame:
     OUT.mkdir(parents=True, exist_ok=True)
     p.to_parquet(OUT / f"pairs_{season}.parquet", index=False)
     meta = {"season": int(season), "pitches": int(len(d)), "pairs": int(len(p)),
+            "plate_depth_in": float(12 * d["y_anchor"].iloc[0]), "release_miss_by_plate_depth_in": anchor_check(d),
             "release_miss_median_in": float(d["release_miss_in"].median()),
             "release_miss_p95_in": float(d["release_miss_in"].quantile(0.95)),
             "release_miss_z_median_in": float(d["release_miss_z_in"].median()),
@@ -413,7 +431,10 @@ FEATURE_SETS = {
 }
 
 
-def forecast(train: pd.DataFrame, test: pd.DataFrame, n_boot: int = 1000, seed: int = 3) -> pd.DataFrame:
+MODEL_SEEDS = (11, 1, 2, 3, 4)
+
+
+def forecast(train: pd.DataFrame, test: pd.DataFrame, n_boot: int = 1000, seed: int = 3, model_seeds=MODEL_SEEDS) -> pd.DataFrame:
     """Whiff on swings at different-type pairs: a gradient-boosted model on the pitch's own stuff, location, count and
     pair, then the same model with path features added. Fit on `train`, scored on `test` by log loss; each added set is
     compared with the base by resampling test pitchers."""
@@ -432,10 +453,13 @@ def forecast(train: pd.DataFrame, test: pd.DataFrame, n_boot: int = 1000, seed: 
     y = te["hit"].to_numpy()
     loss = {}
     for name, extra in FEATURE_SETS.items():
-        m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.06, max_leaf_nodes=31, min_samples_leaf=200,
-                                           l2_regularization=1.0, random_state=11)
-        m.fit(tr[BASE_X + extra].to_numpy(), tr["hit"].to_numpy())
-        q = np.clip(m.predict_proba(te[BASE_X + extra].to_numpy())[:, 1], 1e-6, 1 - 1e-6)
+        q = np.zeros(len(te))
+        for ms in model_seeds:                              # one fit's seed moves the loss as much as the features do,
+            m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.06, max_leaf_nodes=31, min_samples_leaf=200,
+                                               l2_regularization=1.0, random_state=ms)   # so each set is the mean of five fits
+            m.fit(tr[BASE_X + extra].to_numpy(), tr["hit"].to_numpy())
+            q += m.predict_proba(te[BASE_X + extra].to_numpy())[:, 1] / len(model_seeds)
+        q = np.clip(q, 1e-6, 1 - 1e-6)
         loss[name] = -(y * np.log(q) + (1 - y) * np.log(1 - q))
     rate = y.mean()
     const = -(y * np.log(rate) + (1 - y) * np.log(1 - rate))
@@ -516,6 +540,8 @@ def repeatability(t: pd.DataFrame) -> dict:
     a, b = d["t_odd"] - d.groupby(pair)["t_odd"].transform("mean"), d["t_even"] - d.groupby(pair)["t_even"].transform("mean")
     r_in = float(np.corrcoef(a, b)[0, 1])
     return {"rows": int(len(d)), "pitchers": int(d["pitcher"].nunique()), "median_pairs": float(d["pairs"].median()),
+            "sd_talent_within_pair_in": float((d["tunnel_in"] - d.groupby(pair)["tunnel_in"].transform("mean")).std()
+                                              * np.sqrt(max(spearman_brown(r_in, 2), 0))),
             "split_half_r": r_raw, "full_sample_r": float(spearman_brown(r_raw, 2)),
             "split_half_r_within_pair": r_in, "full_sample_r_within_pair": float(spearman_brown(r_in, 2)),
             "sd_within_pair_in": float((d["tunnel_in"] - d.groupby(pair)["tunnel_in"].transform("mean")).std())}

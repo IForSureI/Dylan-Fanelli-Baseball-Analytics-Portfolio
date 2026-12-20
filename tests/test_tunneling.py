@@ -199,3 +199,19 @@ def test_saved_output_is_consistent():
     n = lambda t: int(t.loc[t["test"] == "H1 whiff, tunnel", "n"].iloc[0])  # noqa: E731
     assert n(dev) + n(test) == pytest.approx(n(pd.DataFrame(s["pooled"])), rel=0.01)
     assert len(s["bh_2026"]) == 6 and all(r["q"] >= r["p"] - 1e-12 for r in s["bh_2026"])
+
+
+def test_anchor_depth_moves_the_path_and_the_check_finds_it():
+    # A pitch falling 4 ft/s whose plate_z = 2.0 is measured at mid-plate (8.5 in. deep), not at the front (17 in.).
+    # The front edge is 8.5 in. = 8.5/12 ft earlier, 0.0070833 s at 100 ft/s, so the ball is 4 * 0.0070833 ft higher there.
+    d = pd.DataFrame([_pitch(vz0=-4.0, plate_z=2.0)])
+    d["y_anchor"] = 8.5 / 12
+    _, y, z = T.position(d, 0.0)
+    assert math.isclose(y[0], 17 / 12) and math.isclose(z[0], 2.0 + 4.0 * (8.5 / 12) / 100, rel_tol=1e-12)
+    # Put the listed release point on that path: the check's miss is zero at 8.5 in. and not at 17 in.
+    t_front, t_rel = (50 - 17 / 12) / 100, -0.05
+    d["release_pos_z"] = z[0] - 4.0 * (t_rel - t_front)
+    miss = T.anchor_check(d.drop(columns="y_anchor"))
+    assert miss["8.5"] < 1e-9
+    assert math.isclose(miss["17.0"], 12 * 4.0 * (8.5 / 12) / 100, rel_tol=1e-9)      # 0.34 in.
+    assert T.ANCHOR_Y == {2026: 8.5 / 12}
