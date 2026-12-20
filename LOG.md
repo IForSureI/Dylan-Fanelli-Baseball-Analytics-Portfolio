@@ -2,6 +2,27 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-19 (later): pitch tunneling, a planned test with 2026 held out
+**Changed**
+- **New report:** [does tunneling add anything beyond stuff?](reports/2026-pitch-tunneling.md), with its [analysis plan](reports/2026-pitch-tunneling-plan.md). Statcast pitch-level data for the 2024–26 regular seasons from Baseball Savant, pulled 2026-12-19: 2,126,611 pitches with a complete trajectory and 1,577,992 back-to-back pairs.
+  - I committed the plan before any outcome was fit (`6b31fbf`), then the 2024–25 results and three amendments (`b140391`), and only then built and fit 2026.
+  - On 2026, one SD (5.5 in.) more separation from the previous pitch at the commit point (0.167 s from the plate) goes with 0.33 fewer whiff points on the next, different pitch (95% interval −0.54 to −0.11, p = 0.003; 183,532 swings).
+  - The gap over a placebo pitch the hitter never saw is −0.28 (−0.57 to +0.01, p = 0.06): borderline, so the planned rule is not met. Pooled over 2024–26, as description, it is −0.19 (−0.36 to −0.01).
+  - Added to a whiff model fit on 2024–25, the real path changes 2026 log loss by +0.00004 (−0.00012 to +0.00022): no gain over the base, though it beats the placebo path (−0.00027, −0.00045 to −0.00007).
+  - On chases (−2.43 points per SD) and run value (−0.18 runs per 100) the placebo matches the real partner (differences 0.00 and −0.02), so those describe the pitch's own path.
+  - Called strikes in the zone are the one secondary outcome where the real partner differs from the placebo (−1.06 points per SD, −1.43 to −0.69; −0.71 with the previous location held).
+  - Same pitch type twice in a row: a wider gap goes with more whiffs (+0.51 points per SD in 2026, +0.20 to +0.83; +0.30 pooled).
+  - A pitcher's average tunnel separation for a pair repeats (0.76 with the pair's league average out) but pitchers differ by only 1.05 in., worth 0.04 to 0.06 whiff points.
+- **New module:** `baseball/edge/tunneling.py` (`uv run bb tunneling build | fit-dev | fit-2026 | describe | save | figure`): flight from Statcast's nine-parameter fit anchored at the plate crossing, pairs with real, placebo and lead partners, the fixed-effects fits with a real-minus-placebo contrast, the forecast test, repeatability and the between-pitcher fit. Saved output in `reports/outputs/pitch-tunneling-2026.json`; one figure; eleven tests.
+- **Linked** from the README table, the department table and the report index, between shape exposure and the exposure-aware hook. The README's test count is 742 on this branch (`uv run pytest -q`).
+- **Opened as a pull request.** It has not had a separate review pass.
+
+**Learned**
+- **A tunnel number needs a placebo.** Taken alone it is one of the strongest predictors of chases in the file, and a pitch the hitter never saw predicts them just as well.
+- **A lead placebo does not work inside a plate appearance.** The next pitch's separation from this one has a coefficient of −1.92 whiff points: where the next pitch goes follows what just happened.
+- **Statcast's 2026 release heights sit about an inch above the fitted path** (0.94 in., every month), after two seasons at 0.05 in. The commit point rebuilt from the release end agrees with the planned one at r = 0.9987, and the primary test is −0.31 against −0.33.
+- **A threshold I wrote into the plan was mis-sized:** 0.3 whiff points is about a thirtieth of one SD of expected whiff (8.6 points), not a tenth. I kept the threshold and said so in the report.
+
 ## 2026-12-19: catcher defense after ABS, framing against blocking and throwing
 **Changed**
 - **New report:** [catcher defense after ABS](reports/2026-catcher-defense.md), from Baseball Savant's catcher framing, blocking and throwing leaderboards for 2018–26 (pulled 2026-12-19): 981 catcher-seasons with blocking, 927 with throwing, 538 qualified for framing; 1,616,343 block chances and 23,854 steal attempts.

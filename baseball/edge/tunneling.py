@@ -7,6 +7,7 @@ The plan was written into reports/2026-pitch-tunneling.md and committed before a
   uv run bb tunneling build 2026          # pairs for the test season (after the development run is committed)
   uv run bb tunneling fit-2026            # the test, run once
   uv run bb tunneling describe            # pair table, pitcher table, repeatability, between-pitcher fit
+  uv run bb tunneling save --pulled DATE  # everything the report quotes -> reports/outputs/pitch-tunneling-2026.json
   uv run bb tunneling figure
 
 Definitions:
@@ -100,6 +101,12 @@ def add_flight(d: pd.DataFrame) -> pd.DataFrame:
             d["cy"] = y
     rx, _, rz = position(d, d["flight"].to_numpy(float))
     d["release_miss_in"] = 12.0 * np.hypot(rx - d["release_pos_x"], rz - d["release_pos_z"])
+    d["release_miss_z_in"] = 12.0 * (rz - d["release_pos_z"])
+    # The same commit point reached from the other end: start at the listed release point and fly forward.
+    tau = (d["flight"] - COMMIT).to_numpy(float)
+    for a, v, acc, r in (("x", "vx0", "ax", "release_pos_x"), ("z", "vz0", "az", "release_pos_z")):
+        v_rel = d[v].to_numpy(float) + d[acc].to_numpy(float) * t_rel
+        d[f"c{a}_rel"] = d[r].to_numpy(float) + v_rel * tau + 0.5 * d[acc].to_numpy(float) * tau**2
     return d
 
 
@@ -204,6 +211,7 @@ def pairs(d: pd.DataFrame, seed: int = 7) -> pd.DataFrame:
     for c in COMMIT_SENS:
         t = f"{int(round(c * 1000))}"
         p[f"tunnel_{t}"] = _sep(d, target, prev, f"cx_{t}", f"cz_{t}")
+    p["tunnel_rel"] = _sep(d, target, prev, "cx_rel", "cz_rel")
     side = np.where(d["stand"].eq("L"), -1.0, 1.0)
     h = (d["sz_top"] - d["sz_bot"]).where(lambda s: s > 0.5).to_numpy(float)
     px = d["plate_x"].to_numpy(float) * side
@@ -222,6 +230,9 @@ def build(season: int, log=print) -> pd.DataFrame:
     meta = {"season": int(season), "pitches": int(len(d)), "pairs": int(len(p)),
             "release_miss_median_in": float(d["release_miss_in"].median()),
             "release_miss_p95_in": float(d["release_miss_in"].quantile(0.95)),
+            "release_miss_z_median_in": float(d["release_miss_z_in"].median()),
+            "tunnel_vs_release_anchored_r": float(p[["tunnel", "tunnel_rel"]].corr().iloc[0, 1]),
+            "tunnel_vs_release_anchored_median_abs_in": float((p["tunnel"] - p["tunnel_rel"]).abs().median()),
             "flight_median_s": float(d["flight"].median()),
             "commit_distance_ft_median": float((d["cy"] - Y_PLATE).median()),
             "commit_distance_ft_p05_p95": [float((d["cy"] - Y_PLATE).quantile(q)) for q in (0.05, 0.95)]}
@@ -336,7 +347,7 @@ def scales(dev: pd.DataFrame) -> dict:
     d = frame(dev, "whiff")
     sd = {c: float(d[c].std()) for c in ("tunnel", "plate_sep", "rel_sep")}
     out = dict(sd)
-    for c in ("tunnel_150", "tunnel_175", "placebo_tunnel", "lead_tunnel"):
+    for c in ("tunnel_150", "tunnel_175", "tunnel_rel", "placebo_tunnel", "lead_tunnel"):
         out[c] = sd["tunnel"]
     out["placebo_plate_sep"] = out["lead_plate_sep"] = sd["plate_sep"]
     return out
@@ -359,6 +370,11 @@ TESTS = {
     "H7 run value, real vs placebo partner": ("rv", "different", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
     "S1 whiff, same pitch type twice": ("whiff", "same", ["tunnel"], [], None),
     "S2 whiff, every pair": ("whiff", "all", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
+    # Added after the 2026 run (not in the plan; reported as checks, not tests)
+    "X1 whiff, path flown from the release point": ("whiff", "different", ["tunnel_rel"], [], None),
+    "X2 whiff, real vs placebo, previous location held": ("whiff", "different", ["tunnel", "placebo_tunnel"], PREV_LOC, ("tunnel", "placebo_tunnel")),
+    "X3 take in zone, real vs placebo, previous location held": ("take", "different", ["tunnel", "placebo_tunnel"], PREV_LOC, ("tunnel", "placebo_tunnel")),
+    "X4 whiff, same pitch type twice, real vs placebo": ("whiff", "same", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
 }
 
 
@@ -435,11 +451,14 @@ def forecast(train: pd.DataFrame, test: pd.DataFrame, n_boot: int = 1000, seed: 
         boot = diff[draws].sum(1) / counts[draws].sum(1)
         rows.append(dict(model=name, log_loss=float(loss[name].mean()), loss_change=float(diff.sum() / counts.sum()),
                          lo=float(np.quantile(boot, 0.025)), hi=float(np.quantile(boot, 0.975))))
-    # the comparison that matters: real path against placebo path
-    diff = np.bincount(inv, weights=loss["real path"]) - np.bincount(inv, weights=loss["placebo path"])
-    boot = diff[draws].sum(1) / counts[draws].sum(1)
-    rows.append(dict(model="real path minus placebo path", log_loss=np.nan, loss_change=float(diff.sum() / counts.sum()),
-                     lo=float(np.quantile(boot, 0.025)), hi=float(np.quantile(boot, 0.975))))
+    # the comparison that matters: real path against placebo path (and, added after the 2026 run, what the path
+    # adds once the previous pitch's location is already in the model)
+    for name, a, b in (("real path minus placebo path", "real path", "placebo path"),
+                       ("previous location and real path minus previous location", "previous location and real path", "previous location")):
+        diff = np.bincount(inv, weights=loss[a]) - np.bincount(inv, weights=loss[b])
+        boot = diff[draws].sum(1) / counts[draws].sum(1)
+        rows.append(dict(model=name, log_loss=np.nan, loss_change=float(diff.sum() / counts.sum()),
+                         lo=float(np.quantile(boot, 0.025)), hi=float(np.quantile(boot, 0.975))))
     out = pd.DataFrame(rows)
     out["n_train"], out["n_test"], out["test_pitchers"] = len(tr), len(te), len(groups)
     return out
@@ -562,5 +581,81 @@ def save(pulled: str) -> dict:
            "forecast_dev": table("forecast_dev.csv"), "forecast_2026": table("forecast_2026.csv")}
     if (OUT / "describe.json").exists():
         out["describe"] = json.loads((OUT / "describe.json").read_text())
+    if out["test_2026"]:                                # Benjamini-Hochberg across the six H5-H7 rows the plan names
+        from baseball.stats import benjamini_hochberg
+
+        t = pd.DataFrame(out["test_2026"])
+        six = t[t["test"].str.startswith(("H5", "H6", "H7")) & (t["term"].eq("tunnel") & ~t["test"].str.contains("placebo")
+                                                              | t["term"].str.contains("minus"))]
+        out["bh_2026"] = [dict(test=a, term=b, p=float(c), q=float(q)) for a, b, c, q in
+                          zip(six["test"], six["term"], six["p"], benjamini_hochberg(six["p"].tolist()))]
     SAVED.write_text(json.dumps(out, indent=1) + "\n")
     return out
+
+
+# ---------------------------------------------------------------- figure
+
+def figure(out_path: Path | None = None) -> Path:
+    """Left: whiff points per SD of tunnel separation, real partner against placebo partner. Right: what each added
+    feature set does to the 2026 whiff forecast."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from baseball.viz import _style
+
+    saved = json.loads(SAVED.read_text())
+    BLUE, ORANGE, GREY = "#2f5d8a", "#c8692e", "#8a8a8a"
+    out_path = Path(out_path or SAVED.parents[1] / "figures" / "2026-pitch-tunneling.png")
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.8), gridspec_kw={"width_ratios": [1.15, 1]})
+
+    def row(block, term):
+        t = pd.DataFrame(saved[block])
+        return t[(t["test"] == "H3 whiff, real vs placebo partner") & (t["term"] == term)].iloc[0]
+
+    a = axes[0]
+    labels, rows, colors = [], [], []
+    for block, name in (("dev", "2024-25"), ("test_2026", "2026 (the test)"), ("pooled", "2024-26 pooled")):
+        for term, what, c in (("tunnel", "Previous pitch he saw", BLUE), ("placebo_tunnel", "Placebo pitch he never saw", ORANGE),
+                              ("tunnel minus placebo_tunnel", "Difference", GREY)):
+            labels.append(f"{what}, {name}")
+            rows.append(row(block, term))
+            colors.append(c)
+    y = np.arange(len(rows))[::-1]
+    for yi, r, c in zip(y, rows, colors):
+        a.errorbar(r["coef"], yi, xerr=1.96 * r["se"], fmt="o", color=c, capsize=3, lw=2)
+    a.set_yticks(y)
+    a.set_yticklabels(labels)
+    a.axvline(0, color="#999", lw=0.8)
+    _style(a)
+    a.set_title("A wider gap to the previous pitch's path costs whiffs,\nbut the gap over the placebo is not clear in 2026", loc="left", fontsize=12, fontweight="bold")
+    a.set_xlabel("Whiff points per SD (5.5 in.) of separation at the commit point")
+
+    b = axes[1]
+    f = pd.DataFrame(saved["forecast_2026"])
+    order = [("placebo path", "Placebo path", ORANGE), ("real path", "Real path", BLUE), ("previous location", "Previous pitch's location", GREY),
+             ("previous location and real path", "Previous location + real path", BLUE)]
+    yb = np.arange(len(order))[::-1]
+    for yi, (m, lab, c) in zip(yb, order):
+        r = f[f["model"] == m].iloc[0]
+        b.errorbar(1000 * r["loss_change"], yi, xerr=[[1000 * (r["loss_change"] - r["lo"])], [1000 * (r["hi"] - r["loss_change"])]],
+                   fmt="o", color=c, capsize=3, lw=2)
+    b.set_yticks(yb)
+    b.set_yticklabels([o[1] for o in order])
+    b.axvline(0, color="#999", lw=0.8)
+    _style(b)
+    b.set_title("Adding the real path does not improve\nthe 2026 whiff forecast", loc="left", fontsize=12, fontweight="bold")
+    b.set_xlabel("Log loss vs the base model, x 1,000 (left is better)")
+
+    n = int(pd.DataFrame(saved["test_2026"]).query("test == 'H1 whiff, tunnel'")["n"].iloc[0])
+    fig.text(0.01, 0.005,
+             f"MLB regular seasons 2024-26, Statcast via Baseball Savant (pulled {saved['pulled']}). Swings at the second of two different pitch types in a row "
+             f"({n:,} in 2026). Left: both separations in one model with the pitch's\nown stuff, location, count and velocity gap; fixed effects for pitcher x pair x season, "
+             "batter x season x family, count and family x zone; 95% intervals clustered by pitcher. Right: gradient-boosted whiff model fit on 2024-25,\n"
+             "scored on 2026; intervals from resampling pitchers. Chart: Dylan Fanelli",
+             fontsize=7.5, color="#555")
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=160)
+    plt.close(fig)
+    return out_path

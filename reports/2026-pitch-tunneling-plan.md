@@ -1,3 +1,7 @@
+<!-- portfolio:header -->
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; Part of: [Pitch tunneling](2026-pitch-tunneling.md)</sub>
+<!-- /portfolio:header -->
+
 # Does tunneling add anything beyond stuff? Analysis plan, fixed before the data is fit
 
 *Written 2026-12-19, before any outcome in this design was related to a separation. Dylan Fanelli. The study report cites this file's commit and lists every departure from it.*
@@ -72,3 +76,8 @@ I made these after seeing the 2024–25 results (saved in [`outputs/pitch-tunnel
 - **The forecast leg also has to beat the base model.** On development (fit 2024, scored on 2025) every added feature set made the forecast slightly worse than the base, and the real path was only less bad than the placebo path. Beating the placebo is not enough: "tunneling adds something" now also needs the real path's log loss below the base model's, interval below zero.
 - **H4 is read as the plan's known weakness said.** The lead partner's coefficient on development was −2.44 points per SD (−2.72 to −2.15), far from zero: where the next pitch goes depends on what just happened. H1 is read only through H3 and the forecast test, on 2026 as well.
 - **A pooled 2024–26 estimate is reported next to 2026,** as description. One season has about half the development sample, so 2026 alone has roughly even odds of detecting an effect the size of the development H1 estimate. The decision rule still uses 2026 alone.
+
+<!-- portfolio:footer -->
+---
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; Part of: [Pitch tunneling](2026-pitch-tunneling.md)</sub>
+<!-- /portfolio:footer -->
