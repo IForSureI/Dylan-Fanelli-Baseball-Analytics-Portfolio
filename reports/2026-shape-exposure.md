@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Pitch familiarity](2026-league-pitch-familiarity.md) &nbsp;|&nbsp; [Exposure-aware hook →](2026-exposure-aware-hook.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Pitch familiarity](2026-league-pitch-familiarity.md) &nbsp;|&nbsp; [Pitch tunneling →](2026-pitch-tunneling.md)</sub>
 <!-- /portfolio:header -->
 
 # Do hitters adapt to pitch shapes they've seen from other pitchers? A pre-registered test, MLB 2024–26
@@ -166,7 +166,7 @@ The sequence data (`data/seq/`) comes from `bb pull-league` and `bb seq` for eac
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Pitch familiarity](2026-league-pitch-familiarity.md) &nbsp;|&nbsp; [Exposure-aware hook →](2026-exposure-aware-hook.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Pitch familiarity](2026-league-pitch-familiarity.md) &nbsp;|&nbsp; [Pitch tunneling →](2026-pitch-tunneling.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *Do hitters adapt to pitch shapes they've seen from other pitchers? A pre-registered test, MLB 2024–26*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-shape-exposure.md</sub>
 <!-- /portfolio:footer -->

@@ -13,6 +13,7 @@
   uv run bb front-office                    front-office ties vs trade partners (Baseball-Reference pages, career histories)
   uv run bb delivery 2026 670970            delivery and release profile from tracking data (scouting-report support)
   uv run bb shape-exposure build            shape exposure study: build | fit-dev | fit-2026 | followup | figure
+  uv run bb tunneling build 2024 2025       pitch tunneling study: build | fit-dev | fit-2026 | describe | save | figure
   uv run bb il-warning 2026                 velocity and stuff drops as an injured-list early warning (fit 2024-25, scored on 2026)
   uv run bb il-survival 2026                the same question as a discrete-time hazard, with a weekly alert view
   uv run bb grade velo 99.5 --hand L        20-80 velocity grade (vs 2026 starters, and the traditional anchors)
@@ -707,6 +708,27 @@ def cmd_shape_exposure(a: argparse.Namespace) -> None:
         print(S.figure())
 
 
+def cmd_tunneling(a: argparse.Namespace) -> None:
+    from baseball.edge import tunneling as T
+
+    if a.step == "build":
+        for season in a.seasons or T.DEV:
+            T.build(season)
+    elif a.step == "fit-dev":
+        T.run("dev")
+        T.run_forecast("dev")
+    elif a.step == "fit-2026":
+        T.run("2026")
+        T.run_forecast("2026")
+        T.run("pooled")
+    elif a.step == "describe":
+        T.describe()
+    elif a.step == "save":
+        T.save(a.pulled)
+    else:
+        print(T.figure())
+
+
 def cmd_grade(a: argparse.Namespace) -> None:
     from baseball.evaluation.grades import ofp_pitcher, parse_pitches, velo_grade
 
@@ -915,6 +937,12 @@ def main(argv: list[str] | None = None) -> None:
     se_ = sub.add_parser("shape-exposure", help="do hitters adapt to shapes they've seen from other pitchers? (plan: reports/2026-shape-exposure-plan.md)")
     se_.add_argument("step", choices=["build", "fit-dev", "fit-2026", "followup", "figure"])
     se_.set_defaults(func=cmd_shape_exposure)
+
+    tn = sub.add_parser("tunneling", help="does a pitch do better on the previous pitch's path? (plan: reports/2026-pitch-tunneling-plan.md)")
+    tn.add_argument("step", choices=["build", "fit-dev", "fit-2026", "describe", "save", "figure"])
+    tn.add_argument("seasons", nargs="*", type=int, help="build: seasons to build (default 2024 2025)")
+    tn.add_argument("--pulled", default="", help="save: the date the Statcast files were pulled")
+    tn.set_defaults(func=cmd_tunneling)
 
     gt_ = sub.add_parser("gm-tree", help="the GM tree: who trained today's heads, which clubs they came from, the path to the chair")
     gt_.add_argument("--top", type=int, default=10)
