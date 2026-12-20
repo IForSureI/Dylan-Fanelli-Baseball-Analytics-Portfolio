@@ -363,10 +363,11 @@ TESTS = {
 
 
 def run(which: str, log=print) -> pd.DataFrame:
-    """which = 'dev' (2024-25) or '2026'. The inches-per-SD scale always comes from the development seasons."""
+    """which = 'dev' (2024-25), '2026' (the test) or 'pooled' (2024-26, description only). The inches-per-SD scale
+    always comes from the development seasons."""
     dev = load_pairs(DEV)
     sc = scales(dev)
-    p = dev if which == "dev" else load_pairs([TEST])
+    p = dev if which == "dev" else load_pairs([TEST]) if which == "2026" else load_pairs(SEASONS)
     rows = []
     for name, (outcome, sample, terms, extra, contrast) in TESTS.items():
         d = frame(p, outcome, sample)
@@ -426,18 +427,18 @@ def forecast(train: pd.DataFrame, test: pd.DataFrame, n_boot: int = 1000, seed: 
     counts = np.bincount(inv).astype(float)
     rng = np.random.default_rng(seed)
     draws = rng.integers(0, len(groups), size=(n_boot, len(groups)))
-    rows = [dict(model="league whiff rate", log_loss=float(const.mean()), gain_vs_base=np.nan, lo=np.nan, hi=np.nan)]
+    rows = [dict(model="league whiff rate", log_loss=float(const.mean()), loss_change=np.nan, lo=np.nan, hi=np.nan)]
     base_sum = np.bincount(inv, weights=loss["base"])
     for name in FEATURE_SETS:
         s = np.bincount(inv, weights=loss[name])
         diff = (s - base_sum)
         boot = diff[draws].sum(1) / counts[draws].sum(1)
-        rows.append(dict(model=name, log_loss=float(loss[name].mean()), gain_vs_base=float(diff.sum() / counts.sum()),
+        rows.append(dict(model=name, log_loss=float(loss[name].mean()), loss_change=float(diff.sum() / counts.sum()),
                          lo=float(np.quantile(boot, 0.025)), hi=float(np.quantile(boot, 0.975))))
     # the comparison that matters: real path against placebo path
     diff = np.bincount(inv, weights=loss["real path"]) - np.bincount(inv, weights=loss["placebo path"])
     boot = diff[draws].sum(1) / counts[draws].sum(1)
-    rows.append(dict(model="real path minus placebo path", log_loss=np.nan, gain_vs_base=float(diff.sum() / counts.sum()),
+    rows.append(dict(model="real path minus placebo path", log_loss=np.nan, loss_change=float(diff.sum() / counts.sum()),
                      lo=float(np.quantile(boot, 0.025)), hi=float(np.quantile(boot, 0.975))))
     out = pd.DataFrame(rows)
     out["n_train"], out["n_test"], out["test_pitchers"] = len(tr), len(te), len(groups)
@@ -523,3 +524,43 @@ def between(t: pd.DataFrame, min_swings: int = 50) -> pd.DataFrame:
             rows.append(dict(model=name, term=x.replace("_in_w", ""), coef_per_in=b, se=s, lo=b - 1.96 * s, hi=b + 1.96 * s,
                              p=2 * norm.sf(abs(b / s)), rows=len(d), pitchers=d["pitcher"].nunique(), swings=int(w.sum())))
     return pd.DataFrame(rows)
+
+
+def describe(log=print) -> dict:
+    """The parts the plan lists as described, not tested, on all three seasons."""
+    p = load_pairs(SEASONS)
+    t = pitcher_pairs(p)
+    out = {"pair_table": pair_table(p).round(3).to_dict("records"),
+           "repeatability": repeatability(t),
+           "between": between(t).round(4).to_dict("records")}
+    last = t[(t["season"] == TEST) & (t["pairs"] >= 150)].copy()
+    last["pair"] = last["prev_type"] + " > " + last["pitch_type"]
+    last["whiff_pct"] = 100 * last["whiffs"] / last["swings"]
+    last["x_whiff_pct"] = 100 * last["x_whiffs"] / last["swings"]
+    cols = ["player_name", "pair", "pairs", "tunnel_in", "plate_in", "release_in", "swings", "whiff_pct", "x_whiff_pct"]
+    out["tightest_2026"] = last.sort_values("tunnel_in").head(10)[cols].round(2).to_dict("records")
+    out["widest_2026"] = last.sort_values("tunnel_in").tail(5)[cols].round(2).to_dict("records")
+    out["pitcher_pairs_2026"] = int(len(last))
+    d = frame(load_pairs(DEV), "whiff")
+    out["stuff_sd_whiff_points"] = float(100 * d["x_whiff"].std())
+    (OUT / "describe.json").write_text(json.dumps(out, indent=1))
+    log(json.dumps({k: out[k] for k in ("repeatability", "between")}, indent=1))
+    return out
+
+
+def save(pulled: str) -> dict:
+    """Everything the report quotes, in one file under reports/outputs/."""
+    def table(name):
+        f = OUT / name
+        return json.loads(pd.read_csv(f).round(5).to_json(orient="records")) if f.exists() else None
+
+    out = {"study": "pitch tunneling", "source": "Baseball Savant Statcast search, regular seasons 2024-26", "pulled": pulled,
+           "commit_s": COMMIT, "commit_sensitivity_s": list(COMMIT_SENS),
+           "build": {str(s): json.loads((OUT / f"build_{s}.json").read_text()) for s in SEASONS if (OUT / f"build_{s}.json").exists()},
+           "scales_in_per_sd": json.loads((OUT / "scales.json").read_text()),
+           "dev": table("results_dev.csv"), "test_2026": table("results_2026.csv"), "pooled": table("results_pooled.csv"),
+           "forecast_dev": table("forecast_dev.csv"), "forecast_2026": table("forecast_2026.csv")}
+    if (OUT / "describe.json").exists():
+        out["describe"] = json.loads((OUT / "describe.json").read_text())
+    SAVED.write_text(json.dumps(out, indent=1) + "\n")
+    return out

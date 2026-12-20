@@ -66,3 +66,9 @@
 - Every test above with its interval, development seasons next to 2026.
 - The share of the variation in tunnel separation that is left once the controls are in, so the reader can see how much the test had to work with.
 - Any departure from this plan, with the reason and the date.
+
+## Amendments after the development run, before 2026 was built (2026-12-19)
+I made these after seeing the 2024–25 results (saved in [`outputs/pitch-tunneling-2026.json`](outputs/pitch-tunneling-2026.json), section `dev`) and before the 2026 pairs existed. Each one makes the rule harder to pass or adds description; none changes a definition or the model.
+- **The forecast leg also has to beat the base model.** On development (fit 2024, scored on 2025) every added feature set made the forecast slightly worse than the base, and the real path was only less bad than the placebo path. Beating the placebo is not enough: "tunneling adds something" now also needs the real path's log loss below the base model's, interval below zero.
+- **H4 is read as the plan's known weakness said.** The lead partner's coefficient on development was −2.44 points per SD (−2.72 to −2.15), far from zero: where the next pitch goes depends on what just happened. H1 is read only through H3 and the forecast test, on 2026 as well.
+- **A pooled 2024–26 estimate is reported next to 2026,** as description. One season has about half the development sample, so 2026 alone has roughly even odds of detecting an effect the size of the development H1 estimate. The decision rule still uses 2026 alone.
