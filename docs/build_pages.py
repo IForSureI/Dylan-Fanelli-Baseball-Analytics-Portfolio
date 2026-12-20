@@ -62,6 +62,11 @@ PAGES = [
          question="Do hitters adapt to pitch shapes they have seen from other pitchers?",
          answer="The planned test can't say: the raw association replicated, then failed its own placebo. An exploratory follow-up finds a small recent effect, at most about 2 runs a club-season.",
          club="Shows how the department should handle a tempting result: write the test down first, run the placebo, and report what survives."),
+    dict(slug="2026-pitch-tunneling", short="Pitch tunneling", dept="Player development and R&D",
+         status="new", tags=["pre-registered", "placebo test", "out-of-sample"],
+         question="Does a pitch do better when it shares a path with the previous pitch until the hitter commits, beyond its own stuff and location?",
+         answer="Not by the rule I set before fitting. With the plan committed first and 2026 held out, one SD (5.5 in.) more separation from the previous pitch at the commit point goes with 0.33 fewer whiff points on the next, different pitch (95% interval -0.55 to -0.11), but the gap over a placebo pitch the hitter never saw is not detected (-0.23, -0.53 to +0.07, p = 0.14) and the path makes a whiff forecast slightly worse. Pooled over 2024-26 the gap is borderline (-0.17, -0.35 to +0.00), near a fiftieth of one SD of stuff if it is real. On chases and run value the placebo matches the real pitch almost exactly, so a tunnel score without a placebo describes where the pitch was thrown. Statcast moved its plate crossing 8.5 in. deeper in 2026, which the release-point check caught.",
+         club="Don't redesign a pitch to tunnel, move the second one when doubling up, and ask any tunnel metric for its placebo before paying for it."),
     dict(slug="2026-exposure-aware-hook", short="Exposure-aware hook", dept="Manager and in-game strategy",
          status="reviewed", tags=["out-of-sample", "calibration", "decision rule"],
          question="Should what a hitter has seen change when the starter comes out?",
@@ -196,6 +201,7 @@ SUPPORT = {  # supporting pages: navigation back to their parent only
     "2026-shape-exposure-followup-plan": "2026-shape-exposure",
     "2026-shape-exposure-dev-results": "2026-shape-exposure",
     "2026-shape-exposure-2026-results": "2026-shape-exposure",
+    "2026-pitch-tunneling-plan": "2026-pitch-tunneling",
 }
 
 # The at-a-glance panel: one headline number per study, with the study's own figure behind it.
