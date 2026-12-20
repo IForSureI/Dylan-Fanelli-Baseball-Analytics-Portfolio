@@ -1,0 +1,525 @@
+"""Pitch tunneling: does a pitch do better when its path matches the previous pitch's path until the hitter commits?
+
+The plan was written into reports/2026-pitch-tunneling.md and committed before any 2026 outcome was fit.
+
+  uv run bb tunneling build 2024 2025     # pairs for the development seasons -> data/edge/tunneling/pairs_<season>.parquet
+  uv run bb tunneling fit-dev             # development fit, 2024-25
+  uv run bb tunneling build 2026          # pairs for the test season (after the development run is committed)
+  uv run bb tunneling fit-2026            # the test, run once
+  uv run bb tunneling describe            # pair table, pitcher table, repeatability, between-pitcher fit
+  uv run bb tunneling figure
+
+Definitions:
+- Flight: Statcast's nine-parameter fit (position, velocity and acceleration at y = 50 ft, constant acceleration),
+  anchored at the measured plate crossing (plate_x, plate_z at the front of the plate, y = 17/12 ft).
+- Commit point: where the ball is 0.167 s before it reaches the front of the plate (0.150 and 0.175 s as sensitivity).
+- Pair: two pitches in a row in one plate appearance from one pitcher. The second pitch is the target.
+- Tunnel separation: distance in inches, in the plane facing the hitter (x and z), between the two pitches at their
+  own commit points. Plate separation and release separation are the same distance at the plate and at release.
+- Placebo partner: for each target, a pitch from the same pitcher, season, pitch type and batter side as the real
+  previous pitch, drawn from a different plate appearance. The hitter never saw it before this pitch.
+- Lead partner: the next pitch of the same plate appearance. The hitter had not seen it yet.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from baseball.edge.familiarity import GROUP
+from baseball.edge.shape_exposure import SWINGS, WHIFFS
+from baseball.stats import absorb
+
+SEASONS = (2024, 2025, 2026)
+DEV = (2024, 2025)
+TEST = 2026
+OUT = Path(__file__).resolve().parents[2] / "data" / "edge" / "tunneling"
+SAVED = Path(__file__).resolve().parents[2] / "reports" / "outputs" / "pitch-tunneling-2026.json"
+
+Y50 = 50.0               # Statcast reports velocity and acceleration at y = 50 ft
+Y_PLATE = 17.0 / 12.0    # front of home plate, where plate_x and plate_z are measured
+COMMIT = 0.167           # seconds before the plate
+COMMIT_SENS = (0.150, 0.175)
+
+RAW_COLUMNS = [
+    "game_pk", "game_date", "game_year", "game_type", "at_bat_number", "pitch_number", "pitcher", "batter", "player_name",
+    "p_throws", "stand", "pitch_type", "description", "type", "zone", "balls", "strikes", "delta_run_exp",
+    "release_speed", "release_spin_rate", "release_extension", "release_pos_x", "release_pos_y", "release_pos_z", "arm_angle",
+    "pfx_x", "pfx_z", "plate_x", "plate_z", "sz_top", "sz_bot", "vx0", "vy0", "vz0", "ax", "ay", "az",
+]
+TRAJ = ["vx0", "vy0", "vz0", "ax", "ay", "az", "plate_x", "plate_z", "release_pos_x", "release_pos_y", "release_pos_z"]
+NOT_A_PITCH = {"pitchout", "intent_ball", "swinging_pitchout", "foul_pitchout", "automatic_ball", "automatic_strike"}
+BUNTS = {"foul_bunt", "missed_bunt", "bunt_foul_tip"}
+
+FE = ["pairkey", "bkey", "count", "fzone"]
+CONTROLS = ["px", "pz", "px2", "pz2", "pxz", "velo", "ivb", "hb_arm", "spin", "stuff", "dvelo", "prev_swing", "prev_whiff",
+            "prev_called", "pitch_number"]
+PREV_LOC = ["ppx", "ppz", "ppx2", "ppz2", "ppxz"]
+
+
+# ---------------------------------------------------------------- flight
+
+def plate_time(vy0, ay, y_from: float = Y50, y_to: float = Y_PLATE):
+    """Seconds from y_from to y_to on y(t) = y_from + vy0 t + ay t^2 / 2 (vy0 is negative: toward the plate)."""
+    vy0, ay = np.asarray(vy0, float), np.asarray(ay, float)
+    disc = vy0**2 - 2.0 * ay * (y_from - y_to)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        t = (-vy0 - np.sqrt(disc)) / ay
+        straight = -(y_from - y_to) / vy0
+    return np.where(np.abs(ay) < 1e-9, straight, t)
+
+
+def position(d: pd.DataFrame, before_plate) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(x, y, z) in feet `before_plate` seconds before each pitch reaches the front of the plate.
+
+    The fit is anchored at the measured plate crossing, so position(d, 0) returns plate_x and plate_z exactly."""
+    tp = plate_time(d["vy0"], d["ay"])
+    s = np.asarray(before_plate, float)
+    u = tp - s                                                    # time since y = 50
+    x = d["plate_x"].to_numpy(float) + d["vx0"].to_numpy(float) * (u - tp) + 0.5 * d["ax"].to_numpy(float) * (u**2 - tp**2)
+    z = d["plate_z"].to_numpy(float) + d["vz0"].to_numpy(float) * (u - tp) + 0.5 * d["az"].to_numpy(float) * (u**2 - tp**2)
+    y = Y50 + d["vy0"].to_numpy(float) * u + 0.5 * d["ay"].to_numpy(float) * u**2
+    return x, y, z
+
+
+def add_flight(d: pd.DataFrame) -> pd.DataFrame:
+    """Plate time, flight time from release, the commit-point position for each commit time, and how far the
+    fit lands from the measured release point (a check on the reconstruction)."""
+    d = d.copy()
+    tp = plate_time(d["vy0"], d["ay"])
+    t_rel = plate_time(d["vy0"], d["ay"], Y50, d["release_pos_y"].to_numpy(float))    # negative: release is behind y = 50
+    d["t_plate"] = tp
+    d["flight"] = tp - t_rel
+    for c in (COMMIT, *COMMIT_SENS):
+        x, y, z = position(d, c)
+        tag = f"{int(round(c * 1000))}"
+        d[f"cx_{tag}"], d[f"cz_{tag}"] = x, z
+        if c == COMMIT:
+            d["cy"] = y
+    rx, _, rz = position(d, d["flight"].to_numpy(float))
+    d["release_miss_in"] = 12.0 * np.hypot(rx - d["release_pos_x"], rz - d["release_pos_z"])
+    return d
+
+
+# ---------------------------------------------------------------- data
+
+def load(season: int) -> pd.DataFrame:
+    """Regular-season pitches with a complete trajectory fit, in game order."""
+    from baseball.ingest.league import load_season
+
+    d = load_season(season, RAW_COLUMNS)
+    d = d[d["game_type"].eq("R")].drop_duplicates(["game_pk", "at_bat_number", "pitch_number"])
+    d = d[~d["description"].isin(NOT_A_PITCH) & d["pitch_type"].notna() & ~d["pitch_type"].isin(["PO", "IN", "EP", "FA"])]
+    d = d[d[TRAJ].notna().all(axis=1)].copy()
+    d["season"] = int(season)
+    d["family"] = d["pitch_type"].map(GROUP)
+    d = d[d["family"].notna()]
+    return d.sort_values(["game_pk", "at_bat_number", "pitch_number"]).reset_index(drop=True)
+
+
+def stuff_scores(d: pd.DataFrame, n_splits: int = 5, seed: int = 11) -> pd.Series:
+    """Expected whiff probability for every pitch from the repo's stuff model (physics only), cross-fitted so no
+    pitcher is scored by a model that saw his own pitches. Fit on swings, scored on every pitch."""
+    from baseball.edge.stuff import FEATURES, _model, features
+
+    f = features(d)
+    pitchers = np.sort(f["pitcher"].unique())
+    fold = pd.Series(np.random.default_rng(seed).permutation(len(pitchers)) % n_splits, index=pitchers)
+    fid = f["pitcher"].map(fold).to_numpy()
+    swing = f["description"].isin(SWINGS).to_numpy()
+    y = f["description"].isin(WHIFFS).to_numpy().astype(int)
+    X = f[FEATURES].to_numpy()
+    out = np.full(len(f), np.nan)
+    for k in range(n_splits):
+        train = (fid != k) & swing
+        m = _model(seed)
+        m.fit(X[train], y[train])
+        out[fid == k] = m.predict_proba(X[fid == k])[:, 1]
+    return pd.Series(out, index=f.index).reindex(d.index)
+
+
+def placebo_index(d: pd.DataFrame, target: np.ndarray, prev: np.ndarray, seed: int = 7, tries: int = 6) -> np.ndarray:
+    """For each target row, the row of a pitch from the same pitcher, season, pitch type and batter side as the real
+    previous pitch, from a different plate appearance (-1 when there is none)."""
+    rng = np.random.default_rng(seed)
+    key = d.groupby(["pitcher", "season", "pitch_type", "stand"], sort=False).ngroup().to_numpy()
+    pa = (d["game_pk"].to_numpy(np.int64) * 1000 + d["at_bat_number"].to_numpy(np.int64))
+    order = rng.permutation(len(d))
+    order = order[np.argsort(key[order], kind="stable")]             # shuffled inside each group
+    size = np.bincount(key)
+    start = np.concatenate([[0], np.cumsum(size)[:-1]])
+    k = key[prev]
+    r = np.floor(rng.random(len(target)) * size[k]).astype(np.int64)
+    cand = order[start[k] + r]
+    bad = pa[cand] == pa[target]
+    for _ in range(tries):
+        if not bad.any():
+            break
+        r[bad] = (r[bad] + 1) % size[k[bad]]
+        cand[bad] = order[start[k[bad]] + r[bad]]
+        bad = pa[cand] == pa[target]
+    cand[bad] = -1
+    return cand
+
+
+def _sep(d: pd.DataFrame, a: np.ndarray, b: np.ndarray, xc: str, zc: str) -> np.ndarray:
+    """Distance in inches between rows a and b in columns (xc, zc); NaN where b is -1."""
+    x, z = d[xc].to_numpy(float), d[zc].to_numpy(float)
+    out = 12.0 * np.hypot(x[a] - x[b], z[a] - z[b])
+    out[b < 0] = np.nan
+    return out
+
+
+def pairs(d: pd.DataFrame, seed: int = 7) -> pd.DataFrame:
+    """One row per target pitch that has a previous pitch in the same plate appearance from the same pitcher,
+    with the real, placebo and lead separations. `d` is one season from `load`, with flight columns."""
+    n = len(d)
+    i = np.arange(1, n)
+    g, ab, pn, pit = (d[c].to_numpy() for c in ("game_pk", "at_bat_number", "pitch_number", "pitcher"))
+    ok = (g[i] == g[i - 1]) & (ab[i] == ab[i - 1]) & (pit[i] == pit[i - 1]) & (pn[i] == pn[i - 1] + 1)
+    target, prev = i[ok], i[ok] - 1
+    nxt = np.full(n, -1)
+    nxt[prev] = target                                               # the row after each row, when it is a valid pair
+    lead = nxt[target]
+    plc = placebo_index(d, target, prev, seed)
+
+    tag = f"{int(round(COMMIT * 1000))}"
+    p = d.iloc[target].copy()
+    p["prev_type"] = d["pitch_type"].to_numpy()[prev]
+    p["prev_family"] = d["family"].to_numpy()[prev]
+    pdesc = d["description"].to_numpy()[prev]
+    p["prev_swing"] = np.isin(pdesc, list(SWINGS | BUNTS)).astype(float)
+    p["prev_whiff"] = np.isin(pdesc, list(WHIFFS)).astype(float)
+    p["prev_called"] = (pdesc == "called_strike").astype(float)
+    for name, other in (("", prev), ("placebo_", plc), ("lead_", lead)):
+        p[f"{name}tunnel"] = _sep(d, target, other, f"cx_{tag}", f"cz_{tag}")
+        p[f"{name}plate_sep"] = _sep(d, target, other, "plate_x", "plate_z")
+        p[f"{name}rel_sep"] = _sep(d, target, other, "release_pos_x", "release_pos_z")
+        v = d["release_speed"].to_numpy(float)
+        dv = v[target] - v[other]
+        dv[other < 0] = np.nan
+        p[f"{name}dvelo"] = dv
+    for c in COMMIT_SENS:
+        t = f"{int(round(c * 1000))}"
+        p[f"tunnel_{t}"] = _sep(d, target, prev, f"cx_{t}", f"cz_{t}")
+    side = np.where(d["stand"].eq("L"), -1.0, 1.0)
+    h = (d["sz_top"] - d["sz_bot"]).where(lambda s: s > 0.5).to_numpy(float)
+    px = d["plate_x"].to_numpy(float) * side
+    pz = (d["plate_z"].to_numpy(float) - (d["sz_top"].to_numpy(float) + d["sz_bot"].to_numpy(float)) / 2) / h
+    p["px"], p["pz"], p["ppx"], p["ppz"] = px[target], pz[target], px[prev], pz[prev]
+    p["lead_type"] = np.where(lead >= 0, d["pitch_type"].to_numpy()[np.maximum(lead, 0)], None)
+    return p.reset_index(drop=True)
+
+
+def build(season: int, log=print) -> pd.DataFrame:
+    d = add_flight(load(season))
+    d["x_whiff"] = stuff_scores(d)
+    p = pairs(d)
+    OUT.mkdir(parents=True, exist_ok=True)
+    p.to_parquet(OUT / f"pairs_{season}.parquet", index=False)
+    meta = {"season": int(season), "pitches": int(len(d)), "pairs": int(len(p)),
+            "release_miss_median_in": float(d["release_miss_in"].median()),
+            "release_miss_p95_in": float(d["release_miss_in"].quantile(0.95)),
+            "flight_median_s": float(d["flight"].median()),
+            "commit_distance_ft_median": float((d["cy"] - Y_PLATE).median()),
+            "commit_distance_ft_p05_p95": [float((d["cy"] - Y_PLATE).quantile(q)) for q in (0.05, 0.95)]}
+    (OUT / f"build_{season}.json").write_text(json.dumps(meta, indent=1))
+    log(json.dumps(meta))
+    return p
+
+
+def load_pairs(seasons) -> pd.DataFrame:
+    return pd.concat([pd.read_parquet(OUT / f"pairs_{s}.parquet") for s in seasons], ignore_index=True)
+
+
+# ---------------------------------------------------------------- the model
+
+def frame(p: pd.DataFrame, outcome: str, sample: str = "different") -> pd.DataFrame:
+    """Rows and y for one outcome. sample: 'different' (the two pitches are different pitch types, the planned
+    sample), 'same', or 'all'.
+
+    whiff: swings, y = 100 if a miss.  chase: pitches outside the zone, y = 100 if he swung.
+    take: pitches inside the zone, y = 100 if he took it for a called strike.  rv: every pitch, runs per 100 for the pitcher."""
+    d = p[~p["description"].isin(BUNTS)]
+    if sample == "different":
+        d = d[d["pitch_type"] != d["prev_type"]]
+    elif sample == "same":
+        d = d[d["pitch_type"] == d["prev_type"]]
+    swing = d["description"].isin(SWINGS)
+    if outcome == "whiff":
+        d = d[swing].copy()
+        d["y"] = 100.0 * d["description"].isin(WHIFFS)
+    elif outcome == "chase":
+        keep = d["zone"] > 9
+        d = d[keep].copy()
+        d["y"] = 100.0 * swing[keep]
+    elif outcome == "take":
+        d = d[d["zone"] <= 9].copy()
+        d["y"] = 100.0 * d["description"].eq("called_strike")
+    elif outcome == "rv":
+        d = d[d["delta_run_exp"].notna()].copy()
+        d["y"] = -100.0 * d["delta_run_exp"]
+    else:
+        raise ValueError(outcome)
+    arm = np.where(d["p_throws"].eq("R"), -1.0, 1.0)
+    d["px2"], d["pz2"], d["pxz"] = d["px"]**2, d["pz"]**2, d["px"] * d["pz"]
+    d["ppx2"], d["ppz2"], d["ppxz"] = d["ppx"]**2, d["ppz"]**2, d["ppx"] * d["ppz"]
+    d["velo"], d["ivb"], d["hb_arm"] = d["release_speed"], d["pfx_z"] * 12, d["pfx_x"] * 12 * arm
+    d["spin"] = d["release_spin_rate"] / 1000
+    xw = d["x_whiff"].clip(1e-4, 1 - 1e-4)
+    d["stuff"] = np.log(xw / (1 - xw))
+    ss = d["season"].astype(int).astype(str)
+    d["pairkey"] = d["pitcher"].astype(int).astype(str) + "|" + d["prev_type"] + ">" + d["pitch_type"] + "|" + ss
+    d["bkey"] = d["batter"].astype(int).astype(str) + "|" + ss + "|" + d["family"]
+    d["count"] = d["balls"].astype(int).astype(str) + "-" + d["strikes"].astype(int).astype(str)
+    d["fzone"] = d["family"] + "|" + d["zone"].astype(int).astype(str)
+    return d
+
+
+def _clustered(y: np.ndarray, X: np.ndarray, clusters: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Least squares with the clustered covariance matrix (same small-sample factor as baseball.stats.clustered_wls)."""
+    bread = np.linalg.pinv(X.T @ X)
+    beta = bread @ (X.T @ y)
+    e = y - X @ beta
+    groups, inv = np.unique(clusters, return_inverse=True)
+    S = np.zeros((len(groups), X.shape[1]))
+    np.add.at(S, inv, X * e[:, None])
+    n, k, G = len(y), X.shape[1], len(groups)
+    adj = (G / max(G - 1, 1)) * ((n - 1) / max(n - k, 1))
+    return beta, adj * bread @ (S.T @ S) @ bread
+
+
+def fit(d: pd.DataFrame, terms: list[str], controls: list[str] | None = None, fe: list[str] | None = None,
+        contrast: tuple[str, str] | None = None, scale: dict | None = None) -> pd.DataFrame:
+    """y on the separation terms and controls, fixed effects absorbed, standard errors clustered by pitcher.
+
+    scale: {term: inches per unit}; a coefficient is reported per that many inches (default 1).
+    contrast: (a, b) adds a row for coef(a) - coef(b) with its own standard error.
+    Also reports, per term, the share of its variance left after the fixed effects and controls."""
+    from scipy.stats import norm
+
+    controls = CONTROLS if controls is None else controls
+    fe = FE if fe is None else fe
+    d = d.dropna(subset=["y", *terms, *controls])
+    for k in ("pairkey", "bkey"):
+        if k in fe:
+            d = d[d.groupby(k)[k].transform("size") > 1]
+    r = absorb(d, ["y", *terms, *controls], fe)
+    cols = [c for c in [*terms, *controls] if r[c].abs().max() > 1e-9]
+    X = r[cols].to_numpy()
+    beta, cov = _clustered(r["y"].to_numpy(), X, d["pitcher"].to_numpy())
+    rows = []
+    for t in terms:
+        j = cols.index(t)
+        s = (scale or {}).get(t, 1.0)
+        others = [c for c in cols if c != t]
+        resid = r[t].to_numpy() - r[others].to_numpy() @ np.linalg.lstsq(r[others].to_numpy(), r[t].to_numpy(), rcond=None)[0]
+        rows.append(dict(term=t, coef=beta[j] * s, se=np.sqrt(cov[j, j]) * s, per_in=s,
+                         var_left=float(resid.var() / d[t].var())))
+    if contrast:
+        a, b = cols.index(contrast[0]), cols.index(contrast[1])
+        sa, sb = (scale or {}).get(contrast[0], 1.0), (scale or {}).get(contrast[1], 1.0)
+        v = sa * sa * cov[a, a] + sb * sb * cov[b, b] - 2 * sa * sb * cov[a, b]
+        rows.append(dict(term=f"{contrast[0]} minus {contrast[1]}", coef=beta[a] * sa - beta[b] * sb, se=np.sqrt(v),
+                         per_in=np.nan, var_left=np.nan))
+    out = pd.DataFrame(rows)
+    out["lo"], out["hi"] = out["coef"] - 1.96 * out["se"], out["coef"] + 1.96 * out["se"]
+    out["p"] = 2 * norm.sf(np.abs(out["coef"] / out["se"]))
+    out["n"], out["pitchers"], out["y_mean"] = len(d), d["pitcher"].nunique(), d["y"].mean()
+    return out
+
+
+def scales(dev: pd.DataFrame) -> dict:
+    """One development-season SD of each separation, in inches, on swings at different-type pairs. Frozen for 2026."""
+    d = frame(dev, "whiff")
+    sd = {c: float(d[c].std()) for c in ("tunnel", "plate_sep", "rel_sep")}
+    out = dict(sd)
+    for c in ("tunnel_150", "tunnel_175", "placebo_tunnel", "lead_tunnel"):
+        out[c] = sd["tunnel"]
+    out["placebo_plate_sep"] = out["lead_plate_sep"] = sd["plate_sep"]
+    return out
+
+
+# name: (outcome, sample, terms, extra controls, contrast)
+TESTS = {
+    "H1 whiff, tunnel": ("whiff", "different", ["tunnel"], [], None),
+    "H1b whiff, tunnel and plate": ("whiff", "different", ["tunnel", "plate_sep"], [], None),
+    "H1c whiff, previous location held": ("whiff", "different", ["tunnel"], PREV_LOC, None),
+    "H2 whiff, commit 0.150 s": ("whiff", "different", ["tunnel_150"], [], None),
+    "H2 whiff, commit 0.175 s": ("whiff", "different", ["tunnel_175"], [], None),
+    "H3 whiff, real vs placebo partner": ("whiff", "different", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
+    "H4 whiff, real vs lead partner": ("whiff", "different", ["tunnel", "lead_tunnel"], [], ("tunnel", "lead_tunnel")),
+    "H5 chase, tunnel": ("chase", "different", ["tunnel"], [], None),
+    "H5 chase, real vs placebo partner": ("chase", "different", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
+    "H6 take in zone, tunnel": ("take", "different", ["tunnel"], [], None),
+    "H6 take in zone, real vs placebo partner": ("take", "different", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
+    "H7 run value, tunnel": ("rv", "different", ["tunnel"], [], None),
+    "H7 run value, real vs placebo partner": ("rv", "different", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
+    "S1 whiff, same pitch type twice": ("whiff", "same", ["tunnel"], [], None),
+    "S2 whiff, every pair": ("whiff", "all", ["tunnel", "placebo_tunnel"], [], ("tunnel", "placebo_tunnel")),
+}
+
+
+def run(which: str, log=print) -> pd.DataFrame:
+    """which = 'dev' (2024-25) or '2026'. The inches-per-SD scale always comes from the development seasons."""
+    dev = load_pairs(DEV)
+    sc = scales(dev)
+    p = dev if which == "dev" else load_pairs([TEST])
+    rows = []
+    for name, (outcome, sample, terms, extra, contrast) in TESTS.items():
+        d = frame(p, outcome, sample)
+        if "lead_tunnel" in terms:                       # a pitch that ended the plate appearance has no next pitch
+            d = d[d["strikes"] < 2]
+        res = fit(d, terms, CONTROLS + extra, contrast=contrast, scale=sc)
+        res.insert(0, "test", name)
+        res.insert(1, "outcome", outcome)
+        rows.append(res)
+        log(res.round(4).to_string(index=False))
+    out = pd.concat(rows, ignore_index=True)
+    out.to_csv(OUT / f"results_{which}.csv", index=False)
+    (OUT / "scales.json").write_text(json.dumps(sc, indent=1))
+    return out
+
+
+# ---------------------------------------------------------------- forecast test
+
+BASE_X = ["stuff", "px", "pz", "balls", "strikes", "same_hand", "velo", "ivb", "hb_arm", "fam_code", "prev_fam_code", "dvelo",
+          "prev_swing", "prev_whiff", "prev_called", "pitch_number"]
+FEATURE_SETS = {
+    "base": [],
+    "placebo path": ["placebo_tunnel", "placebo_plate_sep", "placebo_rel_sep"],
+    "real path": ["tunnel", "plate_sep", "rel_sep"],
+    "previous location": ["ppx", "ppz"],
+    "previous location and real path": ["ppx", "ppz", "tunnel", "plate_sep", "rel_sep"],
+}
+
+
+def forecast(train: pd.DataFrame, test: pd.DataFrame, n_boot: int = 1000, seed: int = 3) -> pd.DataFrame:
+    """Whiff on swings at different-type pairs: a gradient-boosted model on the pitch's own stuff, location, count and
+    pair, then the same model with path features added. Fit on `train`, scored on `test` by log loss; each added set is
+    compared with the base by resampling test pitchers."""
+    from sklearn.ensemble import HistGradientBoostingClassifier
+
+    fam = {f: i for i, f in enumerate(sorted(set(GROUP.values())))}
+
+    def prep(p):
+        d = frame(p, "whiff")
+        d["same_hand"] = d["p_throws"].eq(d["stand"]).astype(float)
+        d["fam_code"], d["prev_fam_code"] = d["family"].map(fam), d["prev_family"].map(fam)
+        d["hit"] = (d["y"] > 0).astype(int)
+        return d.dropna(subset=["stuff", "px", "pz", "tunnel", "placebo_tunnel"])
+
+    tr, te = prep(train), prep(test)
+    y = te["hit"].to_numpy()
+    loss = {}
+    for name, extra in FEATURE_SETS.items():
+        m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.06, max_leaf_nodes=31, min_samples_leaf=200,
+                                           l2_regularization=1.0, random_state=11)
+        m.fit(tr[BASE_X + extra].to_numpy(), tr["hit"].to_numpy())
+        q = np.clip(m.predict_proba(te[BASE_X + extra].to_numpy())[:, 1], 1e-6, 1 - 1e-6)
+        loss[name] = -(y * np.log(q) + (1 - y) * np.log(1 - q))
+    rate = y.mean()
+    const = -(y * np.log(rate) + (1 - y) * np.log(1 - rate))
+    groups, inv = np.unique(te["pitcher"].to_numpy(), return_inverse=True)
+    counts = np.bincount(inv).astype(float)
+    rng = np.random.default_rng(seed)
+    draws = rng.integers(0, len(groups), size=(n_boot, len(groups)))
+    rows = [dict(model="league whiff rate", log_loss=float(const.mean()), gain_vs_base=np.nan, lo=np.nan, hi=np.nan)]
+    base_sum = np.bincount(inv, weights=loss["base"])
+    for name in FEATURE_SETS:
+        s = np.bincount(inv, weights=loss[name])
+        diff = (s - base_sum)
+        boot = diff[draws].sum(1) / counts[draws].sum(1)
+        rows.append(dict(model=name, log_loss=float(loss[name].mean()), gain_vs_base=float(diff.sum() / counts.sum()),
+                         lo=float(np.quantile(boot, 0.025)), hi=float(np.quantile(boot, 0.975))))
+    # the comparison that matters: real path against placebo path
+    diff = np.bincount(inv, weights=loss["real path"]) - np.bincount(inv, weights=loss["placebo path"])
+    boot = diff[draws].sum(1) / counts[draws].sum(1)
+    rows.append(dict(model="real path minus placebo path", log_loss=np.nan, gain_vs_base=float(diff.sum() / counts.sum()),
+                     lo=float(np.quantile(boot, 0.025)), hi=float(np.quantile(boot, 0.975))))
+    out = pd.DataFrame(rows)
+    out["n_train"], out["n_test"], out["test_pitchers"] = len(tr), len(te), len(groups)
+    return out
+
+
+def run_forecast(which: str, log=print) -> pd.DataFrame:
+    """'dev': fit 2024, score 2025.  '2026': fit 2024-25, score 2026."""
+    if which == "dev":
+        out = forecast(load_pairs([2024]), load_pairs([2025]))
+    else:
+        out = forecast(load_pairs(DEV), load_pairs([TEST]))
+    out.to_csv(OUT / f"forecast_{which}.csv", index=False)
+    log(out.round(5).to_string(index=False))
+    return out
+
+
+# ---------------------------------------------------------------- description
+
+def pair_table(p: pd.DataFrame, top: int = 12) -> pd.DataFrame:
+    """League averages for the most common different-type pairs (previous pitch > this pitch)."""
+    d = p[p["pitch_type"] != p["prev_type"]].copy()
+    d["swing"] = d["description"].isin(SWINGS)
+    d["whiff"] = d["description"].isin(WHIFFS)
+    d["pair"] = d["prev_type"] + " > " + d["pitch_type"]
+    t = d.groupby("pair").agg(pairs=("tunnel", "size"), tunnel_in=("tunnel", "mean"), plate_in=("plate_sep", "mean"),
+                              release_in=("rel_sep", "mean"), swings=("swing", "sum"), whiffs=("whiff", "sum"))
+    t["ratio"] = t["plate_in"] / t["tunnel_in"]
+    t["whiff_pct"] = 100 * t["whiffs"] / t["swings"]
+    return t.sort_values("pairs", ascending=False).head(top).reset_index()
+
+
+def pitcher_pairs(p: pd.DataFrame, min_pairs: int = 100) -> pd.DataFrame:
+    """One row per pitcher x season x pair of different pitch types: average separations and whiffs against expected."""
+    d = p[(p["pitch_type"] != p["prev_type"]) & ~p["description"].isin(BUNTS)].copy()
+    d["swing"] = d["description"].isin(SWINGS).astype(float)
+    d["whiff"] = d["description"].isin(WHIFFS).astype(float)
+    d["xw"] = d["x_whiff"].where(d["swing"] > 0)
+    d["odd"] = (d["game_pk"] % 2).astype(bool)
+    d["t_odd"], d["t_even"] = d["tunnel"].where(d["odd"]), d["tunnel"].where(~d["odd"])
+    g = d.groupby(["pitcher", "player_name", "season", "prev_type", "pitch_type"])
+    t = g.agg(pairs=("tunnel", "size"), tunnel_in=("tunnel", "mean"), plate_in=("plate_sep", "mean"), release_in=("rel_sep", "mean"),
+              swings=("swing", "sum"), whiffs=("whiff", "sum"), x_whiffs=("xw", "sum"), t_odd=("t_odd", "mean"),
+              t_even=("t_even", "mean"), n_odd=("t_odd", "count"), n_even=("t_even", "count")).reset_index()
+    return t[t["pairs"] >= min_pairs].reset_index(drop=True)
+
+
+def repeatability(t: pd.DataFrame) -> dict:
+    """Split-half (odd and even games) correlation of a pitcher's average tunnel separation for a pair, raw and with the
+    league average for that pair taken out, stepped up to the full sample."""
+    from baseball.stats import spearman_brown
+
+    d = t[(t["n_odd"] >= 30) & (t["n_even"] >= 30)].copy()
+    pair = d["prev_type"] + ">" + d["pitch_type"]
+    r_raw = float(np.corrcoef(d["t_odd"], d["t_even"])[0, 1])
+    a, b = d["t_odd"] - d.groupby(pair)["t_odd"].transform("mean"), d["t_even"] - d.groupby(pair)["t_even"].transform("mean")
+    r_in = float(np.corrcoef(a, b)[0, 1])
+    return {"rows": int(len(d)), "pitchers": int(d["pitcher"].nunique()), "median_pairs": float(d["pairs"].median()),
+            "split_half_r": r_raw, "full_sample_r": float(spearman_brown(r_raw, 2)),
+            "split_half_r_within_pair": r_in, "full_sample_r_within_pair": float(spearman_brown(r_in, 2)),
+            "sd_within_pair_in": float((d["tunnel_in"] - d.groupby(pair)["tunnel_in"].transform("mean")).std())}
+
+
+def between(t: pd.DataFrame, min_swings: int = 50) -> pd.DataFrame:
+    """Across pitchers: whiff points above the stuff model's expectation for the second pitch of a pair, on the pair's
+    average tunnel and plate separation, with the league pair taken out. Weighted by swings, clustered by pitcher."""
+    from scipy.stats import norm
+
+    from baseball.stats import clustered_wls
+
+    d = t[t["swings"] >= min_swings].copy()
+    d["y"] = 100.0 * (d["whiffs"] - d["x_whiffs"]) / d["swings"]
+    d["pair"] = d["prev_type"] + ">" + d["pitch_type"] + "|" + d["season"].astype(str)
+    w = d["swings"].to_numpy(float)
+    cols = ["y", "tunnel_in", "plate_in", "release_in"]
+    for c in cols:                                                  # weighted demeaning within league pair x season
+        m = (d[c] * w).groupby(d["pair"]).transform("sum") / pd.Series(w, index=d.index).groupby(d["pair"]).transform("sum")
+        d[c + "_w"] = d[c] - m
+    rows = []
+    for name, xs in (("tunnel only", ["tunnel_in_w"]), ("tunnel, plate and release", ["tunnel_in_w", "plate_in_w", "release_in_w"])):
+        beta, se = clustered_wls(d["y_w"], d[xs].to_numpy(), w, d["pitcher"].to_numpy())
+        for x, b, s in zip(xs, beta, se):
+            rows.append(dict(model=name, term=x.replace("_in_w", ""), coef_per_in=b, se=s, lo=b - 1.96 * s, hi=b + 1.96 * s,
+                             p=2 * norm.sf(abs(b / s)), rows=len(d), pitchers=d["pitcher"].nunique(), swings=int(w.sum())))
+    return pd.DataFrame(rows)
