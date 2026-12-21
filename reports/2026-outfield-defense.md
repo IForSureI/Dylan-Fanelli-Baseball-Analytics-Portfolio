@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Stolen bases](2026-stolen-bases-pitch-timer.md) &nbsp;|&nbsp; [Roster and CBA engine →](2026-roster-cba-engine.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Stolen bases](2026-stolen-bases-pitch-timer.md) &nbsp;|&nbsp; [Triple-A translation →](2026-aaa-statcast-translation.md)</sub>
 <!-- /portfolio:header -->
 
 # What outfield defense repeats, and how it ages (MLB 2016–26)
@@ -200,7 +200,7 @@ uv run pytest -q tests/test_outfield_defense.py
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Stolen bases](2026-stolen-bases-pitch-timer.md) &nbsp;|&nbsp; [Roster and CBA engine →](2026-roster-cba-engine.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Stolen bases](2026-stolen-bases-pitch-timer.md) &nbsp;|&nbsp; [Triple-A translation →](2026-aaa-statcast-translation.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *What outfield defense repeats, and how it ages (MLB 2016–26)*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-outfield-defense.md</sub>
 <!-- /portfolio:footer -->
