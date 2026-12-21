@@ -1,5 +1,5 @@
 <!-- portfolio:header -->
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Outfield defense](2026-outfield-defense.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Triple-A translation](2026-aaa-statcast-translation.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
 <!-- /portfolio:header -->
 
 # The roster and CBA engine, and the Paul Skenes extension: a decision memo for the 2026-27 offseason
@@ -539,7 +539,7 @@ Everything above was written before the Dec. 1 deadline and is left as written. 
 
 <!-- portfolio:footer -->
 ---
-<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Outfield defense](2026-outfield-defense.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
+<sub>[← Portfolio](../README.md) &nbsp;|&nbsp; [← Triple-A translation](2026-aaa-statcast-translation.md) &nbsp;|&nbsp; [Trade network →](2026-trade-network-rivals.md)</sub>
 
 <sub>© 2026 Dylan Fanelli. All rights reserved. To cite: Fanelli, D. (2026). *The roster and CBA engine, and the Paul Skenes extension: a decision memo for the 2026-27 offseason*. Dylan Fanelli Baseball Analytics Portfolio. https://github.com/IForSureI/Dylan-Fanelli-Baseball-Analytics-Portfolio/blob/main/reports/2026-roster-cba-engine.md</sub>
 <!-- /portfolio:footer -->
