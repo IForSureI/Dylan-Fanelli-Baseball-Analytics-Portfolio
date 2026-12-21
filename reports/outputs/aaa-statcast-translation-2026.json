@@ -1,0 +1,6690 @@
+{
+ "seasons": [
+  2023,
+  2026
+ ],
+ "sample": {
+  "AAA_2023": {
+   "pitches": 691656,
+   "games": 2224
+  },
+  "AAA_2024": {
+   "pitches": 675342,
+   "games": 2232
+  },
+  "AAA_2025": {
+   "pitches": 671257,
+   "games": 2232
+  },
+  "AAA_2026": {
+   "pitches": 671556,
+   "games": 2223
+  },
+  "MLB_2023": {
+   "pitches": 720684,
+   "games": 2430
+  },
+  "MLB_2024": {
+   "pitches": 711899,
+   "games": 2429
+  },
+  "MLB_2025": {
+   "pitches": 712528,
+   "games": 2430
+  },
+  "MLB_2026": {
+   "pitches": 716792,
+   "games": 2429
+  }
+ },
+ "floors": {
+  "pa": {
+   "AAA": 100,
+   "MLB": 50
+  },
+  "metric_n": 20,
+  "physics_games": 3
+ },
+ "league_gap": {
+  "hardhit": {
+   "pcl": 0.3542,
+   "il": 0.36634
+  },
+  "chase": {
+   "pcl": 0.27692,
+   "il": 0.28623
+  },
+  "zcontact": {
+   "pcl": 0.85368,
+   "il": 0.83928
+  },
+  "whiff": {
+   "pcl": 0.2335,
+   "il": 0.2521
+  },
+  "csw": {
+   "pcl": 0.2616,
+   "il": 0.2714
+  },
+  "k": {
+   "pcl": 0.21571,
+   "il": 0.23055
+  },
+  "bb": {
+   "pcl": 0.11339,
+   "il": 0.11045
+  },
+  "woba": {
+   "pcl": 0.36442,
+   "il": 0.34822
+  },
+  "xwoba": {
+   "pcl": 0.31267,
+   "il": 0.30992
+  },
+  "ev": {
+   "pcl": 86.97285,
+   "il": 87.47266
+  },
+  "velo": {
+   "pcl": 92.90933,
+   "il": 93.0071
+  },
+  "ivb": {
+   "pcl": 13.94116,
+   "il": 15.52178
+  },
+  "ext": {
+   "pcl": 6.32965,
+   "il": 6.33082
+  }
+ },
+ "hitter": {
+  "constants": {
+   "AAA": {
+    "ev90": {
+     "M": 17.99422,
+     "talent_sd": 2.48393,
+     "player_seasons": 3035,
+     "half_r": 0.80072
+    },
+    "hardhit": {
+     "M": 41.12188,
+     "talent_sd": 0.07245,
+     "player_seasons": 3035,
+     "half_r": 0.63827
+    },
+    "chase": {
+     "M": 66.80373,
+     "talent_sd": 0.05434,
+     "player_seasons": 3356,
+     "half_r": 0.76429
+    },
+    "zcontact": {
+     "M": 67.0261,
+     "talent_sd": 0.04498,
+     "player_seasons": 3230,
+     "half_r": 0.65403
+    },
+    "whiff": {
+     "M": 61.71896,
+     "talent_sd": 0.05657,
+     "player_seasons": 3355,
+     "half_r": 0.7489
+    },
+    "k": {
+     "M": 57.2591,
+     "talent_sd": 0.05555,
+     "player_seasons": 3184,
+     "half_r": 0.65352
+    },
+    "bb": {
+     "M": 128.41899,
+     "talent_sd": 0.02749,
+     "player_seasons": 3184,
+     "half_r": 0.45682
+    },
+    "woba": {
+     "M": 386.03919,
+     "talent_sd": 0.02601,
+     "player_seasons": 3179,
+     "half_r": 0.21722
+    },
+    "xwoba": {
+     "M": 184.22233,
+     "talent_sd": 0.02559,
+     "player_seasons": 3179,
+     "half_r": 0.36759
+    }
+   },
+   "MLB": {
+    "ev90": {
+     "M": 15.97629,
+     "talent_sd": 2.70674,
+     "player_seasons": 2387,
+     "half_r": 0.86613
+    },
+    "hardhit": {
+     "M": 42.49837,
+     "talent_sd": 0.07446,
+     "player_seasons": 2387,
+     "half_r": 0.70883
+    },
+    "chase": {
+     "M": 59.87231,
+     "talent_sd": 0.0578,
+     "player_seasons": 2532,
+     "half_r": 0.8266
+    },
+    "zcontact": {
+     "M": 67.31437,
+     "talent_sd": 0.04604,
+     "player_seasons": 2493,
+     "half_r": 0.73551
+    },
+    "whiff": {
+     "M": 61.94019,
+     "talent_sd": 0.05791,
+     "player_seasons": 2535,
+     "half_r": 0.81159
+    },
+    "k": {
+     "M": 52.86243,
+     "talent_sd": 0.05897,
+     "player_seasons": 2472,
+     "half_r": 0.73688
+    },
+    "bb": {
+     "M": 115.38855,
+     "talent_sd": 0.02474,
+     "player_seasons": 2472,
+     "half_r": 0.56201
+    },
+    "woba": {
+     "M": 283.80494,
+     "talent_sd": 0.0292,
+     "player_seasons": 2472,
+     "half_r": 0.3408
+    },
+    "xwoba": {
+     "M": 126.71199,
+     "talent_sd": 0.03182,
+     "player_seasons": 2472,
+     "half_r": 0.53652
+    }
+   }
+  },
+  "constants_across_players": {
+   "AAA": {
+    "ev90": {
+     "M": 31.50868,
+     "talent_sd": 2.36571,
+     "player_seasons": 3093
+    },
+    "hardhit": {
+     "M": 56.59619,
+     "talent_sd": 0.06954,
+     "player_seasons": 3093
+    },
+    "chase": {
+     "M": 85.21281,
+     "talent_sd": 0.05337,
+     "player_seasons": 3442
+    },
+    "zcontact": {
+     "M": 92.4571,
+     "talent_sd": 0.04329,
+     "player_seasons": 3327
+    },
+    "whiff": {
+     "M": 83.36444,
+     "talent_sd": 0.05522,
+     "player_seasons": 3413
+    },
+    "k": {
+     "M": 80.78812,
+     "talent_sd": 0.05326,
+     "player_seasons": 3273
+    },
+    "bb": {
+     "M": 122.3436,
+     "talent_sd": 0.02772,
+     "player_seasons": 3273
+    },
+    "woba": {
+     "M": 578.22754,
+     "talent_sd": 0.02257,
+     "player_seasons": 3267
+    },
+    "xwoba": {
+     "M": 275.22246,
+     "talent_sd": 0.02306,
+     "player_seasons": 3267
+    }
+   },
+   "MLB": {
+    "ev90": {
+     "M": 29.01457,
+     "talent_sd": 2.60626,
+     "player_seasons": 2424
+    },
+    "hardhit": {
+     "M": 43.29654,
+     "talent_sd": 0.07431,
+     "player_seasons": 2424
+    },
+    "chase": {
+     "M": 87.2249,
+     "talent_sd": 0.05654,
+     "player_seasons": 2570
+    },
+    "zcontact": {
+     "M": 138.99975,
+     "talent_sd": 0.0427,
+     "player_seasons": 2534
+    },
+    "whiff": {
+     "M": 117.7114,
+     "talent_sd": 0.05538,
+     "player_seasons": 2570
+    },
+    "k": {
+     "M": 128.35265,
+     "talent_sd": 0.05341,
+     "player_seasons": 2502
+    },
+    "bb": {
+     "M": 116.65129,
+     "talent_sd": 0.02466,
+     "player_seasons": 2502
+    },
+    "woba": {
+     "M": 700.80586,
+     "talent_sd": 0.02223,
+     "player_seasons": 2502
+    },
+    "xwoba": {
+     "M": 240.08584,
+     "talent_sd": 0.02821,
+     "player_seasons": 2502
+    }
+   }
+  },
+  "level_means": {
+   "AAA": {
+    "2023": {
+     "ev90": 103.01888,
+     "hardhit": 0.36233,
+     "chase": 0.29292,
+     "zcontact": 0.84228,
+     "whiff": 0.25183,
+     "k": 0.22392,
+     "bb": 0.11866,
+     "woba": 0.36342,
+     "xwoba": 0.31835
+    },
+    "2024": {
+     "ev90": 102.67633,
+     "hardhit": 0.35381,
+     "chase": 0.2835,
+     "zcontact": 0.84014,
+     "whiff": 0.24785,
+     "k": 0.22888,
+     "bb": 0.10811,
+     "woba": 0.35223,
+     "xwoba": 0.3086
+    },
+    "2025": {
+     "ev90": 103.25414,
+     "hardhit": 0.37092,
+     "chase": 0.27986,
+     "zcontact": 0.84472,
+     "whiff": 0.24571,
+     "k": 0.22614,
+     "bb": 0.10816,
+     "woba": 0.34906,
+     "xwoba": 0.30644
+    },
+    "2026": {
+     "ev90": 102.93324,
+     "hardhit": 0.36147,
+     "chase": 0.27504,
+     "zcontact": 0.84966,
+     "whiff": 0.23755,
+     "k": 0.22286,
+     "bb": 0.11079,
+     "woba": 0.35018,
+     "xwoba": 0.3099
+    }
+   },
+   "MLB": {
+    "2023": {
+     "ev90": 104.27849,
+     "hardhit": 0.39521,
+     "chase": 0.28508,
+     "zcontact": 0.8431,
+     "whiff": 0.23699,
+     "k": 0.22711,
+     "bb": 0.08335,
+     "woba": 0.32911,
+     "xwoba": 0.32054
+    },
+    "2024": {
+     "ev90": 104.07707,
+     "hardhit": 0.39004,
+     "chase": 0.28395,
+     "zcontact": 0.84753,
+     "whiff": 0.23214,
+     "k": 0.22566,
+     "bb": 0.07904,
+     "woba": 0.31996,
+     "xwoba": 0.3159
+    },
+    "2025": {
+     "ev90": 104.55012,
+     "hardhit": 0.40995,
+     "chase": 0.28104,
+     "zcontact": 0.84855,
+     "whiff": 0.23153,
+     "k": 0.22265,
+     "bb": 0.08103,
+     "woba": 0.32217,
+     "xwoba": 0.31606
+    },
+    "2026": {
+     "ev90": 103.85372,
+     "hardhit": 0.38738,
+     "chase": 0.30279,
+     "zcontact": 0.86066,
+     "whiff": 0.22903,
+     "k": 0.22122,
+     "bb": 0.08589,
+     "woba": 0.32364,
+     "xwoba": 0.31462
+    }
+   }
+  },
+  "league_offset": {
+   "hardhit": {
+    "league_offset": 0.00549,
+    "movers": 279
+   },
+   "chase": {
+    "league_offset": -0.00575,
+    "movers": 410
+   },
+   "zcontact": {
+    "league_offset": 0.01496,
+    "movers": 351
+   },
+   "whiff": {
+    "league_offset": -0.02077,
+    "movers": 394
+   },
+   "csw": {
+    "league_offset": -0.01303,
+    "movers": 447
+   },
+   "k": {
+    "league_offset": -0.01962,
+    "movers": 313
+   },
+   "bb": {
+    "league_offset": 0.00149,
+    "movers": 313
+   },
+   "woba": {
+    "league_offset": 0.0215,
+    "movers": 312
+   },
+   "xwoba": {
+    "league_offset": 0.00922,
+    "movers": 312
+   },
+   "ev": {
+    "league_offset": -0.01504,
+    "movers": 279
+   },
+   "velo": {
+    "league_offset": 0.17311,
+    "movers": 523
+   },
+   "ivb": {
+    "league_offset": -1.2418,
+    "movers": 419
+   },
+   "ext": {
+    "league_offset": 0.01314,
+    "movers": 521
+   }
+  },
+  "parks": {
+   "woba": {
+    "low": {
+     "TOL": -0.027,
+     "NAS": -0.02489,
+     "NOR": -0.02245,
+     "IND": -0.02214
+    },
+    "high": {
+     "RNO": 0.04689,
+     "LV": 0.04077,
+     "ABQ": 0.03819,
+     "ELP": 0.03456
+    },
+    "sd": 0.02084
+   },
+   "xwoba": {
+    "low": {
+     "DUR": -0.02286,
+     "ROC": -0.00915,
+     "IND": -0.00904,
+     "JAX": -0.0089
+    },
+    "high": {
+     "RNO": 0.02356,
+     "ELP": 0.01448,
+     "OKC": 0.00941,
+     "ABQ": 0.00729
+    },
+    "sd": 0.00836
+   },
+   "ev": {
+    "low": {
+     "RR": -1.14758,
+     "DUR": -0.96222,
+     "SL": -0.62645,
+     "SYR": -0.48674
+    },
+    "high": {
+     "LOU": 0.86458,
+     "RNO": 0.82999,
+     "STP": 0.72259,
+     "ELP": 0.71938
+    },
+    "sd": 0.47749
+   },
+   "whiff": {
+    "low": {
+     "RNO": -0.03313,
+     "OKC": -0.02666,
+     "SL": -0.02036,
+     "ELP": -0.02021
+    },
+    "high": {
+     "DUR": 0.03963,
+     "TOL": 0.02409,
+     "IND": 0.02258,
+     "JAX": 0.0164
+    },
+    "sd": 0.01542
+   },
+   "k": {
+    "low": {
+     "RNO": -0.03641,
+     "SL": -0.02844,
+     "ELP": -0.0256,
+     "OKC": -0.02256
+    },
+    "high": {
+     "DUR": 0.03542,
+     "TOL": 0.02994,
+     "JAX": 0.02721,
+     "LHV": 0.01557
+    },
+    "sd": 0.01656
+   }
+  },
+  "pairs": {
+   "call_ups": 315,
+   "call_up_players": 284,
+   "all_same_season": 643,
+   "next_season": 513,
+   "called_with_triple_a_floor": 585,
+   "call_ups_by_season": {
+    "2023": 77,
+    "2024": 69,
+    "2025": 78,
+    "2026": 91
+   }
+  },
+  "translation": {
+   "ev90": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 151.85079,
+    "mean_n_mlb": 98.79683,
+    "by_season": {
+     "2023": {
+      "delta": -1.01304,
+      "se": 0.1991,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": -0.73553,
+      "se": 0.18285,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.90493,
+      "se": 0.21805,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -1.25751,
+      "se": 0.1476,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.81646,
+      "se": 0.13481,
+      "pairs": 116
+     },
+     "il": {
+      "delta": -1.1126,
+      "se": 0.12404,
+      "pairs": 199
+     }
+    },
+    "delta": -1.00527,
+    "delta_ci": [
+     -1.17306,
+     -0.80251
+    ],
+    "delta_regressed": -0.81551,
+    "delta_regressed_ci": [
+     -0.97335,
+     -0.62861
+    ],
+    "slope": 0.91933,
+    "slope_ci": [
+     0.83546,
+     1.00336
+    ],
+    "r": 0.78341,
+    "r_ci": [
+     0.72868,
+     0.82728
+    ],
+    "r_talent": 0.90713,
+    "r_talent_ci": [
+     0.84439,
+     0.95581
+    ],
+    "aaa_mean": 104.48702,
+    "mlb_mean": 103.48175
+   },
+   "hardhit": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 151.85079,
+    "mean_n_mlb": 98.79683,
+    "by_season": {
+     "2023": {
+      "delta": -0.04104,
+      "se": 0.00756,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": -0.02907,
+      "se": 0.00993,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.01933,
+      "se": 0.00899,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.04478,
+      "se": 0.00739,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.03316,
+      "se": 0.00634,
+      "pairs": 116
+     },
+     "il": {
+      "delta": -0.0353,
+      "se": 0.00555,
+      "pairs": 199
+     }
+    },
+    "delta": -0.03452,
+    "delta_ci": [
+     -0.04313,
+     -0.02597
+    ],
+    "delta_regressed": -0.02177,
+    "delta_regressed_ci": [
+     -0.02998,
+     -0.01382
+    ],
+    "slope": 0.85927,
+    "slope_ci": [
+     0.71975,
+     0.98954
+    ],
+    "r": 0.57495,
+    "r_ci": [
+     0.49627,
+     0.6454
+    ],
+    "r_talent": 0.7921,
+    "r_talent_ci": [
+     0.68651,
+     0.89062
+    ],
+    "aaa_mean": 0.41286,
+    "mlb_mean": 0.37834
+   },
+   "chase": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": true,
+    "mean_n_aaa": 493.60635,
+    "mean_n_mlb": 300.99048,
+    "by_season": {
+     "2023": {
+      "delta": -0.00154,
+      "se": 0.00522,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": 0.01451,
+      "se": 0.00478,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": 0.01285,
+      "se": 0.00476,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.04469,
+      "se": 0.00424,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.02249,
+      "se": 0.00404,
+      "pairs": 116
+     },
+     "il": {
+      "delta": 0.0174,
+      "se": 0.00337,
+      "pairs": 199
+     }
+    },
+    "delta": 0.01923,
+    "delta_ci": [
+     0.01449,
+     0.02408
+    ],
+    "delta_regressed": 0.01796,
+    "delta_regressed_ci": [
+     0.01347,
+     0.02294
+    ],
+    "slope": 0.9272,
+    "slope_ci": [
+     0.84182,
+     1.01801
+    ],
+    "r": 0.75311,
+    "r_ci": [
+     0.69805,
+     0.79932
+    ],
+    "r_talent": 0.89322,
+    "r_talent_ci": [
+     0.82994,
+     0.94786
+    ],
+    "aaa_mean": 0.27425,
+    "mlb_mean": 0.29347
+   },
+   "zcontact": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 271.75873,
+    "mean_n_mlb": 196.09206,
+    "by_season": {
+     "2023": {
+      "delta": -0.03348,
+      "se": 0.00561,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": -0.01767,
+      "se": 0.0051,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.02966,
+      "se": 0.0038,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.01663,
+      "se": 0.00419,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.0221,
+      "se": 0.0038,
+      "pairs": 116
+     },
+     "il": {
+      "delta": -0.02531,
+      "se": 0.00301,
+      "pairs": 199
+     }
+    },
+    "delta": -0.02415,
+    "delta_ci": [
+     -0.02936,
+     -0.01979
+    ],
+    "delta_regressed": -0.02194,
+    "delta_regressed_ci": [
+     -0.02678,
+     -0.0179
+    ],
+    "slope": 0.95648,
+    "slope_ci": [
+     0.8489,
+     1.06482
+    ],
+    "r": 0.68178,
+    "r_ci": [
+     0.61753,
+     0.73945
+    ],
+    "r_talent": 0.90202,
+    "r_talent_ci": [
+     0.81697,
+     0.97628
+    ],
+    "aaa_mean": 0.85394,
+    "mlb_mean": 0.82979
+   },
+   "whiff": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 410.25397,
+    "mean_n_mlb": 283.53016,
+    "by_season": {
+     "2023": {
+      "delta": 0.02534,
+      "se": 0.00555,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": 0.02169,
+      "se": 0.00554,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": 0.02635,
+      "se": 0.00438,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.02229,
+      "se": 0.00382,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.02414,
+      "se": 0.00394,
+      "pairs": 116
+     },
+     "il": {
+      "delta": 0.02376,
+      "se": 0.00299,
+      "pairs": 199
+     }
+    },
+    "delta": 0.02389,
+    "delta_ci": [
+     0.01931,
+     0.02873
+    ],
+    "delta_regressed": 0.02203,
+    "delta_regressed_ci": [
+     0.01742,
+     0.02661
+    ],
+    "slope": 0.99145,
+    "slope_ci": [
+     0.90177,
+     1.08396
+    ],
+    "r": 0.77683,
+    "r_ci": [
+     0.72851,
+     0.81892
+    ],
+    "r_talent": 0.93669,
+    "r_talent_ci": [
+     0.87838,
+     0.98892
+    ],
+    "aaa_mean": 0.23334,
+    "mlb_mean": 0.25724
+   },
+   "k": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 232.02222,
+    "mean_n_mlb": 152.12381,
+    "by_season": {
+     "2023": {
+      "delta": 0.05875,
+      "se": 0.00567,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": 0.05579,
+      "se": 0.0069,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": 0.0547,
+      "se": 0.0066,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.04041,
+      "se": 0.00472,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.05544,
+      "se": 0.00505,
+      "pairs": 116
+     },
+     "il": {
+      "delta": 0.04942,
+      "se": 0.00364,
+      "pairs": 199
+     }
+    },
+    "delta": 0.05159,
+    "delta_ci": [
+     0.04565,
+     0.05742
+    ],
+    "delta_regressed": 0.04808,
+    "delta_regressed_ci": [
+     0.04233,
+     0.05388
+    ],
+    "slope": 1.0408,
+    "slope_ci": [
+     0.92307,
+     1.16656
+    ],
+    "r": 0.68392,
+    "r_ci": [
+     0.62135,
+     0.73969
+    ],
+    "r_talent": 0.90564,
+    "r_talent_ci": [
+     0.8235,
+     0.97988
+    ],
+    "aaa_mean": 0.20792,
+    "mlb_mean": 0.25951
+   },
+   "bb": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": true,
+    "mean_n_aaa": 232.02222,
+    "mean_n_mlb": 152.12381,
+    "by_season": {
+     "2023": {
+      "delta": -0.04264,
+      "se": 0.0037,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": -0.04385,
+      "se": 0.0038,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.03904,
+      "se": 0.00432,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.04589,
+      "se": 0.00339,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.04103,
+      "se": 0.00318,
+      "pairs": 116
+     },
+     "il": {
+      "delta": -0.04415,
+      "se": 0.00237,
+      "pairs": 199
+     }
+    },
+    "delta": -0.04302,
+    "delta_ci": [
+     -0.04667,
+     -0.03911
+    ],
+    "delta_regressed": -0.03907,
+    "delta_regressed_ci": [
+     -0.04189,
+     -0.03591
+    ],
+    "slope": 0.76529,
+    "slope_ci": [
+     0.64253,
+     0.89335
+    ],
+    "r": 0.55158,
+    "r_ci": [
+     0.4703,
+     0.62109
+    ],
+    "r_talent": 0.93048,
+    "r_talent_ci": [
+     0.79745,
+     1.04834
+    ],
+    "aaa_mean": 0.1211,
+    "mlb_mean": 0.07808
+   },
+   "woba": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 229.77143,
+    "mean_n_mlb": 150.85714,
+    "by_season": {
+     "2023": {
+      "delta": -0.08641,
+      "se": 0.0064,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": -0.08701,
+      "se": 0.00709,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.07544,
+      "se": 0.00726,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.07242,
+      "se": 0.00555,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.08132,
+      "se": 0.00503,
+      "pairs": 116
+     },
+     "il": {
+      "delta": -0.07873,
+      "se": 0.00426,
+      "pairs": 199
+     }
+    },
+    "delta": -0.07967,
+    "delta_ci": [
+     -0.08595,
+     -0.07363
+    ],
+    "delta_regressed": -0.057,
+    "delta_regressed_ci": [
+     -0.06207,
+     -0.05198
+    ],
+    "slope": 0.43611,
+    "slope_ci": [
+     0.0798,
+     0.77285
+    ],
+    "r": 0.12839,
+    "r_ci": [
+     0.00931,
+     0.23915
+    ],
+    "r_talent": 0.3562,
+    "r_talent_ci": [
+     0.02603,
+     0.6593
+    ],
+    "aaa_mean": 0.38867,
+    "mlb_mean": 0.309
+   },
+   "xwoba": {
+    "pairs": 315,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 229.77143,
+    "mean_n_mlb": 150.85714,
+    "by_season": {
+     "2023": {
+      "delta": -0.04832,
+      "se": 0.00406,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": -0.04369,
+      "se": 0.00528,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.03782,
+      "se": 0.00541,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.04207,
+      "se": 0.00365,
+      "pairs": 91
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.04289,
+      "se": 0.00359,
+      "pairs": 116
+     },
+     "il": {
+      "delta": -0.04297,
+      "se": 0.00293,
+      "pairs": 199
+     }
+    },
+    "delta": -0.04294,
+    "delta_ci": [
+     -0.04763,
+     -0.03831
+    ],
+    "delta_regressed": -0.02883,
+    "delta_regressed_ci": [
+     -0.03256,
+     -0.02526
+    ],
+    "slope": 0.70438,
+    "slope_ci": [
+     0.47498,
+     0.91848
+    ],
+    "r": 0.35636,
+    "r_ci": [
+     0.23588,
+     0.46301
+    ],
+    "r_talent": 0.6613,
+    "r_talent_ci": [
+     0.44245,
+     0.86085
+    ],
+    "aaa_mean": 0.34052,
+    "mlb_mean": 0.29758
+   }
+  },
+  "translation_all_pairs": {
+   "ev90": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": false,
+    "mean_n_aaa": 166.41991,
+    "mean_n_mlb": 102.95801,
+    "by_season": {
+     "2023": {
+      "delta": -0.78554,
+      "se": 0.13919,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": -0.26622,
+      "se": 0.12921,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": -0.64485,
+      "se": 0.13759,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": -0.73355,
+      "se": 0.12648,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.66571,
+      "se": 0.10381,
+      "pairs": 233
+     },
+     "il": {
+      "delta": -0.58086,
+      "se": 0.08683,
+      "pairs": 410
+     }
+    },
+    "delta": -0.61106,
+    "delta_ci": [
+     -0.74275,
+     -0.48084
+    ],
+    "delta_regressed": -0.49747,
+    "delta_regressed_ci": [
+     -0.62695,
+     -0.38056
+    ],
+    "slope": 0.91857,
+    "slope_ci": [
+     0.86411,
+     0.9858
+    ],
+    "r": 0.79312,
+    "r_ci": [
+     0.75366,
+     0.82132
+    ],
+    "r_talent": 0.91328,
+    "r_talent_ci": [
+     0.86992,
+     0.94507
+    ],
+    "aaa_mean": 103.9401,
+    "mlb_mean": 103.32904
+   },
+   "hardhit": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": false,
+    "mean_n_aaa": 166.41991,
+    "mean_n_mlb": 102.95801,
+    "by_season": {
+     "2023": {
+      "delta": -0.03489,
+      "se": 0.00523,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": -0.01744,
+      "se": 0.00567,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": -0.01287,
+      "se": 0.00619,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": -0.03122,
+      "se": 0.00581,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.02417,
+      "se": 0.00452,
+      "pairs": 233
+     },
+     "il": {
+      "delta": -0.02427,
+      "se": 0.00373,
+      "pairs": 410
+     }
+    },
+    "delta": -0.02423,
+    "delta_ci": [
+     -0.02962,
+     -0.01864
+    ],
+    "delta_regressed": -0.01706,
+    "delta_regressed_ci": [
+     -0.02228,
+     -0.0113
+    ],
+    "slope": 0.83701,
+    "slope_ci": [
+     0.76025,
+     0.91356
+    ],
+    "r": 0.60788,
+    "r_ci": [
+     0.55013,
+     0.65723
+    ],
+    "r_talent": 0.82795,
+    "r_talent_ci": [
+     0.74975,
+     0.89169
+    ],
+    "aaa_mean": 0.39256,
+    "mlb_mean": 0.36833
+   },
+   "chase": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": true,
+    "mean_n_aaa": 544.10731,
+    "mean_n_mlb": 312.12131,
+    "by_season": {
+     "2023": {
+      "delta": 0.003,
+      "se": 0.0035,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": 0.01387,
+      "se": 0.00324,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": 0.01695,
+      "se": 0.00317,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": 0.04382,
+      "se": 0.0031,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.02197,
+      "se": 0.00274,
+      "pairs": 233
+     },
+     "il": {
+      "delta": 0.0183,
+      "se": 0.00223,
+      "pairs": 410
+     }
+    },
+    "delta": 0.01958,
+    "delta_ci": [
+     0.01634,
+     0.0231
+    ],
+    "delta_regressed": 0.01849,
+    "delta_regressed_ci": [
+     0.01474,
+     0.02223
+    ],
+    "slope": 0.9986,
+    "slope_ci": [
+     0.92887,
+     1.06575
+    ],
+    "r": 0.77564,
+    "r_ci": [
+     0.72461,
+     0.80962
+    ],
+    "r_talent": 0.91393,
+    "r_talent_ci": [
+     0.85594,
+     0.95355
+    ],
+    "aaa_mean": 0.27359,
+    "mlb_mean": 0.29318
+   },
+   "zcontact": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": false,
+    "mean_n_aaa": 302.04821,
+    "mean_n_mlb": 203.10575,
+    "by_season": {
+     "2023": {
+      "delta": -0.0325,
+      "se": 0.00367,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": -0.01825,
+      "se": 0.00339,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": -0.02454,
+      "se": 0.00307,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": -0.01675,
+      "se": 0.00332,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.02117,
+      "se": 0.00277,
+      "pairs": 233
+     },
+     "il": {
+      "delta": -0.02395,
+      "se": 0.00214,
+      "pairs": 410
+     }
+    },
+    "delta": -0.02297,
+    "delta_ci": [
+     -0.02665,
+     -0.0198
+    ],
+    "delta_regressed": -0.02105,
+    "delta_regressed_ci": [
+     -0.02477,
+     -0.01786
+    ],
+    "slope": 0.99592,
+    "slope_ci": [
+     0.89755,
+     1.09761
+    ],
+    "r": 0.68845,
+    "r_ci": [
+     0.63291,
+     0.74173
+    ],
+    "r_talent": 0.90081,
+    "r_talent_ci": [
+     0.82973,
+     0.96869
+    ],
+    "aaa_mean": 0.85217,
+    "mlb_mean": 0.8292
+   },
+   "whiff": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": false,
+    "mean_n_aaa": 452.99067,
+    "mean_n_mlb": 294.36392,
+    "by_season": {
+     "2023": {
+      "delta": 0.02636,
+      "se": 0.00362,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": 0.01975,
+      "se": 0.00338,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": 0.02242,
+      "se": 0.00313,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": 0.02332,
+      "se": 0.00313,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.02297,
+      "se": 0.00276,
+      "pairs": 233
+     },
+     "il": {
+      "delta": 0.023,
+      "se": 0.00208,
+      "pairs": 410
+     }
+    },
+    "delta": 0.02299,
+    "delta_ci": [
+     0.01951,
+     0.02674
+    ],
+    "delta_regressed": 0.02124,
+    "delta_regressed_ci": [
+     0.01775,
+     0.02535
+    ],
+    "slope": 1.00919,
+    "slope_ci": [
+     0.9561,
+     1.06788
+    ],
+    "r": 0.78121,
+    "r_ci": [
+     0.74418,
+     0.82028
+    ],
+    "r_talent": 0.93503,
+    "r_talent_ci": [
+     0.8895,
+     0.97925
+    ],
+    "aaa_mean": 0.23514,
+    "mlb_mean": 0.25813
+   },
+   "k": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": false,
+    "mean_n_aaa": 255.6703,
+    "mean_n_mlb": 158.01555,
+    "by_season": {
+     "2023": {
+      "delta": 0.05657,
+      "se": 0.00403,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": 0.0476,
+      "se": 0.00441,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": 0.04854,
+      "se": 0.00459,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": 0.04559,
+      "se": 0.00381,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.05095,
+      "se": 0.00355,
+      "pairs": 233
+     },
+     "il": {
+      "delta": 0.04881,
+      "se": 0.00263,
+      "pairs": 410
+     }
+    },
+    "delta": 0.04957,
+    "delta_ci": [
+     0.04526,
+     0.05317
+    ],
+    "delta_regressed": 0.04652,
+    "delta_regressed_ci": [
+     0.04182,
+     0.04998
+    ],
+    "slope": 1.00748,
+    "slope_ci": [
+     0.91504,
+     1.10204
+    ],
+    "r": 0.668,
+    "r_ci": [
+     0.62374,
+     0.71125
+    ],
+    "r_talent": 0.87538,
+    "r_talent_ci": [
+     0.81764,
+     0.92945
+    ],
+    "aaa_mean": 0.21094,
+    "mlb_mean": 0.2605
+   },
+   "bb": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": true,
+    "mean_n_aaa": 255.6703,
+    "mean_n_mlb": 158.01555,
+    "by_season": {
+     "2023": {
+      "delta": -0.04198,
+      "se": 0.00279,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": -0.04327,
+      "se": 0.00283,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": -0.0381,
+      "se": 0.00266,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": -0.04056,
+      "se": 0.00265,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.04004,
+      "se": 0.0022,
+      "pairs": 233
+     },
+     "il": {
+      "delta": -0.04147,
+      "se": 0.00174,
+      "pairs": 410
+     }
+    },
+    "delta": -0.04097,
+    "delta_ci": [
+     -0.04422,
+     -0.03806
+    ],
+    "delta_regressed": -0.03811,
+    "delta_regressed_ci": [
+     -0.04012,
+     -0.03614
+    ],
+    "slope": 0.71578,
+    "slope_ci": [
+     0.62401,
+     0.82589
+    ],
+    "r": 0.52453,
+    "r_ci": [
+     0.46721,
+     0.58384
+    ],
+    "r_talent": 0.8691,
+    "r_talent_ci": [
+     0.77678,
+     0.9675
+    ],
+    "aaa_mean": 0.11915,
+    "mlb_mean": 0.07819
+   },
+   "woba": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": false,
+    "mean_n_aaa": 253.2395,
+    "mean_n_mlb": 156.64697,
+    "by_season": {
+     "2023": {
+      "delta": -0.08939,
+      "se": 0.00446,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": -0.0874,
+      "se": 0.0043,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": -0.08503,
+      "se": 0.00474,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": -0.07488,
+      "se": 0.00412,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.0862,
+      "se": 0.00352,
+      "pairs": 233
+     },
+     "il": {
+      "delta": -0.08295,
+      "se": 0.00283,
+      "pairs": 410
+     }
+    },
+    "delta": -0.08409,
+    "delta_ci": [
+     -0.08879,
+     -0.07998
+    ],
+    "delta_regressed": -0.06803,
+    "delta_regressed_ci": [
+     -0.07161,
+     -0.06466
+    ],
+    "slope": 0.53721,
+    "slope_ci": [
+     0.26845,
+     0.78974
+    ],
+    "r": 0.20006,
+    "r_ci": [
+     0.12307,
+     0.28507
+    ],
+    "r_talent": 0.53897,
+    "r_talent_ci": [
+     0.33326,
+     0.76566
+    ],
+    "aaa_mean": 0.37955,
+    "mlb_mean": 0.29545
+   },
+   "xwoba": {
+    "pairs": 643,
+    "players": 470,
+    "abs_sensitive": false,
+    "mean_n_aaa": 253.2395,
+    "mean_n_mlb": 156.64697,
+    "by_season": {
+     "2023": {
+      "delta": -0.04899,
+      "se": 0.00308,
+      "pairs": 161
+     },
+     "2024": {
+      "delta": -0.04068,
+      "se": 0.00327,
+      "pairs": 157
+     },
+     "2025": {
+      "delta": -0.04103,
+      "se": 0.00347,
+      "pairs": 162
+     },
+     "2026": {
+      "delta": -0.041,
+      "se": 0.00277,
+      "pairs": 163
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.04312,
+      "se": 0.00249,
+      "pairs": 233
+     },
+     "il": {
+      "delta": -0.04284,
+      "se": 0.00203,
+      "pairs": 410
+     }
+    },
+    "delta": -0.04294,
+    "delta_ci": [
+     -0.04583,
+     -0.03996
+    ],
+    "delta_regressed": -0.03306,
+    "delta_regressed_ci": [
+     -0.03532,
+     -0.03022
+    ],
+    "slope": 0.68682,
+    "slope_ci": [
+     0.5199,
+     0.83364
+    ],
+    "r": 0.36716,
+    "r_ci": [
+     0.29584,
+     0.43118
+    ],
+    "r_talent": 0.66704,
+    "r_talent_ci": [
+     0.54082,
+     0.78287
+    ],
+    "aaa_mean": 0.33272,
+    "mlb_mean": 0.28978
+   }
+  },
+  "translation_next_season": {
+   "ev90": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": false,
+    "mean_n_aaa": 190.46004,
+    "mean_n_mlb": 166.69201,
+    "by_season": {
+     "2023": {
+      "delta": -0.49275,
+      "se": 0.13237,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": 0.2384,
+      "se": 0.1253,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": -0.85464,
+      "se": 0.11497,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.6214,
+      "se": 0.11986,
+      "pairs": 169
+     },
+     "il": {
+      "delta": -0.25665,
+      "se": 0.09433,
+      "pairs": 344
+     }
+    },
+    "delta": -0.36487,
+    "delta_ci": [
+     -0.53327,
+     -0.22262
+    ],
+    "delta_regressed": -0.26308,
+    "delta_regressed_ci": [
+     -0.43704,
+     -0.13573
+    ],
+    "slope": 0.91818,
+    "slope_ci": [
+     0.85552,
+     0.96527
+    ],
+    "r": 0.7992,
+    "r_ci": [
+     0.76227,
+     0.82628
+    ],
+    "r_talent": 0.88746,
+    "r_talent_ci": [
+     0.84757,
+     0.9171
+    ],
+    "aaa_mean": 103.87663,
+    "mlb_mean": 103.51175
+   },
+   "hardhit": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": false,
+    "mean_n_aaa": 190.46004,
+    "mean_n_mlb": 166.69201,
+    "by_season": {
+     "2023": {
+      "delta": -0.03044,
+      "se": 0.00532,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": 0.00151,
+      "se": 0.00497,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": -0.03511,
+      "se": 0.00519,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.02602,
+      "se": 0.0051,
+      "pairs": 169
+     },
+     "il": {
+      "delta": -0.01907,
+      "se": 0.00379,
+      "pairs": 344
+     }
+    },
+    "delta": -0.02113,
+    "delta_ci": [
+     -0.02641,
+     -0.01476
+    ],
+    "delta_regressed": -0.01414,
+    "delta_regressed_ci": [
+     -0.01874,
+     -0.00795
+    ],
+    "slope": 0.82836,
+    "slope_ci": [
+     0.74463,
+     0.90775
+    ],
+    "r": 0.6489,
+    "r_ci": [
+     0.5929,
+     0.69453
+    ],
+    "r_talent": 0.81792,
+    "r_talent_ci": [
+     0.74326,
+     0.87443
+    ],
+    "aaa_mean": 0.39346,
+    "mlb_mean": 0.37233
+   },
+   "chase": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": true,
+    "mean_n_aaa": 621.96881,
+    "mean_n_mlb": 485.8577,
+    "by_season": {
+     "2023": {
+      "delta": 0.0027,
+      "se": 0.00334,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": 0.00631,
+      "se": 0.00304,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": 0.03111,
+      "se": 0.00326,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.01086,
+      "se": 0.00341,
+      "pairs": 169
+     },
+     "il": {
+      "delta": 0.01453,
+      "se": 0.00235,
+      "pairs": 344
+     }
+    },
+    "delta": 0.01342,
+    "delta_ci": [
+     0.01027,
+     0.01771
+    ],
+    "delta_regressed": 0.0128,
+    "delta_regressed_ci": [
+     0.00983,
+     0.01693
+    ],
+    "slope": 0.87108,
+    "slope_ci": [
+     0.80749,
+     0.94165
+    ],
+    "r": 0.76122,
+    "r_ci": [
+     0.71166,
+     0.81245
+    ],
+    "r_talent": 0.86175,
+    "r_talent_ci": [
+     0.8101,
+     0.92001
+    ],
+    "aaa_mean": 0.27812,
+    "mlb_mean": 0.29154
+   },
+   "zcontact": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": false,
+    "mean_n_aaa": 342.35867,
+    "mean_n_mlb": 318.87719,
+    "by_season": {
+     "2023": {
+      "delta": -0.0191,
+      "se": 0.00375,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": -0.02018,
+      "se": 0.00301,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": -0.00734,
+      "se": 0.0031,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.01639,
+      "se": 0.00336,
+      "pairs": 169
+     },
+     "il": {
+      "delta": -0.01526,
+      "se": 0.00234,
+      "pairs": 344
+     }
+    },
+    "delta": -0.0156,
+    "delta_ci": [
+     -0.01941,
+     -0.01127
+    ],
+    "delta_regressed": -0.01316,
+    "delta_regressed_ci": [
+     -0.01675,
+     -0.00941
+    ],
+    "slope": 0.90124,
+    "slope_ci": [
+     0.79179,
+     0.99469
+    ],
+    "r": 0.66344,
+    "r_ci": [
+     0.60376,
+     0.72153
+    ],
+    "r_talent": 0.81459,
+    "r_talent_ci": [
+     0.74327,
+     0.88422
+    ],
+    "aaa_mean": 0.85531,
+    "mlb_mean": 0.83971
+   },
+   "whiff": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": false,
+    "mean_n_aaa": 518.05848,
+    "mean_n_mlb": 460.41326,
+    "by_season": {
+     "2023": {
+      "delta": 0.01294,
+      "se": 0.0035,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": 0.01843,
+      "se": 0.00314,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": 0.01349,
+      "se": 0.00328,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.01201,
+      "se": 0.00367,
+      "pairs": 169
+     },
+     "il": {
+      "delta": 0.01627,
+      "se": 0.00223,
+      "pairs": 344
+     }
+    },
+    "delta": 0.015,
+    "delta_ci": [
+     0.01121,
+     0.01871
+    ],
+    "delta_regressed": 0.01283,
+    "delta_regressed_ci": [
+     0.00913,
+     0.01628
+    ],
+    "slope": 0.94124,
+    "slope_ci": [
+     0.88216,
+     1.01339
+    ],
+    "r": 0.77653,
+    "r_ci": [
+     0.73329,
+     0.80838
+    ],
+    "r_talent": 0.88952,
+    "r_talent_ci": [
+     0.84315,
+     0.92599
+    ],
+    "aaa_mean": 0.23082,
+    "mlb_mean": 0.24581
+   },
+   "k": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": false,
+    "mean_n_aaa": 291.31969,
+    "mean_n_mlb": 249.19103,
+    "by_season": {
+     "2023": {
+      "delta": 0.04423,
+      "se": 0.00403,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": 0.03938,
+      "se": 0.00396,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": 0.03298,
+      "se": 0.00393,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.03808,
+      "se": 0.0042,
+      "pairs": 169
+     },
+     "il": {
+      "delta": 0.03917,
+      "se": 0.00277,
+      "pairs": 344
+     }
+    },
+    "delta": 0.03884,
+    "delta_ci": [
+     0.03418,
+     0.04309
+    ],
+    "delta_regressed": 0.03541,
+    "delta_regressed_ci": [
+     0.03064,
+     0.0399
+    ],
+    "slope": 0.97459,
+    "slope_ci": [
+     0.88645,
+     1.07182
+    ],
+    "r": 0.69596,
+    "r_ci": [
+     0.64711,
+     0.73633
+    ],
+    "r_talent": 0.85486,
+    "r_talent_ci": [
+     0.79382,
+     0.90381
+    ],
+    "aaa_mean": 0.20616,
+    "mlb_mean": 0.245
+   },
+   "bb": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": true,
+    "mean_n_aaa": 291.31969,
+    "mean_n_mlb": 249.19103,
+    "by_season": {
+     "2023": {
+      "delta": -0.04551,
+      "se": 0.00265,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": -0.03768,
+      "se": 0.00278,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": -0.03288,
+      "se": 0.00247,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.03388,
+      "se": 0.00244,
+      "pairs": 169
+     },
+     "il": {
+      "delta": -0.04069,
+      "se": 0.00193,
+      "pairs": 344
+     }
+    },
+    "delta": -0.03865,
+    "delta_ci": [
+     -0.04163,
+     -0.03525
+    ],
+    "delta_regressed": -0.03685,
+    "delta_regressed_ci": [
+     -0.03888,
+     -0.03418
+    ],
+    "slope": 0.55946,
+    "slope_ci": [
+     0.48605,
+     0.65141
+    ],
+    "r": 0.49729,
+    "r_ci": [
+     0.42838,
+     0.55596
+    ],
+    "r_talent": 0.73599,
+    "r_talent_ci": [
+     0.63709,
+     0.82319
+    ],
+    "aaa_mean": 0.11727,
+    "mlb_mean": 0.07862
+   },
+   "woba": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": false,
+    "mean_n_aaa": 288.68421,
+    "mean_n_mlb": 246.93957,
+    "by_season": {
+     "2023": {
+      "delta": -0.08521,
+      "se": 0.00391,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": -0.07641,
+      "se": 0.00403,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": -0.06247,
+      "se": 0.00363,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.07254,
+      "se": 0.00417,
+      "pairs": 169
+     },
+     "il": {
+      "delta": -0.07559,
+      "se": 0.00272,
+      "pairs": 344
+     }
+    },
+    "delta": -0.07468,
+    "delta_ci": [
+     -0.07882,
+     -0.07
+    ],
+    "delta_regressed": -0.0599,
+    "delta_regressed_ci": [
+     -0.0634,
+     -0.05658
+    ],
+    "slope": 0.39897,
+    "slope_ci": [
+     0.19092,
+     0.61639
+    ],
+    "r": 0.19083,
+    "r_ci": [
+     0.1105,
+     0.26401
+    ],
+    "r_talent": 0.42513,
+    "r_talent_ci": [
+     0.24661,
+     0.5837
+    ],
+    "aaa_mean": 0.38,
+    "mlb_mean": 0.30532
+   },
+   "xwoba": {
+    "pairs": 513,
+    "players": 380,
+    "abs_sensitive": false,
+    "mean_n_aaa": 288.68421,
+    "mean_n_mlb": 246.93957,
+    "by_season": {
+     "2023": {
+      "delta": -0.04083,
+      "se": 0.00318,
+      "pairs": 164
+     },
+     "2024": {
+      "delta": -0.03485,
+      "se": 0.0028,
+      "pairs": 182
+     },
+     "2025": {
+      "delta": -0.02989,
+      "se": 0.00295,
+      "pairs": 167
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.03317,
+      "se": 0.00318,
+      "pairs": 169
+     },
+     "il": {
+      "delta": -0.03603,
+      "se": 0.00206,
+      "pairs": 344
+     }
+    },
+    "delta": -0.03517,
+    "delta_ci": [
+     -0.03877,
+     -0.03161
+    ],
+    "delta_regressed": -0.02624,
+    "delta_regressed_ci": [
+     -0.02938,
+     -0.023
+    ],
+    "slope": 0.58191,
+    "slope_ci": [
+     0.42368,
+     0.75161
+    ],
+    "r": 0.35077,
+    "r_ci": [
+     0.26084,
+     0.42162
+    ],
+    "r_talent": 0.5617,
+    "r_talent_ci": [
+     0.41825,
+     0.67345
+    ],
+    "aaa_mean": 0.33241,
+    "mlb_mean": 0.29724
+   }
+  },
+  "floor_sensitivity": {
+   "1": {
+    "ev90": {
+     "delta": -1.23672,
+     "se": 0.08734,
+     "pairs": 581
+    },
+    "hardhit": {
+     "delta": -0.03451,
+     "se": 0.00383,
+     "pairs": 581
+    },
+    "chase": {
+     "delta": 0.01996,
+     "se": 0.00232,
+     "pairs": 583
+    },
+    "zcontact": {
+     "delta": -0.02794,
+     "se": 0.0022,
+     "pairs": 582
+    },
+    "whiff": {
+     "delta": 0.02794,
+     "se": 0.00222,
+     "pairs": 585
+    },
+    "k": {
+     "delta": 0.05761,
+     "se": 0.00276,
+     "pairs": 585
+    },
+    "bb": {
+     "delta": -0.04291,
+     "se": 0.00173,
+     "pairs": 585
+    },
+    "woba": {
+     "delta": -0.08688,
+     "se": 0.00302,
+     "pairs": 585
+    },
+    "xwoba": {
+     "delta": -0.0472,
+     "se": 0.00209,
+     "pairs": 585
+    }
+   },
+   "50": {
+    "ev90": {
+     "delta": -1.00527,
+     "se": 0.09343,
+     "pairs": 315
+    },
+    "hardhit": {
+     "delta": -0.03452,
+     "se": 0.00422,
+     "pairs": 315
+    },
+    "chase": {
+     "delta": 0.01923,
+     "se": 0.00261,
+     "pairs": 315
+    },
+    "zcontact": {
+     "delta": -0.02415,
+     "se": 0.00236,
+     "pairs": 315
+    },
+    "whiff": {
+     "delta": 0.02389,
+     "se": 0.00238,
+     "pairs": 315
+    },
+    "k": {
+     "delta": 0.05159,
+     "se": 0.00296,
+     "pairs": 315
+    },
+    "bb": {
+     "delta": -0.04302,
+     "se": 0.00191,
+     "pairs": 315
+    },
+    "woba": {
+     "delta": -0.07967,
+     "se": 0.00327,
+     "pairs": 315
+    },
+    "xwoba": {
+     "delta": -0.04294,
+     "se": 0.00228,
+     "pairs": 315
+    }
+   },
+   "150": {
+    "ev90": {
+     "delta": -1.02182,
+     "se": 0.13612,
+     "pairs": 117
+    },
+    "hardhit": {
+     "delta": -0.03379,
+     "se": 0.00573,
+     "pairs": 117
+    },
+    "chase": {
+     "delta": 0.02424,
+     "se": 0.00368,
+     "pairs": 117
+    },
+    "zcontact": {
+     "delta": -0.01718,
+     "se": 0.00342,
+     "pairs": 117
+    },
+    "whiff": {
+     "delta": 0.01865,
+     "se": 0.00363,
+     "pairs": 117
+    },
+    "k": {
+     "delta": 0.04574,
+     "se": 0.00447,
+     "pairs": 117
+    },
+    "bb": {
+     "delta": -0.04725,
+     "se": 0.00285,
+     "pairs": 117
+    },
+    "woba": {
+     "delta": -0.07812,
+     "se": 0.00487,
+     "pairs": 117
+    },
+    "xwoba": {
+     "delta": -0.03954,
+     "se": 0.00341,
+     "pairs": 117
+    }
+   }
+  },
+  "return_check": {
+   "players": 258,
+   "ev90": {
+    "delta": -0.9698,
+    "se": 0.11426,
+    "pairs": 258,
+    "expected_by_regression": -0.11172
+   },
+   "hardhit": {
+    "delta": -0.02874,
+    "se": 0.00488,
+    "pairs": 258,
+    "expected_by_regression": -0.00803
+   },
+   "chase": {
+    "delta": 0.00584,
+    "se": 0.0027,
+    "pairs": 258,
+    "expected_by_regression": 0.00144
+   },
+   "zcontact": {
+    "delta": 2e-05,
+    "se": 0.00243,
+    "pairs": 258,
+    "expected_by_regression": -0.00169
+   },
+   "whiff": {
+    "delta": 0.00019,
+    "se": 0.00263,
+    "pairs": 258,
+    "expected_by_regression": 0.00134
+   },
+   "k": {
+    "delta": 0.0022,
+    "se": 0.00316,
+    "pairs": 258,
+    "expected_by_regression": 0.00181
+   },
+   "bb": {
+    "delta": -0.00347,
+    "se": 0.00252,
+    "pairs": 258,
+    "expected_by_regression": -0.00352
+   },
+   "woba": {
+    "delta": -0.01592,
+    "se": 0.00384,
+    "pairs": 258,
+    "expected_by_regression": -0.01602
+   },
+   "xwoba": {
+    "delta": -0.01226,
+    "se": 0.00252,
+    "pairs": 258,
+    "expected_by_regression": -0.00965
+   }
+  },
+  "forecast": {
+   "train_pairs": 146,
+   "test_pairs": 169,
+   "train_seasons": [
+    2023,
+    2024
+   ],
+   "test_seasons": [
+    2025,
+    2026
+   ],
+   "players_in_both": 21,
+   "targets": {
+    "xwoba": {
+     "scores": [
+      {
+       "model": "MLB average",
+       "rmse": 0.03862,
+       "r": null,
+       "gap_vs_stat_line": 0.00488,
+       "gap_ci": [
+        0.00134,
+        0.00732
+       ],
+       "gap_p": 0.008,
+       "gap_ci_fixed_fit": [
+        0.00219,
+        0.00749
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.00521,
+        "2026": 0.00471
+       }
+      },
+      {
+       "model": "Average call-up",
+       "rmse": 0.03437,
+       "r": null,
+       "gap_vs_stat_line": 0.00064,
+       "gap_ci": [
+        -0.00232,
+        0.0025
+       ],
+       "gap_p": 0.708,
+       "gap_ci_fixed_fit": [
+        -0.00133,
+        0.00247
+       ],
+       "gap_p_fixed_fit": 0.506,
+       "gap_by_season": {
+        "2025": 0.00046,
+        "2026": 0.00082
+       }
+      },
+      {
+       "model": "Raw Triple-A wOBA times one factor",
+       "rmse": 0.04119,
+       "r": 0.19938,
+       "gap_vs_stat_line": 0.00745,
+       "gap_ci": [
+        0.00381,
+        0.01078
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.0042,
+        0.01074
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.00765,
+        "2026": 0.00746
+       }
+      },
+      {
+       "model": "Triple-A stat line (wOBA, K%, BB%), regressed",
+       "rmse": 0.03374,
+       "r": 0.21711
+      },
+      {
+       "model": "Triple-A xwOBA, K%, BB%, regressed",
+       "rmse": 0.03195,
+       "r": 0.36856,
+       "gap_vs_stat_line": -0.00179,
+       "gap_ci": [
+        -0.00349,
+        -0.00048
+       ],
+       "gap_p": 0.006,
+       "gap_ci_fixed_fit": [
+        -0.00304,
+        -0.00071
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": -0.00139,
+        "2026": -0.00223
+       },
+       "gap_q": 0.108,
+       "gap_q_fixed_fit": 0.018
+      },
+      {
+       "model": "Triple-A Statcast skills, regressed",
+       "rmse": 0.03259,
+       "r": 0.31856,
+       "gap_vs_stat_line": -0.00114,
+       "gap_ci": [
+        -0.00341,
+        0.00157
+       ],
+       "gap_p": 0.408,
+       "gap_ci_fixed_fit": [
+        -0.00299,
+        0.00065
+       ],
+       "gap_p_fixed_fit": 0.188,
+       "gap_by_season": {
+        "2025": -0.00061,
+        "2026": -0.0017
+       },
+       "gap_q": 0.73636,
+       "gap_q_fixed_fit": 0.4896
+      },
+      {
+       "model": "Stat line plus Statcast skills",
+       "rmse": 0.03337,
+       "r": 0.27688,
+       "gap_vs_stat_line": -0.00037,
+       "gap_ci": [
+        -0.00186,
+        0.0027
+       ],
+       "gap_p": 0.956,
+       "gap_ci_fixed_fit": [
+        -0.00173,
+        0.00095
+       ],
+       "gap_p_fixed_fit": 0.54,
+       "gap_by_season": {
+        "2025": 0.00038,
+        "2026": -0.00111
+       },
+       "gap_q": 0.956,
+       "gap_q_fixed_fit": 0.69429
+      }
+     ],
+     "coefficients": {
+      "Triple-A stat line (wOBA, K%, BB%), regressed": {
+       "intercept": 0.29247,
+       "woba": 0.70017,
+       "k": 0.03921,
+       "bb": 0.22966
+      },
+      "Triple-A xwOBA, K%, BB%, regressed": {
+       "intercept": 0.29152,
+       "xwoba": 0.64347,
+       "k": 0.02893,
+       "bb": 0.13456
+      },
+      "Triple-A Statcast skills, regressed": {
+       "intercept": 0.29,
+       "ev90": 0.00556,
+       "hardhit": 0.04947,
+       "chase": -0.09892,
+       "zcontact": -0.09415,
+       "whiff": -0.16582
+      },
+      "Stat line plus Statcast skills": {
+       "intercept": 0.28635,
+       "woba": 0.30332,
+       "k": 0.00623,
+       "bb": 0.48042,
+       "ev90": 0.00483,
+       "hardhit": 0.02632,
+       "chase": 0.07919,
+       "zcontact": -0.1162,
+       "whiff": -0.18778
+      }
+     },
+     "noise_floor": null,
+     "mean_target_sample": 150.46746,
+     "scale": 1000,
+     "unit": "pts"
+    },
+    "k": {
+     "scores": [
+      {
+       "model": "MLB average",
+       "rmse": 0.07197,
+       "r": 0.0,
+       "gap_vs_stat_line": 0.02145,
+       "gap_ci": [
+        0.01221,
+        0.02914
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.01364,
+        0.02967
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.02957,
+        "2026": 0.01497
+       }
+      },
+      {
+       "model": "Average call-up",
+       "rmse": 0.0695,
+       "r": null,
+       "gap_vs_stat_line": 0.01899,
+       "gap_ci": [
+        0.01142,
+        0.02546
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.01268,
+        0.02535
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.02118,
+        "2026": 0.0174
+       }
+      },
+      {
+       "model": "Raw Triple-A Strikeout rate times one factor",
+       "rmse": 0.0572,
+       "r": 0.68423,
+       "gap_vs_stat_line": 0.00668,
+       "gap_ci": [
+        8e-05,
+        0.01217
+       ],
+       "gap_p": 0.046,
+       "gap_ci_fixed_fit": [
+        0.00109,
+        0.0124
+       ],
+       "gap_p_fixed_fit": 0.016,
+       "gap_by_season": {
+        "2025": 0.00991,
+        "2026": 0.00417
+       }
+      },
+      {
+       "model": "Triple-A stat line (wOBA, K%, BB%), regressed",
+       "rmse": 0.05052,
+       "r": 0.69298
+      },
+      {
+       "model": "Triple-A xwOBA, K%, BB%, regressed",
+       "rmse": 0.05061,
+       "r": 0.69244,
+       "gap_vs_stat_line": 0.0001,
+       "gap_ci": [
+        -0.00181,
+        0.00187
+       ],
+       "gap_p": 0.886,
+       "gap_ci_fixed_fit": [
+        -0.00151,
+        0.00153
+       ],
+       "gap_p_fixed_fit": 0.912,
+       "gap_by_season": {
+        "2025": -0.0008,
+        "2026": 0.00078
+       },
+       "gap_q": 0.956,
+       "gap_q_fixed_fit": 0.912
+      },
+      {
+       "model": "Triple-A Statcast skills, regressed",
+       "rmse": 0.05276,
+       "r": 0.68047,
+       "gap_vs_stat_line": 0.00225,
+       "gap_ci": [
+        -0.0029,
+        0.00893
+       ],
+       "gap_p": 0.42,
+       "gap_ci_fixed_fit": [
+        -0.00297,
+        0.00769
+       ],
+       "gap_p_fixed_fit": 0.438,
+       "gap_by_season": {
+        "2025": -0.00154,
+        "2026": 0.00496
+       },
+       "gap_q": 0.73636,
+       "gap_q_fixed_fit": 0.60646
+      },
+      {
+       "model": "Stat line plus Statcast skills",
+       "rmse": 0.05027,
+       "r": 0.70911,
+       "gap_vs_stat_line": -0.00025,
+       "gap_ci": [
+        -0.00308,
+        0.00587
+       ],
+       "gap_p": 0.762,
+       "gap_ci_fixed_fit": [
+        -0.00322,
+        0.00292
+       ],
+       "gap_p_fixed_fit": 0.89,
+       "gap_by_season": {
+        "2025": -0.00139,
+        "2026": 0.00061
+       },
+       "gap_q": 0.956,
+       "gap_q_fixed_fit": 0.912
+      }
+     ],
+     "coefficients": {
+      "Triple-A stat line (wOBA, K%, BB%), regressed": {
+       "intercept": 0.26437,
+       "woba": 0.93463,
+       "k": 0.98824,
+       "bb": -0.05984
+      },
+      "Triple-A xwOBA, K%, BB%, regressed": {
+       "intercept": 0.26482,
+       "xwoba": 0.73795,
+       "k": 0.97121,
+       "bb": -0.1413
+      },
+      "Triple-A Statcast skills, regressed": {
+       "intercept": 0.27108,
+       "ev90": 0.00475,
+       "hardhit": -0.10474,
+       "chase": -0.15952,
+       "zcontact": 0.14894,
+       "whiff": 1.00186
+      },
+      "Stat line plus Statcast skills": {
+       "intercept": 0.26924,
+       "woba": 0.85954,
+       "k": 0.53202,
+       "bb": -0.20186,
+       "ev90": 0.00271,
+       "hardhit": -0.16721,
+       "chase": -0.14929,
+       "zcontact": 0.10951,
+       "whiff": 0.61067
+      }
+     },
+     "noise_floor": 0.03517,
+     "mean_target_sample": 151.86391,
+     "scale": 100,
+     "unit": "pts"
+    },
+    "whiff": {
+     "scores": [
+      {
+       "model": "MLB average",
+       "rmse": 0.06367,
+       "r": null,
+       "gap_vs_stat_line": 0.0214,
+       "gap_ci": [
+        0.01365,
+        0.02905
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.01438,
+        0.0294
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.02695,
+        "2026": 0.01757
+       }
+      },
+      {
+       "model": "Average call-up",
+       "rmse": 0.06156,
+       "r": null,
+       "gap_vs_stat_line": 0.01929,
+       "gap_ci": [
+        0.01221,
+        0.02585
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.01281,
+        0.02615
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.0203,
+        "2026": 0.01863
+       }
+      },
+      {
+       "model": "Triple-A stat line (wOBA, K%, BB%), regressed",
+       "rmse": 0.04227,
+       "r": 0.72562
+      },
+      {
+       "model": "Triple-A xwOBA, K%, BB%, regressed",
+       "rmse": 0.0409,
+       "r": 0.74731,
+       "gap_vs_stat_line": -0.00137,
+       "gap_ci": [
+        -0.00398,
+        0.00081
+       ],
+       "gap_p": 0.256,
+       "gap_ci_fixed_fit": [
+        -0.00339,
+        0.00046
+       ],
+       "gap_p_fixed_fit": 0.146,
+       "gap_by_season": {
+        "2025": -0.00163,
+        "2026": -0.00121
+       },
+       "gap_q": 0.66343,
+       "gap_q_fixed_fit": 0.4896
+      },
+      {
+       "model": "Triple-A Statcast skills, regressed",
+       "rmse": 0.03777,
+       "r": 0.80374,
+       "gap_vs_stat_line": -0.00451,
+       "gap_ci": [
+        -0.01017,
+        0.00193
+       ],
+       "gap_p": 0.192,
+       "gap_ci_fixed_fit": [
+        -0.01,
+        0.00067
+       ],
+       "gap_p_fixed_fit": 0.072,
+       "gap_by_season": {
+        "2025": -0.00448,
+        "2026": -0.00452
+       },
+       "gap_q": 0.66343,
+       "gap_q_fixed_fit": 0.432
+      },
+      {
+       "model": "Stat line plus Statcast skills",
+       "rmse": 0.03742,
+       "r": 0.8028,
+       "gap_vs_stat_line": -0.00485,
+       "gap_ci": [
+        -0.00847,
+        0.0012
+       ],
+       "gap_p": 0.1,
+       "gap_ci_fixed_fit": [
+        -0.00882,
+        -0.00107
+       ],
+       "gap_p_fixed_fit": 0.006,
+       "gap_by_season": {
+        "2025": -0.00408,
+        "2026": -0.00535
+       },
+       "gap_q": 0.66343,
+       "gap_q_fixed_fit": 0.054
+      }
+     ],
+     "coefficients": {
+      "Triple-A stat line (wOBA, K%, BB%), regressed": {
+       "intercept": 0.25799,
+       "woba": 1.05792,
+       "k": 0.98578,
+       "bb": -0.35668
+      },
+      "Triple-A xwOBA, K%, BB%, regressed": {
+       "intercept": 0.25969,
+       "xwoba": 0.7555,
+       "k": 0.9653,
+       "bb": -0.41653
+      },
+      "Triple-A Statcast skills, regressed": {
+       "intercept": 0.26274,
+       "ev90": 0.00624,
+       "hardhit": -0.10065,
+       "chase": -0.05141,
+       "zcontact": 0.13378,
+       "whiff": 1.00169
+      },
+      "Stat line plus Statcast skills": {
+       "intercept": 0.26108,
+       "woba": 0.69636,
+       "k": 0.32703,
+       "bb": -0.27869,
+       "ev90": 0.00497,
+       "hardhit": -0.16222,
+       "chase": -0.09373,
+       "zcontact": 0.09923,
+       "whiff": 0.76537
+      }
+     },
+     "noise_floor": 0.02586,
+     "mean_target_sample": 282.39645,
+     "scale": 100,
+     "unit": "pts"
+    }
+   },
+   "factors": {
+    "xwoba": 0.75768,
+    "k": 1.2524
+   }
+  },
+  "selection": {
+   "called": 585,
+   "not_called": 1127,
+   "metrics": {
+    "ev90": {
+     "called": 103.76796,
+     "not_called": 102.66645,
+     "diff": 1.1015,
+     "diff_talent_sd": 0.44345
+    },
+    "hardhit": {
+     "called": 0.38965,
+     "not_called": 0.34988,
+     "diff": 0.03977,
+     "diff_talent_sd": 0.54892
+    },
+    "chase": {
+     "called": 0.27931,
+     "not_called": 0.28687,
+     "diff": -0.00756,
+     "diff_talent_sd": -0.1392
+    },
+    "zcontact": {
+     "called": 0.8489,
+     "not_called": 0.84252,
+     "diff": 0.00638,
+     "diff_talent_sd": 0.14188
+    },
+    "whiff": {
+     "called": 0.23879,
+     "not_called": 0.24857,
+     "diff": -0.00978,
+     "diff_talent_sd": -0.17296
+    },
+    "k": {
+     "called": 0.21683,
+     "not_called": 0.22845,
+     "diff": -0.01162,
+     "diff_talent_sd": -0.20925
+    },
+    "bb": {
+     "called": 0.11446,
+     "not_called": 0.10947,
+     "diff": 0.005,
+     "diff_talent_sd": 0.18175
+    },
+    "woba": {
+     "called": 0.37433,
+     "not_called": 0.34396,
+     "diff": 0.03036,
+     "diff_talent_sd": 1.16744
+    },
+    "xwoba": {
+     "called": 0.32686,
+     "not_called": 0.30311,
+     "diff": 0.02375,
+     "diff_talent_sd": 0.92794
+    },
+    "age": {
+     "called": 26.40288,
+     "not_called": 26.94486,
+     "diff": -0.54197,
+     "diff_talent_sd": null
+    }
+   }
+  },
+  "board": [
+   {
+    "player_id": 696486.0,
+    "age": 24.0,
+    "n_pa": 643.0,
+    "called": false,
+    "exp_xwoba": 0.32525,
+    "exp_k": 0.30797,
+    "exp_whiff": 0.30031,
+    "xwoba_adj": 0.36797,
+    "woba_adj": 0.40551,
+    "k_adj": 0.24878,
+    "bb_adj": 0.16295,
+    "ev90_adj": 104.99631,
+    "hardhit_adj": 0.48283,
+    "chase_adj": 0.21081,
+    "zcontact_adj": 0.79479,
+    "whiff_adj": 0.28482,
+    "name": "James Tibbs III"
+   },
+   {
+    "player_id": 669911.0,
+    "age": 28.0,
+    "n_pa": 402.0,
+    "called": true,
+    "exp_xwoba": 0.32392,
+    "exp_k": 0.30525,
+    "exp_whiff": 0.28227,
+    "xwoba_adj": 0.37786,
+    "woba_adj": 0.39682,
+    "k_adj": 0.25395,
+    "bb_adj": 0.1389,
+    "ev90_adj": 105.53371,
+    "hardhit_adj": 0.48404,
+    "chase_adj": 0.24624,
+    "zcontact_adj": 0.85031,
+    "whiff_adj": 0.2579,
+    "name": "Michael Toglia"
+   },
+   {
+    "player_id": 676632.0,
+    "age": 30.0,
+    "n_pa": 378.0,
+    "called": false,
+    "exp_xwoba": 0.32375,
+    "exp_k": 0.26548,
+    "exp_whiff": 0.28195,
+    "xwoba_adj": 0.37924,
+    "woba_adj": 0.38076,
+    "k_adj": 0.21943,
+    "bb_adj": 0.14895,
+    "ev90_adj": 104.99987,
+    "hardhit_adj": 0.36149,
+    "chase_adj": 0.27876,
+    "zcontact_adj": 0.85835,
+    "whiff_adj": 0.26114,
+    "name": "Bligh Madris"
+   },
+   {
+    "player_id": 702726.0,
+    "age": 22.0,
+    "n_pa": 279.0,
+    "called": false,
+    "exp_xwoba": 0.31835,
+    "exp_k": 0.21377,
+    "exp_whiff": 0.22201,
+    "xwoba_adj": 0.3803,
+    "woba_adj": 0.43087,
+    "k_adj": 0.13816,
+    "bb_adj": 0.14386,
+    "ev90_adj": 105.1516,
+    "hardhit_adj": 0.42268,
+    "chase_adj": 0.1888,
+    "zcontact_adj": 0.89186,
+    "whiff_adj": 0.19108,
+    "name": "Luke Adams"
+   },
+   {
+    "player_id": 681230.0,
+    "age": 26.0,
+    "n_pa": 516.0,
+    "called": true,
+    "exp_xwoba": 0.31813,
+    "exp_k": 0.26756,
+    "exp_whiff": 0.23652,
+    "xwoba_adj": 0.36417,
+    "woba_adj": 0.39655,
+    "k_adj": 0.20931,
+    "bb_adj": 0.13419,
+    "ev90_adj": 103.5424,
+    "hardhit_adj": 0.45679,
+    "chase_adj": 0.22262,
+    "zcontact_adj": 0.86474,
+    "whiff_adj": 0.21062,
+    "name": "BJ Murray Jr."
+   },
+   {
+    "player_id": 694876.0,
+    "age": 24.0,
+    "n_pa": 221.0,
+    "called": true,
+    "exp_xwoba": 0.31739,
+    "exp_k": 0.27343,
+    "exp_whiff": 0.19944,
+    "xwoba_adj": 0.37256,
+    "woba_adj": 0.42478,
+    "k_adj": 0.21882,
+    "bb_adj": 0.18169,
+    "ev90_adj": 102.91249,
+    "hardhit_adj": 0.4763,
+    "chase_adj": 0.18909,
+    "zcontact_adj": 0.8955,
+    "whiff_adj": 0.14917,
+    "name": "Cooper Ingle"
+   },
+   {
+    "player_id": 805672.0,
+    "age": 27.0,
+    "n_pa": 200.0,
+    "called": true,
+    "exp_xwoba": 0.31609,
+    "exp_k": 0.29101,
+    "exp_whiff": 0.30976,
+    "xwoba_adj": 0.37902,
+    "woba_adj": 0.36318,
+    "k_adj": 0.26011,
+    "bb_adj": 0.133,
+    "ev90_adj": 104.75504,
+    "hardhit_adj": 0.34984,
+    "chase_adj": 0.2245,
+    "zcontact_adj": 0.78849,
+    "whiff_adj": 0.29706,
+    "name": "Collin Price"
+   },
+   {
+    "player_id": 691181.0,
+    "age": 23.0,
+    "n_pa": 220.0,
+    "called": true,
+    "exp_xwoba": 0.31601,
+    "exp_k": 0.29333,
+    "exp_whiff": 0.33072,
+    "xwoba_adj": 0.36464,
+    "woba_adj": 0.39392,
+    "k_adj": 0.25621,
+    "bb_adj": 0.18929,
+    "ev90_adj": 109.60295,
+    "hardhit_adj": 0.4916,
+    "chase_adj": 0.21319,
+    "zcontact_adj": 0.7905,
+    "whiff_adj": 0.32199,
+    "name": "Emmanuel Rodriguez"
+   },
+   {
+    "player_id": 691002.0,
+    "age": 25.0,
+    "n_pa": 455.0,
+    "called": true,
+    "exp_xwoba": 0.31513,
+    "exp_k": 0.2912,
+    "exp_whiff": 0.31399,
+    "xwoba_adj": 0.36609,
+    "woba_adj": 0.3883,
+    "k_adj": 0.23564,
+    "bb_adj": 0.09265,
+    "ev90_adj": 106.52408,
+    "hardhit_adj": 0.51965,
+    "chase_adj": 0.31954,
+    "zcontact_adj": 0.7695,
+    "whiff_adj": 0.29713,
+    "name": "Yohandy Morales"
+   },
+   {
+    "player_id": 682617.0,
+    "age": 25.0,
+    "n_pa": 376.0,
+    "called": false,
+    "exp_xwoba": 0.3139,
+    "exp_k": 0.28699,
+    "exp_whiff": 0.3034,
+    "xwoba_adj": 0.3588,
+    "woba_adj": 0.40128,
+    "k_adj": 0.2317,
+    "bb_adj": 0.13417,
+    "ev90_adj": 106.19579,
+    "hardhit_adj": 0.4209,
+    "chase_adj": 0.26336,
+    "zcontact_adj": 0.80049,
+    "whiff_adj": 0.27697,
+    "name": "Marco Luciano"
+   }
+  ],
+  "ev90_sample_bias": {
+   "pairs_cut": 229,
+   "mean_drop_mph": -0.19239
+  }
+ },
+ "pitcher": {
+  "constants": {
+   "AAA": {
+    "velo": {
+     "M": 0.09596,
+     "talent_sd": 2.29903,
+     "player_seasons": 4330,
+     "half_r": 0.98916
+    },
+    "ivb": {
+     "M": 0.16655,
+     "talent_sd": 2.54764,
+     "player_seasons": 4012,
+     "half_r": 0.98034
+    },
+    "ext": {
+     "M": 0.04546,
+     "talent_sd": 0.39794,
+     "player_seasons": 4330,
+     "half_r": 0.99483
+    },
+    "whiff": {
+     "M": 117.7757,
+     "talent_sd": 0.04316,
+     "player_seasons": 4368,
+     "half_r": 0.5419
+    },
+    "csw": {
+     "M": 367.28403,
+     "talent_sd": 0.02278,
+     "player_seasons": 4436,
+     "half_r": 0.44991
+    },
+    "chase": {
+     "M": 276.75151,
+     "talent_sd": 0.02809,
+     "player_seasons": 4392,
+     "half_r": 0.37079
+    },
+    "k": {
+     "M": 85.86532,
+     "talent_sd": 0.04572,
+     "player_seasons": 4247,
+     "half_r": 0.48167
+    },
+    "bb": {
+     "M": 101.01545,
+     "talent_sd": 0.0322,
+     "player_seasons": 4247,
+     "half_r": 0.44144
+    },
+    "woba": {
+     "M": 358.87903,
+     "talent_sd": 0.02721,
+     "player_seasons": 4243,
+     "half_r": 0.18046
+    },
+    "xwoba": {
+     "M": 231.92398,
+     "talent_sd": 0.02279,
+     "player_seasons": 4243,
+     "half_r": 0.25445
+    }
+   },
+   "MLB": {
+    "velo": {
+     "M": 0.07442,
+     "talent_sd": 2.50264,
+     "player_seasons": 3051,
+     "half_r": 0.9944
+    },
+    "ivb": {
+     "M": 0.18695,
+     "talent_sd": 2.5418,
+     "player_seasons": 2842,
+     "half_r": 0.9846
+    },
+    "ext": {
+     "M": 0.06289,
+     "talent_sd": 0.42286,
+     "player_seasons": 3051,
+     "half_r": 0.99527
+    },
+    "whiff": {
+     "M": 115.8544,
+     "talent_sd": 0.04189,
+     "player_seasons": 3114,
+     "half_r": 0.65065
+    },
+    "csw": {
+     "M": 419.40082,
+     "talent_sd": 0.02087,
+     "player_seasons": 3162,
+     "half_r": 0.51685
+    },
+    "chase": {
+     "M": 307.02205,
+     "talent_sd": 0.02667,
+     "player_seasons": 3129,
+     "half_r": 0.4274
+    },
+    "k": {
+     "M": 92.90934,
+     "talent_sd": 0.04442,
+     "player_seasons": 3053,
+     "half_r": 0.56123
+    },
+    "bb": {
+     "M": 199.54438,
+     "talent_sd": 0.02027,
+     "player_seasons": 3053,
+     "half_r": 0.3733
+    },
+    "woba": {
+     "M": 472.85403,
+     "talent_sd": 0.02476,
+     "player_seasons": 3051,
+     "half_r": 0.19931
+    },
+    "xwoba": {
+     "M": 286.19388,
+     "talent_sd": 0.02277,
+     "player_seasons": 3051,
+     "half_r": 0.29233
+    }
+   }
+  },
+  "constants_across_players": {
+   "AAA": {
+    "velo": {
+     "M": 0.65755,
+     "talent_sd": 2.26267,
+     "player_seasons": 4011
+    },
+    "ivb": {
+     "M": 1.74804,
+     "talent_sd": 2.44053,
+     "player_seasons": 3706
+    },
+    "ext": {
+     "M": 0.28277,
+     "talent_sd": 0.39543,
+     "player_seasons": 4011
+    },
+    "whiff": {
+     "M": 198.2106,
+     "talent_sd": 0.0392,
+     "player_seasons": 4768
+    },
+    "csw": {
+     "M": 797.18525,
+     "talent_sd": 0.01889,
+     "player_seasons": 4958
+    },
+    "chase": {
+     "M": 488.83175,
+     "talent_sd": 0.02417,
+     "player_seasons": 4863
+    },
+    "k": {
+     "M": 207.57224,
+     "talent_sd": 0.03719,
+     "player_seasons": 4590
+    },
+    "bb": {
+     "M": 223.59563,
+     "talent_sd": 0.02646,
+     "player_seasons": 4590
+    },
+    "woba": {
+     "M": 9581.60312,
+     "talent_sd": 0.0063,
+     "player_seasons": 4583
+    },
+    "xwoba": {
+     "M": 1278.06074,
+     "talent_sd": 0.0119,
+     "player_seasons": 4583
+    }
+   },
+   "MLB": {
+    "velo": {
+     "M": 0.0,
+     "talent_sd": 2.54285,
+     "player_seasons": 2947
+    },
+    "ivb": {
+     "M": 3.56092,
+     "talent_sd": 2.3884,
+     "player_seasons": 2738
+    },
+    "ext": {
+     "M": 0.0,
+     "talent_sd": 0.43109,
+     "player_seasons": 2947
+    },
+    "whiff": {
+     "M": 227.20335,
+     "talent_sd": 0.03822,
+     "player_seasons": 3305
+    },
+    "csw": {
+     "M": 885.00674,
+     "talent_sd": 0.01798,
+     "player_seasons": 3425
+    },
+    "chase": {
+     "M": 378.73704,
+     "talent_sd": 0.0256,
+     "player_seasons": 3356
+    },
+    "k": {
+     "M": 167.55055,
+     "talent_sd": 0.04017,
+     "player_seasons": 3229
+    },
+    "bb": {
+     "M": 663.63144,
+     "talent_sd": 0.01415,
+     "player_seasons": 3229
+    },
+    "woba": {
+     "M": null,
+     "talent_sd": 0.0,
+     "player_seasons": 3226
+    },
+    "xwoba": {
+     "M": 731.32806,
+     "talent_sd": 0.01678,
+     "player_seasons": 3226
+    }
+   }
+  },
+  "level_means": {
+   "AAA": {
+    "2023": {
+     "velo": 93.05727,
+     "ivb": 14.55289,
+     "ext": 6.28876,
+     "whiff": 0.25186,
+     "csw": 0.26753,
+     "chase": 0.29291,
+     "k": 0.22394,
+     "bb": 0.11865,
+     "woba": 0.36341,
+     "xwoba": 0.31833
+    },
+    "2024": {
+     "velo": 93.03173,
+     "ivb": 14.60517,
+     "ext": 6.29717,
+     "whiff": 0.24786,
+     "csw": 0.26984,
+     "chase": 0.28349,
+     "k": 0.22891,
+     "bb": 0.1081,
+     "woba": 0.35221,
+     "xwoba": 0.30858
+    },
+    "2025": {
+     "velo": 93.43802,
+     "ivb": 14.5131,
+     "ext": 6.33415,
+     "whiff": 0.24569,
+     "csw": 0.26892,
+     "chase": 0.27986,
+     "k": 0.22611,
+     "bb": 0.10817,
+     "woba": 0.34908,
+     "xwoba": 0.30647
+    },
+    "2026": {
+     "velo": 93.58661,
+     "ivb": 14.35673,
+     "ext": 6.33566,
+     "whiff": 0.23753,
+     "csw": 0.26592,
+     "chase": 0.27504,
+     "k": 0.22284,
+     "bb": 0.1108,
+     "woba": 0.35019,
+     "xwoba": 0.30991
+    }
+   },
+   "MLB": {
+    "2023": {
+     "velo": 94.25344,
+     "ivb": 15.2891,
+     "ext": 6.45561,
+     "whiff": 0.23699,
+     "csw": 0.27547,
+     "chase": 0.28508,
+     "k": 0.22711,
+     "bb": 0.08335,
+     "woba": 0.32911,
+     "xwoba": 0.32054
+    },
+    "2024": {
+     "velo": 94.26317,
+     "ivb": 15.27771,
+     "ext": 6.45489,
+     "whiff": 0.23214,
+     "csw": 0.27376,
+     "chase": 0.28395,
+     "k": 0.22566,
+     "bb": 0.07904,
+     "woba": 0.31996,
+     "xwoba": 0.3159
+    },
+    "2025": {
+     "velo": 94.51139,
+     "ivb": 15.48057,
+     "ext": 6.42647,
+     "whiff": 0.23153,
+     "csw": 0.27195,
+     "chase": 0.28104,
+     "k": 0.22265,
+     "bb": 0.08103,
+     "woba": 0.32217,
+     "xwoba": 0.31606
+    },
+    "2026": {
+     "velo": 94.63892,
+     "ivb": 15.25998,
+     "ext": 6.43604,
+     "whiff": 0.22903,
+     "csw": 0.26969,
+     "chase": 0.30279,
+     "k": 0.22122,
+     "bb": 0.08589,
+     "woba": 0.32364,
+     "xwoba": 0.31462
+    }
+   }
+  },
+  "league_offset": {
+   "hardhit": {
+    "league_offset": -0.01678,
+    "movers": 379
+   },
+   "chase": {
+    "league_offset": -0.0067,
+    "movers": 554
+   },
+   "zcontact": {
+    "league_offset": 0.01004,
+    "movers": 461
+   },
+   "whiff": {
+    "league_offset": -0.01358,
+    "movers": 530
+   },
+   "csw": {
+    "league_offset": -0.00689,
+    "movers": 617
+   },
+   "k": {
+    "league_offset": -0.00743,
+    "movers": 442
+   },
+   "bb": {
+    "league_offset": -0.00109,
+    "movers": 442
+   },
+   "woba": {
+    "league_offset": 0.0106,
+    "movers": 440
+   },
+   "xwoba": {
+    "league_offset": -0.00302,
+    "movers": 440
+   },
+   "ev": {
+    "league_offset": -0.64472,
+    "movers": 379
+   },
+   "velo": {
+    "league_offset": 0.17311,
+    "movers": 523
+   },
+   "ivb": {
+    "league_offset": -1.2418,
+    "movers": 419
+   },
+   "ext": {
+    "league_offset": 0.01314,
+    "movers": 521
+   }
+  },
+  "parks": {
+   "ivb": {
+    "low": {
+     "ABQ": -2.4493,
+     "SL25": -2.21486,
+     "RNO": -1.97048,
+     "SL": -1.73657
+    },
+    "high": {
+     "SAC": 0.99407,
+     "TAC": 0.87574,
+     "WOR": 0.79377,
+     "ROC": 0.75382
+    },
+    "sd": 0.97936
+   },
+   "velo": {
+    "low": {
+     "IOW": -0.34784,
+     "SYR": -0.33615,
+     "NOR": -0.31877,
+     "OMA": -0.31256
+    },
+    "high": {
+     "ELP": 0.50736,
+     "LV": 0.45682,
+     "COL": 0.2321,
+     "ABQ": 0.19717
+    },
+    "sd": 0.19993
+   },
+   "woba": {
+    "low": {
+     "SAC": -0.02456,
+     "SUG": -0.02412,
+     "RR": -0.02399,
+     "TOL": -0.02326
+    },
+    "high": {
+     "RNO": 0.03973,
+     "LV": 0.03361,
+     "ABQ": 0.03103,
+     "ELP": 0.02741
+    },
+    "sd": 0.01877
+   },
+   "xwoba": {
+    "low": {
+     "DUR": -0.01866,
+     "RR": -0.01639,
+     "SAC": -0.00863,
+     "TAC": -0.00647
+    },
+    "high": {
+     "RNO": 0.01552,
+     "LOU": 0.01132,
+     "LHV": 0.0098,
+     "STP": 0.0081
+    },
+    "sd": 0.00733
+   },
+   "whiff": {
+    "low": {
+     "RNO": -0.02839,
+     "OKC": -0.02191,
+     "SL": -0.01561,
+     "ELP": -0.01546
+    },
+    "high": {
+     "DUR": 0.03718,
+     "TOL": 0.02164,
+     "IND": 0.02013,
+     "JAX": 0.01395
+    },
+    "sd": 0.01336
+   },
+   "k": {
+    "low": {
+     "RNO": -0.02841,
+     "SL": -0.02044,
+     "ELP": -0.0176,
+     "OKC": -0.01456
+    },
+    "high": {
+     "DUR": 0.03123,
+     "TOL": 0.02575,
+     "JAX": 0.02301,
+     "SAC": 0.01774
+    },
+    "sd": 0.01387
+   }
+  },
+  "pairs": {
+   "call_ups": 306,
+   "call_up_players": 286,
+   "all_same_season": 778,
+   "next_season": 577,
+   "called_with_triple_a_floor": 542,
+   "call_ups_by_season": {
+    "2023": 84,
+    "2024": 69,
+    "2025": 78,
+    "2026": 75
+   }
+  },
+  "translation": {
+   "velo": {
+    "pairs": 304,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 17.10855,
+    "mean_n_mlb": 14.44737,
+    "by_season": {
+     "2023": {
+      "delta": 0.31106,
+      "se": 0.08329,
+      "pairs": 83
+     },
+     "2024": {
+      "delta": 0.23384,
+      "se": 0.07191,
+      "pairs": 68
+     },
+     "2025": {
+      "delta": 0.40026,
+      "se": 0.07036,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.18174,
+      "se": 0.07807,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.26501,
+      "se": 0.06121,
+      "pairs": 104
+     },
+     "il": {
+      "delta": 0.29491,
+      "se": 0.04934,
+      "pairs": 200
+     }
+    },
+    "delta": 0.28507,
+    "delta_ci": [
+     0.20751,
+     0.35523
+    ],
+    "delta_regressed": 0.28582,
+    "delta_regressed_ci": [
+     0.20837,
+     0.35471
+    ],
+    "slope": 0.97078,
+    "slope_ci": [
+     0.93864,
+     1.00404
+    ],
+    "r": 0.96016,
+    "r_ci": [
+     0.9488,
+     0.96939
+    ],
+    "r_talent": 0.96599,
+    "r_talent_ci": [
+     0.95444,
+     0.97529
+    ],
+    "aaa_mean": 93.60167,
+    "mlb_mean": 93.88675
+   },
+   "ivb": {
+    "pairs": 289,
+    "players": 271,
+    "abs_sensitive": false,
+    "mean_n_aaa": 16.18685,
+    "mean_n_mlb": 13.609,
+    "by_season": {
+     "2023": {
+      "delta": 0.00339,
+      "se": 0.10315,
+      "pairs": 77
+     },
+     "2024": {
+      "delta": 0.32233,
+      "se": 0.14545,
+      "pairs": 66
+     },
+     "2025": {
+      "delta": 0.48253,
+      "se": 0.08627,
+      "pairs": 73
+     },
+     "2026": {
+      "delta": 0.25376,
+      "se": 0.09833,
+      "pairs": 73
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.3644,
+      "se": 0.0952,
+      "pairs": 97
+     },
+     "il": {
+      "delta": 0.21358,
+      "se": 0.0666,
+      "pairs": 192
+     }
+    },
+    "delta": 0.26329,
+    "delta_ci": [
+     0.15178,
+     0.36857
+    ],
+    "delta_regressed": 0.26586,
+    "delta_regressed_ci": [
+     0.15555,
+     0.36977
+    ],
+    "slope": 0.95193,
+    "slope_ci": [
+     0.91156,
+     0.99039
+    ],
+    "r": 0.93727,
+    "r_ci": [
+     0.91478,
+     0.9548
+    ],
+    "r_talent": 0.95001,
+    "r_talent_ci": [
+     0.9271,
+     0.96755
+    ],
+    "aaa_mean": 14.65713,
+    "mlb_mean": 14.92041
+   },
+   "ext": {
+    "pairs": 304,
+    "players": 284,
+    "abs_sensitive": false,
+    "mean_n_aaa": 17.10855,
+    "mean_n_mlb": 14.44737,
+    "by_season": {
+     "2023": {
+      "delta": 0.10805,
+      "se": 0.01104,
+      "pairs": 83
+     },
+     "2024": {
+      "delta": 0.09084,
+      "se": 0.01026,
+      "pairs": 68
+     },
+     "2025": {
+      "delta": 0.08085,
+      "se": 0.00968,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.07103,
+      "se": 0.01128,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.07503,
+      "se": 0.00923,
+      "pairs": 104
+     },
+     "il": {
+      "delta": 0.09427,
+      "se": 0.00666,
+      "pairs": 200
+     }
+    },
+    "delta": 0.08794,
+    "delta_ci": [
+     0.07765,
+     0.09813
+    ],
+    "delta_regressed": 0.08811,
+    "delta_regressed_ci": [
+     0.0779,
+     0.09821
+    ],
+    "slope": 0.97525,
+    "slope_ci": [
+     0.94806,
+     1.00437
+    ],
+    "r": 0.97245,
+    "r_ci": [
+     0.96557,
+     0.97833
+    ],
+    "r_talent": 0.97631,
+    "r_talent_ci": [
+     0.96933,
+     0.98225
+    ],
+    "aaa_mean": 6.34758,
+    "mlb_mean": 6.43552
+   },
+   "whiff": {
+    "pairs": 306,
+    "players": 286,
+    "abs_sensitive": false,
+    "mean_n_aaa": 360.87908,
+    "mean_n_mlb": 275.9183,
+    "by_season": {
+     "2023": {
+      "delta": -0.04992,
+      "se": 0.00483,
+      "pairs": 84
+     },
+     "2024": {
+      "delta": -0.03584,
+      "se": 0.00489,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.03635,
+      "se": 0.00428,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.03177,
+      "se": 0.00508,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.03989,
+      "se": 0.00423,
+      "pairs": 105
+     },
+     "il": {
+      "delta": -0.03852,
+      "se": 0.00295,
+      "pairs": 201
+     }
+    },
+    "delta": -0.03898,
+    "delta_ci": [
+     -0.04359,
+     -0.0339
+    ],
+    "delta_regressed": -0.03516,
+    "delta_regressed_ci": [
+     -0.03933,
+     -0.03047
+    ],
+    "slope": 0.82066,
+    "slope_ci": [
+     0.69659,
+     0.95397
+    ],
+    "r": 0.59003,
+    "r_ci": [
+     0.5289,
+     0.65366
+    ],
+    "r_talent": 0.82916,
+    "r_talent_ci": [
+     0.74428,
+     0.91733
+    ],
+    "aaa_mean": 0.25844,
+    "mlb_mean": 0.21945
+   },
+   "csw": {
+    "pairs": 306,
+    "players": 286,
+    "abs_sensitive": true,
+    "mean_n_aaa": 777.02941,
+    "mean_n_mlb": 586.42157,
+    "by_season": {
+     "2023": {
+      "delta": -0.01707,
+      "se": 0.00315,
+      "pairs": 84
+     },
+     "2024": {
+      "delta": -0.01306,
+      "se": 0.00329,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.01385,
+      "se": 0.00325,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.01576,
+      "se": 0.00335,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.01712,
+      "se": 0.00293,
+      "pairs": 105
+     },
+     "il": {
+      "delta": -0.01392,
+      "se": 0.00196,
+      "pairs": 201
+     }
+    },
+    "delta": -0.015,
+    "delta_ci": [
+     -0.01823,
+     -0.01184
+    ],
+    "delta_regressed": -0.0101,
+    "delta_regressed_ci": [
+     -0.01289,
+     -0.00741
+    ],
+    "slope": 0.82531,
+    "slope_ci": [
+     0.66108,
+     0.99465
+    ],
+    "r": 0.48657,
+    "r_ci": [
+     0.4039,
+     0.5621
+    ],
+    "r_talent": 0.78969,
+    "r_talent_ci": [
+     0.65339,
+     0.91404
+    ],
+    "aaa_mean": 0.28149,
+    "mlb_mean": 0.26648
+   },
+   "chase": {
+    "pairs": 306,
+    "players": 286,
+    "abs_sensitive": true,
+    "mean_n_aaa": 411.08824,
+    "mean_n_mlb": 293.60131,
+    "by_season": {
+     "2023": {
+      "delta": -0.03123,
+      "se": 0.00465,
+      "pairs": 84
+     },
+     "2024": {
+      "delta": -0.01813,
+      "se": 0.00532,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.02129,
+      "se": 0.00477,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.00575,
+      "se": 0.0055,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.02263,
+      "se": 0.00453,
+      "pairs": 105
+     },
+     "il": {
+      "delta": -0.01466,
+      "se": 0.00325,
+      "pairs": 201
+     }
+    },
+    "delta": -0.01734,
+    "delta_ci": [
+     -0.02242,
+     -0.01218
+    ],
+    "delta_regressed": -0.01304,
+    "delta_regressed_ci": [
+     -0.01741,
+     -0.00842
+    ],
+    "slope": 0.36321,
+    "slope_ci": [
+     0.1583,
+     0.56878
+    ],
+    "r": 0.20974,
+    "r_ci": [
+     0.10314,
+     0.30836
+    ],
+    "r_talent": 0.39334,
+    "r_talent_ci": [
+     0.19264,
+     0.5796
+    ],
+    "aaa_mean": 0.29392,
+    "mlb_mean": 0.27659
+   },
+   "k": {
+    "pairs": 306,
+    "players": 286,
+    "abs_sensitive": false,
+    "mean_n_aaa": 198.35948,
+    "mean_n_mlb": 151.20261,
+    "by_season": {
+     "2023": {
+      "delta": -0.04674,
+      "se": 0.00563,
+      "pairs": 84
+     },
+     "2024": {
+      "delta": -0.03504,
+      "se": 0.00656,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.03906,
+      "se": 0.00579,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.04708,
+      "se": 0.0066,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.0506,
+      "se": 0.0049,
+      "pairs": 105
+     },
+     "il": {
+      "delta": -0.03767,
+      "se": 0.00386,
+      "pairs": 201
+     }
+    },
+    "delta": -0.04207,
+    "delta_ci": [
+     -0.04786,
+     -0.03579
+    ],
+    "delta_regressed": -0.03277,
+    "delta_regressed_ci": [
+     -0.03779,
+     -0.02731
+    ],
+    "slope": 0.7864,
+    "slope_ci": [
+     0.64575,
+     0.92957
+    ],
+    "r": 0.5429,
+    "r_ci": [
+     0.46491,
+     0.62024
+    ],
+    "r_talent": 0.84466,
+    "r_talent_ci": [
+     0.72685,
+     0.96159
+    ],
+    "aaa_mean": 0.25116,
+    "mlb_mean": 0.20909
+   },
+   "bb": {
+    "pairs": 306,
+    "players": 286,
+    "abs_sensitive": true,
+    "mean_n_aaa": 198.35948,
+    "mean_n_mlb": 151.20261,
+    "by_season": {
+     "2023": {
+      "delta": -0.01609,
+      "se": 0.00365,
+      "pairs": 84
+     },
+     "2024": {
+      "delta": -0.01814,
+      "se": 0.00381,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": -0.00579,
+      "se": 0.00352,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": -0.00499,
+      "se": 0.00442,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.00804,
+      "se": 0.00315,
+      "pairs": 105
+     },
+     "il": {
+      "delta": -0.01298,
+      "se": 0.00246,
+      "pairs": 201
+     }
+    },
+    "delta": -0.0113,
+    "delta_ci": [
+     -0.01523,
+     -0.00757
+    ],
+    "delta_regressed": -0.01636,
+    "delta_regressed_ci": [
+     -0.01978,
+     -0.01302
+    ],
+    "slope": 0.71648,
+    "slope_ci": [
+     0.51993,
+     0.9127
+    ],
+    "r": 0.41816,
+    "r_ci": [
+     0.31971,
+     0.50707
+    ],
+    "r_talent": 0.79115,
+    "r_talent_ci": [
+     0.6012,
+     0.9602
+    ],
+    "aaa_mean": 0.0971,
+    "mlb_mean": 0.08579
+   },
+   "woba": {
+    "pairs": 306,
+    "players": 286,
+    "abs_sensitive": false,
+    "mean_n_aaa": 196.09804,
+    "mean_n_mlb": 150.11438,
+    "by_season": {
+     "2023": {
+      "delta": -0.00178,
+      "se": 0.00698,
+      "pairs": 84
+     },
+     "2024": {
+      "delta": -0.0007,
+      "se": 0.00795,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": 0.01034,
+      "se": 0.0067,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.01155,
+      "se": 0.00765,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.01237,
+      "se": 0.00646,
+      "pairs": 105
+     },
+     "il": {
+      "delta": 0.00075,
+      "se": 0.00441,
+      "pairs": 201
+     }
+    },
+    "delta": 0.0047,
+    "delta_ci": [
+     -0.00257,
+     0.01192
+    ],
+    "delta_regressed": -0.00945,
+    "delta_regressed_ci": [
+     -0.01486,
+     -0.00394
+    ],
+    "slope": 0.3424,
+    "slope_ci": [
+     -0.00225,
+     0.63598
+    ],
+    "r": 0.09432,
+    "r_ci": [
+     -0.01137,
+     0.18516
+    ],
+    "r_talent": 0.31645,
+    "r_talent_ci": [
+     -0.03852,
+     0.61736
+    ],
+    "aaa_mean": 0.33349,
+    "mlb_mean": 0.33819
+   },
+   "xwoba": {
+    "pairs": 306,
+    "players": 286,
+    "abs_sensitive": false,
+    "mean_n_aaa": 196.09804,
+    "mean_n_mlb": 150.11438,
+    "by_season": {
+     "2023": {
+      "delta": 0.02697,
+      "se": 0.00472,
+      "pairs": 84
+     },
+     "2024": {
+      "delta": 0.03007,
+      "se": 0.0058,
+      "pairs": 69
+     },
+     "2025": {
+      "delta": 0.0328,
+      "se": 0.00493,
+      "pairs": 78
+     },
+     "2026": {
+      "delta": 0.02364,
+      "se": 0.00547,
+      "pairs": 75
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.03786,
+      "se": 0.00444,
+      "pairs": 105
+     },
+     "il": {
+      "delta": 0.0237,
+      "se": 0.00317,
+      "pairs": 201
+     }
+    },
+    "delta": 0.02852,
+    "delta_ci": [
+     0.0232,
+     0.03353
+    ],
+    "delta_regressed": 0.01957,
+    "delta_regressed_ci": [
+     0.01522,
+     0.02369
+    ],
+    "slope": 0.4652,
+    "slope_ci": [
+     0.15266,
+     0.81218
+    ],
+    "r": 0.15319,
+    "r_ci": [
+     0.04409,
+     0.25889
+    ],
+    "r_talent": 0.38531,
+    "r_talent_ci": [
+     0.11261,
+     0.65264
+    ],
+    "aaa_mean": 0.29582,
+    "mlb_mean": 0.32433
+   }
+  },
+  "translation_all_pairs": {
+   "velo": {
+    "pairs": 775,
+    "players": 609,
+    "abs_sensitive": false,
+    "mean_n_aaa": 21.5871,
+    "mean_n_mlb": 15.88774,
+    "by_season": {
+     "2023": {
+      "delta": 0.26685,
+      "se": 0.04092,
+      "pairs": 213
+     },
+     "2024": {
+      "delta": 0.19632,
+      "se": 0.04738,
+      "pairs": 180
+     },
+     "2025": {
+      "delta": 0.25002,
+      "se": 0.043,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": 0.20835,
+      "se": 0.04152,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.19115,
+      "se": 0.03576,
+      "pairs": 252
+     },
+     "il": {
+      "delta": 0.25303,
+      "se": 0.02688,
+      "pairs": 523
+     }
+    },
+    "delta": 0.23272,
+    "delta_ci": [
+     0.19081,
+     0.27505
+    ],
+    "delta_regressed": 0.23391,
+    "delta_regressed_ci": [
+     0.19179,
+     0.27614
+    ],
+    "slope": 0.95861,
+    "slope_ci": [
+     0.94145,
+     0.97468
+    ],
+    "r": 0.96921,
+    "r_ci": [
+     0.96207,
+     0.97477
+    ],
+    "r_talent": 0.9742,
+    "r_talent_ci": [
+     0.96696,
+     0.97994
+    ],
+    "aaa_mean": 93.71929,
+    "mlb_mean": 93.95201
+   },
+   "ivb": {
+    "pairs": 725,
+    "players": 579,
+    "abs_sensitive": false,
+    "mean_n_aaa": 20.59724,
+    "mean_n_mlb": 14.85241,
+    "by_season": {
+     "2023": {
+      "delta": 0.30486,
+      "se": 0.0561,
+      "pairs": 195
+     },
+     "2024": {
+      "delta": 0.48943,
+      "se": 0.06155,
+      "pairs": 166
+     },
+     "2025": {
+      "delta": 0.5868,
+      "se": 0.0505,
+      "pairs": 189
+     },
+     "2026": {
+      "delta": 0.42254,
+      "se": 0.05265,
+      "pairs": 175
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.51286,
+      "se": 0.05155,
+      "pairs": 229
+     },
+     "il": {
+      "delta": 0.41944,
+      "se": 0.0329,
+      "pairs": 496
+     }
+    },
+    "delta": 0.44949,
+    "delta_ci": [
+     0.38994,
+     0.50062
+    ],
+    "delta_regressed": 0.45065,
+    "delta_regressed_ci": [
+     0.39191,
+     0.50312
+    ],
+    "slope": 1.00233,
+    "slope_ci": [
+     0.9804,
+     1.02828
+    ],
+    "r": 0.95973,
+    "r_ci": [
+     0.95008,
+     0.96759
+    ],
+    "r_talent": 0.97094,
+    "r_talent_ci": [
+     0.96142,
+     0.97879
+    ],
+    "aaa_mean": 14.59534,
+    "mlb_mean": 15.04483
+   },
+   "ext": {
+    "pairs": 775,
+    "players": 609,
+    "abs_sensitive": false,
+    "mean_n_aaa": 21.5871,
+    "mean_n_mlb": 15.88774,
+    "by_season": {
+     "2023": {
+      "delta": 0.10634,
+      "se": 0.00605,
+      "pairs": 213
+     },
+     "2024": {
+      "delta": 0.09919,
+      "se": 0.006,
+      "pairs": 180
+     },
+     "2025": {
+      "delta": 0.09105,
+      "se": 0.0056,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": 0.08433,
+      "se": 0.00588,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.08756,
+      "se": 0.00524,
+      "pairs": 252
+     },
+     "il": {
+      "delta": 0.0993,
+      "se": 0.0036,
+      "pairs": 523
+     }
+    },
+    "delta": 0.09544,
+    "delta_ci": [
+     0.0896,
+     0.10158
+    ],
+    "delta_regressed": 0.09549,
+    "delta_regressed_ci": [
+     0.08962,
+     0.10156
+    ],
+    "slope": 0.99598,
+    "slope_ci": [
+     0.98035,
+     1.01394
+    ],
+    "r": 0.98168,
+    "r_ci": [
+     0.97841,
+     0.98545
+    ],
+    "r_talent": 0.98504,
+    "r_talent_ci": [
+     0.98173,
+     0.98877
+    ],
+    "aaa_mean": 6.32281,
+    "mlb_mean": 6.41826
+   },
+   "whiff": {
+    "pairs": 778,
+    "players": 611,
+    "abs_sensitive": false,
+    "mean_n_aaa": 400.70823,
+    "mean_n_mlb": 280.13368,
+    "by_season": {
+     "2023": {
+      "delta": -0.04588,
+      "se": 0.003,
+      "pairs": 215
+     },
+     "2024": {
+      "delta": -0.04501,
+      "se": 0.00324,
+      "pairs": 181
+     },
+     "2025": {
+      "delta": -0.03444,
+      "se": 0.00298,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": -0.03178,
+      "se": 0.00322,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.04293,
+      "se": 0.00268,
+      "pairs": 253
+     },
+     "il": {
+      "delta": -0.03803,
+      "se": 0.00193,
+      "pairs": 525
+     }
+    },
+    "delta": -0.03966,
+    "delta_ci": [
+     -0.0426,
+     -0.03686
+    ],
+    "delta_regressed": -0.03646,
+    "delta_regressed_ci": [
+     -0.03889,
+     -0.03378
+    ],
+    "slope": 0.74387,
+    "slope_ci": [
+     0.65942,
+     0.81721
+    ],
+    "r": 0.56776,
+    "r_ci": [
+     0.51723,
+     0.60846
+    ],
+    "r_talent": 0.78477,
+    "r_talent_ci": [
+     0.71455,
+     0.83699
+    ],
+    "aaa_mean": 0.25648,
+    "mlb_mean": 0.21682
+   },
+   "csw": {
+    "pairs": 778,
+    "players": 611,
+    "abs_sensitive": true,
+    "mean_n_aaa": 859.14524,
+    "mean_n_mlb": 598.61568,
+    "by_season": {
+     "2023": {
+      "delta": -0.01395,
+      "se": 0.00188,
+      "pairs": 215
+     },
+     "2024": {
+      "delta": -0.01652,
+      "se": 0.00213,
+      "pairs": 181
+     },
+     "2025": {
+      "delta": -0.0147,
+      "se": 0.00203,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": -0.01415,
+      "se": 0.00205,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.01655,
+      "se": 0.00169,
+      "pairs": 253
+     },
+     "il": {
+      "delta": -0.01393,
+      "se": 0.00126,
+      "pairs": 525
+     }
+    },
+    "delta": -0.0148,
+    "delta_ci": [
+     -0.01667,
+     -0.01293
+    ],
+    "delta_regressed": -0.01126,
+    "delta_regressed_ci": [
+     -0.01306,
+     -0.0095
+    ],
+    "slope": 0.66775,
+    "slope_ci": [
+     0.57467,
+     0.74772
+    ],
+    "r": 0.45191,
+    "r_ci": [
+     0.39854,
+     0.50139
+    ],
+    "r_talent": 0.71755,
+    "r_talent_ci": [
+     0.63146,
+     0.7936
+    ],
+    "aaa_mean": 0.2776,
+    "mlb_mean": 0.26279
+   },
+   "chase": {
+    "pairs": 778,
+    "players": 611,
+    "abs_sensitive": true,
+    "mean_n_aaa": 457.31234,
+    "mean_n_mlb": 302.23907,
+    "by_season": {
+     "2023": {
+      "delta": -0.0353,
+      "se": 0.00286,
+      "pairs": 215
+     },
+     "2024": {
+      "delta": -0.02745,
+      "se": 0.00329,
+      "pairs": 181
+     },
+     "2025": {
+      "delta": -0.02446,
+      "se": 0.00288,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": -0.00049,
+      "se": 0.00323,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.03096,
+      "se": 0.00267,
+      "pairs": 253
+     },
+     "il": {
+      "delta": -0.01909,
+      "se": 0.00197,
+      "pairs": 525
+     }
+    },
+    "delta": -0.02305,
+    "delta_ci": [
+     -0.0258,
+     -0.02029
+    ],
+    "delta_regressed": -0.01812,
+    "delta_regressed_ci": [
+     -0.02084,
+     -0.01549
+    ],
+    "slope": 0.47315,
+    "slope_ci": [
+     0.35457,
+     0.59878
+    ],
+    "r": 0.27993,
+    "r_ci": [
+     0.22645,
+     0.34506
+    ],
+    "r_talent": 0.5096,
+    "r_talent_ci": [
+     0.4112,
+     0.62843
+    ],
+    "aaa_mean": 0.2954,
+    "mlb_mean": 0.27236
+   },
+   "k": {
+    "pairs": 778,
+    "players": 611,
+    "abs_sensitive": false,
+    "mean_n_aaa": 219.8599,
+    "mean_n_mlb": 153.93959,
+    "by_season": {
+     "2023": {
+      "delta": -0.04473,
+      "se": 0.00386,
+      "pairs": 215
+     },
+     "2024": {
+      "delta": -0.04784,
+      "se": 0.00394,
+      "pairs": 181
+     },
+     "2025": {
+      "delta": -0.03812,
+      "se": 0.00388,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": -0.04505,
+      "se": 0.004,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.05116,
+      "se": 0.00343,
+      "pairs": 253
+     },
+     "il": {
+      "delta": -0.0402,
+      "se": 0.00238,
+      "pairs": 525
+     }
+    },
+    "delta": -0.04386,
+    "delta_ci": [
+     -0.0477,
+     -0.04004
+    ],
+    "delta_regressed": -0.03699,
+    "delta_regressed_ci": [
+     -0.04009,
+     -0.03374
+    ],
+    "slope": 0.67431,
+    "slope_ci": [
+     0.59986,
+     0.7589
+    ],
+    "r": 0.48149,
+    "r_ci": [
+     0.43277,
+     0.5336
+    ],
+    "r_talent": 0.73378,
+    "r_talent_ci": [
+     0.66088,
+     0.81885
+    ],
+    "aaa_mean": 0.24453,
+    "mlb_mean": 0.20066
+   },
+   "bb": {
+    "pairs": 778,
+    "players": 611,
+    "abs_sensitive": true,
+    "mean_n_aaa": 219.8599,
+    "mean_n_mlb": 153.93959,
+    "by_season": {
+     "2023": {
+      "delta": -0.01304,
+      "se": 0.00244,
+      "pairs": 215
+     },
+     "2024": {
+      "delta": -0.00779,
+      "se": 0.00246,
+      "pairs": 181
+     },
+     "2025": {
+      "delta": -0.005,
+      "se": 0.00218,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": -0.00055,
+      "se": 0.00258,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.00784,
+      "se": 0.00194,
+      "pairs": 253
+     },
+     "il": {
+      "delta": -0.00655,
+      "se": 0.00156,
+      "pairs": 525
+     }
+    },
+    "delta": -0.00698,
+    "delta_ci": [
+     -0.00905,
+     -0.00455
+    ],
+    "delta_regressed": -0.01126,
+    "delta_regressed_ci": [
+     -0.01332,
+     -0.00914
+    ],
+    "slope": 0.76822,
+    "slope_ci": [
+     0.65066,
+     0.8818
+    ],
+    "r": 0.46951,
+    "r_ci": [
+     0.4083,
+     0.52789
+    ],
+    "r_talent": 0.866,
+    "r_talent_ci": [
+     0.75558,
+     0.97212
+    ],
+    "aaa_mean": 0.09849,
+    "mlb_mean": 0.09151
+   },
+   "woba": {
+    "pairs": 778,
+    "players": 611,
+    "abs_sensitive": false,
+    "mean_n_aaa": 217.58612,
+    "mean_n_mlb": 152.7545,
+    "by_season": {
+     "2023": {
+      "delta": 0.00722,
+      "se": 0.00413,
+      "pairs": 215
+     },
+     "2024": {
+      "delta": 0.01639,
+      "se": 0.00457,
+      "pairs": 181
+     },
+     "2025": {
+      "delta": 0.02073,
+      "se": 0.00457,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": 0.01742,
+      "se": 0.00459,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.02179,
+      "se": 0.00391,
+      "pairs": 253
+     },
+     "il": {
+      "delta": 0.01177,
+      "se": 0.00272,
+      "pairs": 525
+     }
+    },
+    "delta": 0.01512,
+    "delta_ci": [
+     0.01031,
+     0.01848
+    ],
+    "delta_regressed": 0.00293,
+    "delta_regressed_ci": [
+     -0.00101,
+     0.00577
+    ],
+    "slope": 0.43434,
+    "slope_ci": [
+     0.21001,
+     0.64296
+    ],
+    "r": 0.1443,
+    "r_ci": [
+     0.08942,
+     0.20829
+    ],
+    "r_talent": 0.46313,
+    "r_talent_ci": [
+     0.28368,
+     0.66768
+    ],
+    "aaa_mean": 0.33614,
+    "mlb_mean": 0.35126
+   },
+   "xwoba": {
+    "pairs": 778,
+    "players": 611,
+    "abs_sensitive": false,
+    "mean_n_aaa": 217.58612,
+    "mean_n_mlb": 152.7545,
+    "by_season": {
+     "2023": {
+      "delta": 0.03487,
+      "se": 0.00294,
+      "pairs": 215
+     },
+     "2024": {
+      "delta": 0.04256,
+      "se": 0.00334,
+      "pairs": 181
+     },
+     "2025": {
+      "delta": 0.04407,
+      "se": 0.00337,
+      "pairs": 201
+     },
+     "2026": {
+      "delta": 0.03626,
+      "se": 0.00332,
+      "pairs": 181
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.04487,
+      "se": 0.00272,
+      "pairs": 253
+     },
+     "il": {
+      "delta": 0.03663,
+      "se": 0.00201,
+      "pairs": 525
+     }
+    },
+    "delta": 0.03938,
+    "delta_ci": [
+     0.036,
+     0.04225
+    ],
+    "delta_regressed": 0.03048,
+    "delta_regressed_ci": [
+     0.02739,
+     0.03319
+    ],
+    "slope": 0.47738,
+    "slope_ci": [
+     0.30089,
+     0.69745
+    ],
+    "r": 0.17989,
+    "r_ci": [
+     0.11609,
+     0.24844
+    ],
+    "r_talent": 0.43594,
+    "r_talent_ci": [
+     0.28149,
+     0.60169
+    ],
+    "aaa_mean": 0.29572,
+    "mlb_mean": 0.3351
+   }
+  },
+  "translation_next_season": {
+   "velo": {
+    "pairs": 574,
+    "players": 451,
+    "abs_sensitive": false,
+    "mean_n_aaa": 23.67073,
+    "mean_n_mlb": 26.86934,
+    "by_season": {
+     "2023": {
+      "delta": 0.35928,
+      "se": 0.08458,
+      "pairs": 186
+     },
+     "2024": {
+      "delta": 0.66272,
+      "se": 0.08661,
+      "pairs": 196
+     },
+     "2025": {
+      "delta": 0.41605,
+      "se": 0.06534,
+      "pairs": 192
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.42268,
+      "se": 0.07746,
+      "pairs": 182
+     },
+     "il": {
+      "delta": 0.51171,
+      "se": 0.05755,
+      "pairs": 392
+     }
+    },
+    "delta": 0.4836,
+    "delta_ci": [
+     0.39544,
+     0.57684
+    ],
+    "delta_regressed": 0.48564,
+    "delta_regressed_ci": [
+     0.3975,
+     0.57814
+    ],
+    "slope": 0.95414,
+    "slope_ci": [
+     0.91572,
+     0.99944
+    ],
+    "r": 0.90288,
+    "r_ci": [
+     0.87842,
+     0.92031
+    ],
+    "r_talent": 0.90641,
+    "r_talent_ci": [
+     0.88199,
+     0.92393
+    ],
+    "aaa_mean": 93.82123,
+    "mlb_mean": 94.30483
+   },
+   "ivb": {
+    "pairs": 535,
+    "players": 426,
+    "abs_sensitive": false,
+    "mean_n_aaa": 22.44486,
+    "mean_n_mlb": 24.97383,
+    "by_season": {
+     "2023": {
+      "delta": 0.43137,
+      "se": 0.09458,
+      "pairs": 169
+     },
+     "2024": {
+      "delta": 0.71074,
+      "se": 0.08051,
+      "pairs": 187
+     },
+     "2025": {
+      "delta": 0.49088,
+      "se": 0.07702,
+      "pairs": 179
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.56929,
+      "se": 0.09214,
+      "pairs": 171
+     },
+     "il": {
+      "delta": 0.54509,
+      "se": 0.05675,
+      "pairs": 364
+     }
+    },
+    "delta": 0.55285,
+    "delta_ci": [
+     0.47342,
+     0.65107
+    ],
+    "delta_regressed": 0.5529,
+    "delta_regressed_ci": [
+     0.47306,
+     0.65046
+    ],
+    "slope": 0.92441,
+    "slope_ci": [
+     0.87346,
+     0.97204
+    ],
+    "r": 0.90838,
+    "r_ci": [
+     0.88645,
+     0.92456
+    ],
+    "r_talent": 0.91628,
+    "r_talent_ci": [
+     0.89437,
+     0.93255
+    ],
+    "aaa_mean": 14.60392,
+    "mlb_mean": 15.15676
+   },
+   "ext": {
+    "pairs": 574,
+    "players": 451,
+    "abs_sensitive": false,
+    "mean_n_aaa": 23.67073,
+    "mean_n_mlb": 26.86934,
+    "by_season": {
+     "2023": {
+      "delta": 0.10034,
+      "se": 0.01188,
+      "pairs": 186
+     },
+     "2024": {
+      "delta": 0.08008,
+      "se": 0.00953,
+      "pairs": 196
+     },
+     "2025": {
+      "delta": 0.06374,
+      "se": 0.01143,
+      "pairs": 192
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.08337,
+      "se": 0.01009,
+      "pairs": 182
+     },
+     "il": {
+      "delta": 0.08042,
+      "se": 0.00802,
+      "pairs": 392
+     }
+    },
+    "delta": 0.08135,
+    "delta_ci": [
+     0.06918,
+     0.09566
+    ],
+    "delta_regressed": 0.08149,
+    "delta_regressed_ci": [
+     0.06933,
+     0.09581
+    ],
+    "slope": 0.97043,
+    "slope_ci": [
+     0.93766,
+     1.00209
+    ],
+    "r": 0.94566,
+    "r_ci": [
+     0.92905,
+     0.95587
+    ],
+    "r_talent": 0.94801,
+    "r_talent_ci": [
+     0.93137,
+     0.95823
+    ],
+    "aaa_mean": 6.36663,
+    "mlb_mean": 6.44799
+   },
+   "whiff": {
+    "pairs": 577,
+    "players": 454,
+    "abs_sensitive": false,
+    "mean_n_aaa": 449.67764,
+    "mean_n_mlb": 421.59099,
+    "by_season": {
+     "2023": {
+      "delta": -0.04396,
+      "se": 0.00317,
+      "pairs": 187
+     },
+     "2024": {
+      "delta": -0.02851,
+      "se": 0.00332,
+      "pairs": 197
+     },
+     "2025": {
+      "delta": -0.03333,
+      "se": 0.00327,
+      "pairs": 193
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.04184,
+      "se": 0.00346,
+      "pairs": 183
+     },
+     "il": {
+      "delta": -0.03207,
+      "se": 0.00227,
+      "pairs": 394
+     }
+    },
+    "delta": -0.03513,
+    "delta_ci": [
+     -0.03842,
+     -0.03067
+    ],
+    "delta_regressed": -0.03192,
+    "delta_regressed_ci": [
+     -0.03511,
+     -0.02767
+    ],
+    "slope": 0.63856,
+    "slope_ci": [
+     0.54934,
+     0.73791
+    ],
+    "r": 0.50331,
+    "r_ci": [
+     0.44011,
+     0.55695
+    ],
+    "r_talent": 0.64891,
+    "r_talent_ci": [
+     0.5682,
+     0.72028
+    ],
+    "aaa_mean": 0.25997,
+    "mlb_mean": 0.22484
+   },
+   "csw": {
+    "pairs": 577,
+    "players": 454,
+    "abs_sensitive": true,
+    "mean_n_aaa": 965.79549,
+    "mean_n_mlb": 892.41594,
+    "by_season": {
+     "2023": {
+      "delta": -0.00977,
+      "se": 0.00205,
+      "pairs": 187
+     },
+     "2024": {
+      "delta": -0.0089,
+      "se": 0.00199,
+      "pairs": 197
+     },
+     "2025": {
+      "delta": -0.01247,
+      "se": 0.00211,
+      "pairs": 193
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.01261,
+      "se": 0.00224,
+      "pairs": 183
+     },
+     "il": {
+      "delta": -0.00928,
+      "se": 0.00138,
+      "pairs": 394
+     }
+    },
+    "delta": -0.01033,
+    "delta_ci": [
+     -0.0126,
+     -0.00836
+    ],
+    "delta_regressed": -0.00695,
+    "delta_regressed_ci": [
+     -0.0088,
+     -0.00526
+    ],
+    "slope": 0.4646,
+    "slope_ci": [
+     0.35747,
+     0.56779
+    ],
+    "r": 0.33152,
+    "r_ci": [
+     0.25731,
+     0.39767
+    ],
+    "r_talent": 0.47829,
+    "r_talent_ci": [
+     0.37241,
+     0.57513
+    ],
+    "aaa_mean": 0.27852,
+    "mlb_mean": 0.2682
+   },
+   "chase": {
+    "pairs": 577,
+    "players": 454,
+    "abs_sensitive": true,
+    "mean_n_aaa": 516.12478,
+    "mean_n_mlb": 448.42981,
+    "by_season": {
+     "2023": {
+      "delta": -0.02555,
+      "se": 0.00308,
+      "pairs": 187
+     },
+     "2024": {
+      "delta": -0.02089,
+      "se": 0.003,
+      "pairs": 197
+     },
+     "2025": {
+      "delta": 0.00364,
+      "se": 0.0028,
+      "pairs": 193
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.01671,
+      "se": 0.00317,
+      "pairs": 183
+     },
+     "il": {
+      "delta": -0.01358,
+      "se": 0.00222,
+      "pairs": 394
+     }
+    },
+    "delta": -0.01456,
+    "delta_ci": [
+     -0.01752,
+     -0.01058
+    ],
+    "delta_regressed": -0.0108,
+    "delta_regressed_ci": [
+     -0.01361,
+     -0.00762
+    ],
+    "slope": 0.37116,
+    "slope_ci": [
+     0.25063,
+     0.48105
+    ],
+    "r": 0.22622,
+    "r_ci": [
+     0.15473,
+     0.28892
+    ],
+    "r_talent": 0.36592,
+    "r_talent_ci": [
+     0.25027,
+     0.47126
+    ],
+    "aaa_mean": 0.29548,
+    "mlb_mean": 0.28092
+   },
+   "k": {
+    "pairs": 577,
+    "players": 454,
+    "abs_sensitive": false,
+    "mean_n_aaa": 245.85789,
+    "mean_n_mlb": 229.30156,
+    "by_season": {
+     "2023": {
+      "delta": -0.03177,
+      "se": 0.00444,
+      "pairs": 187
+     },
+     "2024": {
+      "delta": -0.03515,
+      "se": 0.00359,
+      "pairs": 197
+     },
+     "2025": {
+      "delta": -0.03555,
+      "se": 0.00411,
+      "pairs": 193
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.03981,
+      "se": 0.00427,
+      "pairs": 183
+     },
+     "il": {
+      "delta": -0.03156,
+      "se": 0.00277,
+      "pairs": 394
+     }
+    },
+    "delta": -0.03416,
+    "delta_ci": [
+     -0.03754,
+     -0.03018
+    ],
+    "delta_regressed": -0.02674,
+    "delta_regressed_ci": [
+     -0.03019,
+     -0.02314
+    ],
+    "slope": 0.52304,
+    "slope_ci": [
+     0.4168,
+     0.61562
+    ],
+    "r": 0.38391,
+    "r_ci": [
+     0.31176,
+     0.44557
+    ],
+    "r_talent": 0.53642,
+    "r_talent_ci": [
+     0.43954,
+     0.62052
+    ],
+    "aaa_mean": 0.24927,
+    "mlb_mean": 0.21511
+   },
+   "bb": {
+    "pairs": 577,
+    "players": 454,
+    "abs_sensitive": true,
+    "mean_n_aaa": 245.85789,
+    "mean_n_mlb": 229.30156,
+    "by_season": {
+     "2023": {
+      "delta": -0.02745,
+      "se": 0.00248,
+      "pairs": 187
+     },
+     "2024": {
+      "delta": -0.00984,
+      "se": 0.00221,
+      "pairs": 197
+     },
+     "2025": {
+      "delta": -0.0044,
+      "se": 0.00245,
+      "pairs": 193
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": -0.01939,
+      "se": 0.00236,
+      "pairs": 183
+     },
+     "il": {
+      "delta": -0.01139,
+      "se": 0.00176,
+      "pairs": 394
+     }
+    },
+    "delta": -0.01391,
+    "delta_ci": [
+     -0.01669,
+     -0.01118
+    ],
+    "delta_regressed": -0.0172,
+    "delta_regressed_ci": [
+     -0.01948,
+     -0.01468
+    ],
+    "slope": 0.49993,
+    "slope_ci": [
+     0.39303,
+     0.60474
+    ],
+    "r": 0.37036,
+    "r_ci": [
+     0.29923,
+     0.42758
+    ],
+    "r_talent": 0.60256,
+    "r_talent_ci": [
+     0.48528,
+     0.69398
+    ],
+    "aaa_mean": 0.10028,
+    "mlb_mean": 0.08637
+   },
+   "woba": {
+    "pairs": 577,
+    "players": 454,
+    "abs_sensitive": false,
+    "mean_n_aaa": 243.54419,
+    "mean_n_mlb": 227.09185,
+    "by_season": {
+     "2023": {
+      "delta": -0.01809,
+      "se": 0.00431,
+      "pairs": 187
+     },
+     "2024": {
+      "delta": -0.0033,
+      "se": 0.00389,
+      "pairs": 197
+     },
+     "2025": {
+      "delta": 0.00365,
+      "se": 0.00417,
+      "pairs": 193
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.00092,
+      "se": 0.00438,
+      "pairs": 183
+     },
+     "il": {
+      "delta": -0.00913,
+      "se": 0.00287,
+      "pairs": 394
+     }
+    },
+    "delta": -0.00597,
+    "delta_ci": [
+     -0.01031,
+     -0.00022
+    ],
+    "delta_regressed": -0.01736,
+    "delta_regressed_ci": [
+     -0.02087,
+     -0.01256
+    ],
+    "slope": 0.13151,
+    "slope_ci": [
+     -0.10563,
+     0.37133
+    ],
+    "r": 0.06539,
+    "r_ci": [
+     -0.01072,
+     0.1411
+    ],
+    "r_talent": 0.17315,
+    "r_talent_ci": [
+     -0.02941,
+     0.37579
+    ],
+    "aaa_mean": 0.33707,
+    "mlb_mean": 0.33111
+   },
+   "xwoba": {
+    "pairs": 577,
+    "players": 454,
+    "abs_sensitive": false,
+    "mean_n_aaa": 243.54419,
+    "mean_n_mlb": 227.09185,
+    "by_season": {
+     "2023": {
+      "delta": 0.01891,
+      "se": 0.00292,
+      "pairs": 187
+     },
+     "2024": {
+      "delta": 0.03074,
+      "se": 0.00281,
+      "pairs": 197
+     },
+     "2025": {
+      "delta": 0.02998,
+      "se": 0.00319,
+      "pairs": 193
+     }
+    },
+    "by_league": {
+     "pcl": {
+      "delta": 0.02953,
+      "se": 0.00297,
+      "pairs": 183
+     },
+     "il": {
+      "delta": 0.02524,
+      "se": 0.00212,
+      "pairs": 394
+     }
+    },
+    "delta": 0.02659,
+    "delta_ci": [
+     0.02296,
+     0.02989
+    ],
+    "delta_regressed": 0.01827,
+    "delta_regressed_ci": [
+     0.01517,
+     0.02095
+    ],
+    "slope": 0.31199,
+    "slope_ci": [
+     0.09331,
+     0.51041
+    ],
+    "r": 0.14348,
+    "r_ci": [
+     0.05489,
+     0.21522
+    ],
+    "r_talent": 0.29665,
+    "r_talent_ci": [
+     0.11425,
+     0.44101
+    ],
+    "aaa_mean": 0.29552,
+    "mlb_mean": 0.32211
+   }
+  },
+  "floor_sensitivity": {
+   "1": {
+    "velo": {
+     "delta": 0.33,
+     "se": 0.03336,
+     "pairs": 541
+    },
+    "ivb": {
+     "delta": 0.27382,
+     "se": 0.04551,
+     "pairs": 513
+    },
+    "ext": {
+     "delta": 0.09023,
+     "se": 0.00448,
+     "pairs": 541
+    },
+    "whiff": {
+     "delta": -0.03987,
+     "se": 0.00222,
+     "pairs": 542
+    },
+    "csw": {
+     "delta": -0.01593,
+     "se": 0.00148,
+     "pairs": 542
+    },
+    "chase": {
+     "delta": -0.01905,
+     "se": 0.00235,
+     "pairs": 542
+    },
+    "k": {
+     "delta": -0.04507,
+     "se": 0.00281,
+     "pairs": 542
+    },
+    "bb": {
+     "delta": -0.00898,
+     "se": 0.00179,
+     "pairs": 542
+    },
+    "woba": {
+     "delta": 0.01199,
+     "se": 0.00342,
+     "pairs": 542
+    },
+    "xwoba": {
+     "delta": 0.03201,
+     "se": 0.00236,
+     "pairs": 542
+    }
+   },
+   "50": {
+    "velo": {
+     "delta": 0.28629,
+     "se": 0.03869,
+     "pairs": 306
+    },
+    "ivb": {
+     "delta": 0.26839,
+     "se": 0.05475,
+     "pairs": 294
+    },
+    "ext": {
+     "delta": 0.08789,
+     "se": 0.00543,
+     "pairs": 306
+    },
+    "whiff": {
+     "delta": -0.03898,
+     "se": 0.00242,
+     "pairs": 306
+    },
+    "csw": {
+     "delta": -0.015,
+     "se": 0.00164,
+     "pairs": 306
+    },
+    "chase": {
+     "delta": -0.01734,
+     "se": 0.00264,
+     "pairs": 306
+    },
+    "k": {
+     "delta": -0.04207,
+     "se": 0.00307,
+     "pairs": 306
+    },
+    "bb": {
+     "delta": -0.0113,
+     "se": 0.00195,
+     "pairs": 306
+    },
+    "woba": {
+     "delta": 0.0047,
+     "se": 0.00366,
+     "pairs": 306
+    },
+    "xwoba": {
+     "delta": 0.02852,
+     "se": 0.0026,
+     "pairs": 306
+    }
+   },
+   "150": {
+    "velo": {
+     "delta": 0.20827,
+     "se": 0.06564,
+     "pairs": 112
+    },
+    "ivb": {
+     "delta": 0.11928,
+     "se": 0.09018,
+     "pairs": 110
+    },
+    "ext": {
+     "delta": 0.08476,
+     "se": 0.00851,
+     "pairs": 112
+    },
+    "whiff": {
+     "delta": -0.03945,
+     "se": 0.00349,
+     "pairs": 112
+    },
+    "csw": {
+     "delta": -0.01549,
+     "se": 0.00258,
+     "pairs": 112
+    },
+    "chase": {
+     "delta": -0.01928,
+     "se": 0.00381,
+     "pairs": 112
+    },
+    "k": {
+     "delta": -0.04131,
+     "se": 0.00473,
+     "pairs": 112
+    },
+    "bb": {
+     "delta": -0.01153,
+     "se": 0.00288,
+     "pairs": 112
+    },
+    "woba": {
+     "delta": 0.00285,
+     "se": 0.00543,
+     "pairs": 112
+    },
+    "xwoba": {
+     "delta": 0.03016,
+     "se": 0.00381,
+     "pairs": 112
+    }
+   }
+  },
+  "return_check": {
+   "players": 223,
+   "velo": {
+    "delta": -0.00703,
+    "se": 0.04151,
+    "pairs": 222,
+    "expected_by_regression": 0.00288
+   },
+   "ivb": {
+    "delta": -0.36201,
+    "se": 0.06083,
+    "pairs": 215,
+    "expected_by_regression": -0.001
+   },
+   "ext": {
+    "delta": -0.01998,
+    "se": 0.00591,
+    "pairs": 222,
+    "expected_by_regression": -7e-05
+   },
+   "whiff": {
+    "delta": -0.00561,
+    "se": 0.00308,
+    "pairs": 223,
+    "expected_by_regression": -0.00142
+   },
+   "csw": {
+    "delta": -0.00662,
+    "se": 0.00188,
+    "pairs": 223,
+    "expected_by_regression": -0.00256
+   },
+   "chase": {
+    "delta": -0.00162,
+    "se": 0.00273,
+    "pairs": 223,
+    "expected_by_regression": -0.00363
+   },
+   "k": {
+    "delta": -0.0072,
+    "se": 0.00376,
+    "pairs": 223,
+    "expected_by_regression": -0.00413
+   },
+   "bb": {
+    "delta": 0.00555,
+    "se": 0.00272,
+    "pairs": 223,
+    "expected_by_regression": 0.0049
+   },
+   "woba": {
+    "delta": 0.00697,
+    "se": 0.00444,
+    "pairs": 223,
+    "expected_by_regression": 0.00853
+   },
+   "xwoba": {
+    "delta": 0.00062,
+    "se": 0.00301,
+    "pairs": 223,
+    "expected_by_regression": 0.00403
+   }
+  },
+  "forecast": {
+   "train_pairs": 153,
+   "test_pairs": 153,
+   "train_seasons": [
+    2023,
+    2024
+   ],
+   "test_seasons": [
+    2025,
+    2026
+   ],
+   "players_in_both": 11,
+   "targets": {
+    "xwoba": {
+     "scores": [
+      {
+       "model": "MLB average",
+       "rmse": 0.0359,
+       "r": null,
+       "gap_vs_stat_line": 0.00108,
+       "gap_ci": [
+        -0.00268,
+        0.0032
+       ],
+       "gap_p": 0.638,
+       "gap_ci_fixed_fit": [
+        -0.00138,
+        0.00355
+       ],
+       "gap_p_fixed_fit": 0.4,
+       "gap_by_season": {
+        "2025": -0.00014,
+        "2026": 0.00264
+       }
+      },
+      {
+       "model": "Average call-up",
+       "rmse": 0.03648,
+       "r": null,
+       "gap_vs_stat_line": 0.00166,
+       "gap_ci": [
+        -0.00143,
+        0.0035
+       ],
+       "gap_p": 0.27,
+       "gap_ci_fixed_fit": [
+        -0.00042,
+        0.0037
+       ],
+       "gap_p_fixed_fit": 0.11,
+       "gap_by_season": {
+        "2025": 0.00053,
+        "2026": 0.00312
+       }
+      },
+      {
+       "model": "Raw Triple-A wOBA times one factor",
+       "rmse": 0.05301,
+       "r": 0.10305,
+       "gap_vs_stat_line": 0.01819,
+       "gap_ci": [
+        0.01132,
+        0.02464
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.01203,
+        0.02498
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.01963,
+        "2026": 0.01619
+       }
+      },
+      {
+       "model": "Triple-A stat line (wOBA, K%, BB%), regressed",
+       "rmse": 0.03482,
+       "r": 0.29494
+      },
+      {
+       "model": "Triple-A xwOBA, K%, BB%, regressed",
+       "rmse": 0.03477,
+       "r": 0.29529,
+       "gap_vs_stat_line": -5e-05,
+       "gap_ci": [
+        -0.00084,
+        0.00091
+       ],
+       "gap_p": 0.924,
+       "gap_ci_fixed_fit": [
+        -0.00025,
+        0.00017
+       ],
+       "gap_p_fixed_fit": 0.614,
+       "gap_by_season": {
+        "2025": -0.00013,
+        "2026": 5e-05
+       },
+       "gap_q": 0.956,
+       "gap_q_fixed_fit": 0.711
+      },
+      {
+       "model": "Triple-A Statcast skills, regressed",
+       "rmse": 0.03569,
+       "r": 0.23039,
+       "gap_vs_stat_line": 0.00087,
+       "gap_ci": [
+        -0.00161,
+        0.00374
+       ],
+       "gap_p": 0.45,
+       "gap_ci_fixed_fit": [
+        -0.00056,
+        0.00222
+       ],
+       "gap_p_fixed_fit": 0.222,
+       "gap_by_season": {
+        "2025": 0.00046,
+        "2026": 0.00142
+       },
+       "gap_q": 0.73636,
+       "gap_q_fixed_fit": 0.4896
+      },
+      {
+       "model": "Stat line plus Statcast skills",
+       "rmse": 0.0353,
+       "r": 0.27179,
+       "gap_vs_stat_line": 0.00048,
+       "gap_ci": [
+        -0.0007,
+        0.00413
+       ],
+       "gap_p": 0.258,
+       "gap_ci_fixed_fit": [
+        -0.00045,
+        0.00145
+       ],
+       "gap_p_fixed_fit": 0.326,
+       "gap_by_season": {
+        "2025": 0.00062,
+        "2026": 0.00031
+       },
+       "gap_q": 0.66343,
+       "gap_q_fixed_fit": 0.507
+      }
+     ],
+     "coefficients": {
+      "Triple-A stat line (wOBA, K%, BB%), regressed": {
+       "intercept": 0.33059,
+       "woba": -0.14796,
+       "k": -0.3713,
+       "bb": -0.11467
+      },
+      "Triple-A xwOBA, K%, BB%, regressed": {
+       "intercept": 0.33064,
+       "xwoba": -0.13563,
+       "k": -0.37348,
+       "bb": -0.10388
+      },
+      "Triple-A Statcast skills, regressed": {
+       "intercept": 0.3324,
+       "velo": -0.00342,
+       "ivb": 3e-05,
+       "ext": -0.00378,
+       "whiff": 0.06022,
+       "csw": -0.68536
+      },
+      "Stat line plus Statcast skills": {
+       "intercept": 0.33165,
+       "woba": -0.1442,
+       "k": -0.23365,
+       "bb": -0.13473,
+       "velo": -0.00234,
+       "ivb": 0.00047,
+       "ext": -0.00319,
+       "whiff": 0.14064,
+       "csw": -0.46723
+      }
+     },
+     "noise_floor": null,
+     "mean_target_sample": 146.72549,
+     "scale": 1000,
+     "unit": "pts"
+    },
+    "k": {
+     "scores": [
+      {
+       "model": "MLB average",
+       "rmse": 0.05161,
+       "r": null,
+       "gap_vs_stat_line": 0.00896,
+       "gap_ci": [
+        0.00259,
+        0.01365
+       ],
+       "gap_p": 0.004,
+       "gap_ci_fixed_fit": [
+        0.0035,
+        0.01443
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.0069,
+        "2026": 0.0118
+       }
+      },
+      {
+       "model": "Average call-up",
+       "rmse": 0.05048,
+       "r": null,
+       "gap_vs_stat_line": 0.00783,
+       "gap_ci": [
+        0.00214,
+        0.0122
+       ],
+       "gap_p": 0.01,
+       "gap_ci_fixed_fit": [
+        0.00302,
+        0.01253
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.00603,
+        "2026": 0.01031
+       }
+      },
+      {
+       "model": "Raw Triple-A Strikeout rate times one factor",
+       "rmse": 0.04863,
+       "r": 0.49037,
+       "gap_vs_stat_line": 0.00598,
+       "gap_ci": [
+        0.00179,
+        0.00971
+       ],
+       "gap_p": 0.008,
+       "gap_ci_fixed_fit": [
+        0.00309,
+        0.00904
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.00548,
+        "2026": 0.00669
+       }
+      },
+      {
+       "model": "Triple-A stat line (wOBA, K%, BB%), regressed",
+       "rmse": 0.04265,
+       "r": 0.54769
+      },
+      {
+       "model": "Triple-A xwOBA, K%, BB%, regressed",
+       "rmse": 0.04252,
+       "r": 0.54981,
+       "gap_vs_stat_line": -0.00013,
+       "gap_ci": [
+        -0.0016,
+        0.001
+       ],
+       "gap_p": 0.806,
+       "gap_ci_fixed_fit": [
+        -0.0006,
+        0.00035
+       ],
+       "gap_p_fixed_fit": 0.632,
+       "gap_by_season": {
+        "2025": -0.00038,
+        "2026": 0.00022
+       },
+       "gap_q": 0.956,
+       "gap_q_fixed_fit": 0.711
+      },
+      {
+       "model": "Triple-A Statcast skills, regressed",
+       "rmse": 0.04508,
+       "r": 0.45804,
+       "gap_vs_stat_line": 0.00243,
+       "gap_ci": [
+        -0.00144,
+        0.00685
+       ],
+       "gap_p": 0.204,
+       "gap_ci_fixed_fit": [
+        -0.00058,
+        0.00532
+       ],
+       "gap_p_fixed_fit": 0.108,
+       "gap_by_season": {
+        "2025": 0.00262,
+        "2026": 0.00216
+       },
+       "gap_q": 0.66343,
+       "gap_q_fixed_fit": 0.486
+      },
+      {
+       "model": "Stat line plus Statcast skills",
+       "rmse": 0.04362,
+       "r": 0.52618,
+       "gap_vs_stat_line": 0.00097,
+       "gap_ci": [
+        -0.00081,
+        0.0054
+       ],
+       "gap_p": 0.214,
+       "gap_ci_fixed_fit": [
+        -0.00089,
+        0.00269
+       ],
+       "gap_p_fixed_fit": 0.268,
+       "gap_by_season": {
+        "2025": 0.00178,
+        "2026": -0.00023
+       },
+       "gap_q": 0.66343,
+       "gap_q_fixed_fit": 0.4896
+      }
+     ],
+     "coefficients": {
+      "Triple-A stat line (wOBA, K%, BB%), regressed": {
+       "intercept": 0.20185,
+       "woba": 0.24631,
+       "k": 0.8018,
+       "bb": 0.59853
+      },
+      "Triple-A xwOBA, K%, BB%, regressed": {
+       "intercept": 0.20141,
+       "xwoba": -0.02875,
+       "k": 0.74964,
+       "bb": 0.62996
+      },
+      "Triple-A Statcast skills, regressed": {
+       "intercept": 0.19732,
+       "velo": 0.00655,
+       "ivb": 0.00103,
+       "ext": 0.02342,
+       "whiff": 0.16811,
+       "csw": 0.92924
+      },
+      "Stat line plus Statcast skills": {
+       "intercept": 0.20038,
+       "woba": 0.36223,
+       "k": 0.53667,
+       "bb": 0.52361,
+       "velo": 0.00366,
+       "ivb": -0.00024,
+       "ext": 0.02146,
+       "whiff": -0.06184,
+       "csw": 0.52501
+      }
+     },
+     "noise_floor": 0.03372,
+     "mean_target_sample": 147.91503,
+     "scale": 100,
+     "unit": "pts"
+    },
+    "whiff": {
+     "scores": [
+      {
+       "model": "MLB average",
+       "rmse": 0.04659,
+       "r": -0.0,
+       "gap_vs_stat_line": 0.01045,
+       "gap_ci": [
+        0.00513,
+        0.01493
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.00611,
+        0.01526
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.01271,
+        "2026": 0.00764
+       }
+      },
+      {
+       "model": "Average call-up",
+       "rmse": 0.04401,
+       "r": null,
+       "gap_vs_stat_line": 0.00787,
+       "gap_ci": [
+        0.00367,
+        0.01111
+       ],
+       "gap_p": 0.001,
+       "gap_ci_fixed_fit": [
+        0.0044,
+        0.01135
+       ],
+       "gap_p_fixed_fit": 0.001,
+       "gap_by_season": {
+        "2025": 0.0092,
+        "2026": 0.00629
+       }
+      },
+      {
+       "model": "Triple-A stat line (wOBA, K%, BB%), regressed",
+       "rmse": 0.03614,
+       "r": 0.57103
+      },
+      {
+       "model": "Triple-A xwOBA, K%, BB%, regressed",
+       "rmse": 0.036,
+       "r": 0.57591,
+       "gap_vs_stat_line": -0.00014,
+       "gap_ci": [
+        -0.00155,
+        0.00082
+       ],
+       "gap_p": 0.786,
+       "gap_ci_fixed_fit": [
+        -0.00044,
+        0.00018
+       ],
+       "gap_p_fixed_fit": 0.338,
+       "gap_by_season": {
+        "2025": -0.00011,
+        "2026": -0.00018
+       },
+       "gap_q": 0.956,
+       "gap_q_fixed_fit": 0.507
+      },
+      {
+       "model": "Triple-A Statcast skills, regressed",
+       "rmse": 0.03455,
+       "r": 0.61963,
+       "gap_vs_stat_line": -0.00159,
+       "gap_ci": [
+        -0.00491,
+        0.00227
+       ],
+       "gap_p": 0.42,
+       "gap_ci_fixed_fit": [
+        -0.00407,
+        0.00103
+       ],
+       "gap_p_fixed_fit": 0.208,
+       "gap_by_season": {
+        "2025": 0.00026,
+        "2026": -0.00387
+       },
+       "gap_q": 0.73636,
+       "gap_q_fixed_fit": 0.4896
+      },
+      {
+       "model": "Stat line plus Statcast skills",
+       "rmse": 0.03477,
+       "r": 0.61297,
+       "gap_vs_stat_line": -0.00137,
+       "gap_ci": [
+        -0.00403,
+        0.00314
+       ],
+       "gap_p": 0.686,
+       "gap_ci_fixed_fit": [
+        -0.00389,
+        0.00123
+       ],
+       "gap_p_fixed_fit": 0.272,
+       "gap_by_season": {
+        "2025": 0.00047,
+        "2026": -0.00364
+       },
+       "gap_q": 0.956,
+       "gap_q_fixed_fit": 0.4896
+      }
+     ],
+     "coefficients": {
+      "Triple-A stat line (wOBA, K%, BB%), regressed": {
+       "intercept": 0.21324,
+       "woba": 0.12829,
+       "k": 0.55787,
+       "bb": 0.44919
+      },
+      "Triple-A xwOBA, K%, BB%, regressed": {
+       "intercept": 0.21299,
+       "xwoba": -0.02725,
+       "k": 0.52763,
+       "bb": 0.4674
+      },
+      "Triple-A Statcast skills, regressed": {
+       "intercept": 0.21342,
+       "velo": 0.00353,
+       "ivb": -0.00037,
+       "ext": 0.02048,
+       "whiff": 0.8628,
+       "csw": -0.5057
+      },
+      "Stat line plus Statcast skills": {
+       "intercept": 0.2145,
+       "woba": 0.26607,
+       "k": 0.04748,
+       "bb": 0.1068,
+       "velo": 0.00318,
+       "ivb": -0.00042,
+       "ext": 0.02177,
+       "whiff": 0.82977,
+       "csw": -0.43327
+      }
+     },
+     "noise_floor": 0.02515,
+     "mean_target_sample": 270.60131,
+     "scale": 100,
+     "unit": "pts"
+    }
+   },
+   "factors": {
+    "xwoba": 0.9608,
+    "k": 0.83523
+   }
+  },
+  "selection": {
+   "called": 542,
+   "not_called": 1282,
+   "metrics": {
+    "velo": {
+     "called": 93.45337,
+     "not_called": 92.99709,
+     "diff": 0.45628,
+     "diff_talent_sd": 0.19847
+    },
+    "ivb": {
+     "called": 14.67144,
+     "not_called": 14.46069,
+     "diff": 0.21074,
+     "diff_talent_sd": 0.08272
+    },
+    "ext": {
+     "called": 6.34165,
+     "not_called": 6.30418,
+     "diff": 0.03747,
+     "diff_talent_sd": 0.09415
+    },
+    "whiff": {
+     "called": 0.25412,
+     "not_called": 0.23805,
+     "diff": 0.01607,
+     "diff_talent_sd": 0.37231
+    },
+    "csw": {
+     "called": 0.27706,
+     "not_called": 0.26219,
+     "diff": 0.01486,
+     "diff_talent_sd": 0.6526
+    },
+    "chase": {
+     "called": 0.29239,
+     "not_called": 0.27723,
+     "diff": 0.01515,
+     "diff_talent_sd": 0.53948
+    },
+    "k": {
+     "called": 0.24332,
+     "not_called": 0.21362,
+     "diff": 0.0297,
+     "diff_talent_sd": 0.6496
+    },
+    "bb": {
+     "called": 0.09957,
+     "not_called": 0.11646,
+     "diff": -0.01688,
+     "diff_talent_sd": -0.52439
+    },
+    "woba": {
+     "called": 0.33651,
+     "not_called": 0.36471,
+     "diff": -0.0282,
+     "diff_talent_sd": -1.03648
+    },
+    "xwoba": {
+     "called": 0.29916,
+     "not_called": 0.31955,
+     "diff": -0.02039,
+     "diff_talent_sd": -0.89488
+    },
+    "age": {
+     "called": 27.55075,
+     "not_called": 27.43507,
+     "diff": 0.11567,
+     "diff_talent_sd": null
+    }
+   }
+  },
+  "board": []
+ },
+ "forecast_comparisons": 18,
+ "pulled": [
+  "2026-12-21"
+ ],
+ "built": "2026-12-21",
+ "source": "Baseball Savant Statcast Search and Minors Search (Triple-A), pitch-level CSVs, regular seasons 2023-26",
+ "plate_depth": {
+  "AAA_2023": {
+   "day": "2023-07-05",
+   "pitches": 4749,
+   "miss_front_in": 1.02381,
+   "miss_mid_plate_in": 0.04759,
+   "measured_at": "mid-plate"
+  },
+  "AAA_2024": {
+   "day": "2024-07-02",
+   "pitches": 4781,
+   "miss_front_in": 1.03179,
+   "miss_mid_plate_in": 0.0473,
+   "measured_at": "mid-plate"
+  },
+  "AAA_2025": {
+   "day": "2025-07-01",
+   "pitches": 3913,
+   "miss_front_in": 0.99364,
+   "miss_mid_plate_in": 0.04785,
+   "measured_at": "mid-plate"
+  },
+  "AAA_2026": {
+   "day": "2026-07-01",
+   "pitches": 4309,
+   "miss_front_in": 1.00575,
+   "miss_mid_plate_in": 0.04774,
+   "measured_at": "mid-plate"
+  },
+  "MLB_2023": {
+   "day": "2023-07-05",
+   "pitches": 4144,
+   "miss_front_in": 0.04739,
+   "miss_mid_plate_in": 1.00594,
+   "measured_at": "front of the plate"
+  },
+  "MLB_2024": {
+   "day": "2024-07-02",
+   "pitches": 4406,
+   "miss_front_in": 0.04819,
+   "miss_mid_plate_in": 1.0072,
+   "measured_at": "front of the plate"
+  },
+  "MLB_2025": {
+   "day": "2025-07-01",
+   "pitches": 3416,
+   "miss_front_in": 0.04836,
+   "miss_mid_plate_in": 0.99083,
+   "measured_at": "front of the plate"
+  },
+  "MLB_2026": {
+   "day": "2026-07-01",
+   "pitches": 4079,
+   "miss_front_in": 0.97785,
+   "miss_mid_plate_in": 0.04821,
+   "measured_at": "mid-plate"
+  }
+ }
+}
