@@ -1,0 +1,26 @@
+{
+ "AAA_2023": {
+  "days_with_games": 151,
+  "level": "AAA",
+  "pitches": 691656,
+  "pulled": "2026-12-21",
+  "season": 2023,
+  "url": "https://baseballsavant.mlb.com/statcast-search-minors/csv?all=true&type=details&minors=true&hfLevel=AAA%7C&hfGT=R%7C&hfSea=2023%7C&player_type=pitcher&game_date_gt=<date>&game_date_lt=<date>",
+  "window": [
+   "2023-03-15",
+   "2023-10-06"
+  ]
+ },
+ "AAA_2024": {
+  "days_with_games": 154,
+  "level": "AAA",
+  "pitches": 675342,
+  "pulled": "2026-12-21",
+  "season": 2024,
+  "url": "https://baseballsavant.mlb.com/statcast-search-minors/csv?all=true&type=details&minors=true&hfLevel=AAA%7C&hfGT=R%7C&hfSea=2024%7C&player_type=pitcher&game_date_gt=<date>&game_date_lt=<date>",
+  "window": [
+   "2024-03-15",
+   "2024-10-06"
+  ]
+ }
+}
