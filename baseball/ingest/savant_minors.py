@@ -5,7 +5,7 @@ Sources (public pages; plain HTTP GETs, a few at a time, with retries):
   https://baseballsavant.mlb.com/statcast-search-minors/csv?all=true&type=details&minors=true&hfLevel=AAA|&hfGT=R|
       &hfSea=Y|&player_type=pitcher&game_date_gt=D&game_date_lt=D
   The query returns rows only with `minors=true` and the season in `hfSea`; without them it answers 200 with a header
-  and no pitches. Every Triple-A park has Hawk-Eye from 2023, which is why the study starts there.
+  and no pitches. The Triple-A file covers every park from 2023 (2,224 games with pitches that season), which is why the study starts there.
 - MLB: Baseball Savant Statcast Search, the same CSV for the same days
   https://baseballsavant.mlb.com/statcast_search/csv?all=true&type=details&hfGT=R|&hfSea=Y|&player_type=pitcher
       &game_date_gt=D&game_date_lt=D

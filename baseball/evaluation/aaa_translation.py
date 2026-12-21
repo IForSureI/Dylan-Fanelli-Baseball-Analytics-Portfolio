@@ -37,7 +37,7 @@ import pandas as pd
 
 from baseball.evaluation.outfield_defense import _player_boot, _round, harmonic, variance_model, wcorr, wrmse
 from baseball.ingest import savant_minors as SM
-from baseball.stats import shrink
+from baseball.stats import benjamini_hochberg, shrink
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "reports" / "outputs" / "aaa-statcast-translation-2026.json"
@@ -288,7 +288,9 @@ def fit_m(t: pd.DataFrame, role: str, means: pd.DataFrame, min_n: float = 10) ->
         ok = t[f"{k}_adj"].notna().to_numpy() & (n >= (MIN_G if k in PHYS else min_n))
         dev = (t[f"{k}_adj"] - t["season"].map(means[k])).to_numpy(float)[ok]
         T, s2 = variance_model(dev, n[ok])
-        out[k] = {"M": float(s2 / T) if T > 0 else float("inf"), "talent_sd": float(np.sqrt(max(T, 0))), "player_seasons": int(ok.sum())}
+        # a negative noise term (a metric that is all signal at the sample floor) is set to zero; no talent variance means
+        # no sample is enough, and M is left infinite
+        out[k] = {"M": float(max(s2, 0.0) / T) if T > 0 else float("inf"), "talent_sd": float(np.sqrt(max(T, 0))), "player_seasons": int(ok.sum())}
     return out
 
 
@@ -315,9 +317,10 @@ def _translate_once(pr: pd.DataFrame, k: str, rel_a, rel_m) -> dict:
     w = harmonic(na, nm)
     a_raw, a_reg, y = pr[f"{k}_adj_a"].to_numpy(float), pr[f"{k}_reg_a"].to_numpy(float), pr[f"{k}_adj_m"].to_numpy(float)
     r = wcorr(a_raw, y, w)
+    rel = np.average(rel_a, weights=w) * np.average(rel_m, weights=w)
     b = wls(np.column_stack([np.ones(len(y)), a_reg - np.average(a_reg, weights=w)]), y, w)
     return {"delta": float(np.average(y - a_raw, weights=w)), "delta_regressed": float(np.average(y - a_reg, weights=w)),
-            "slope": float(b[1]), "r": r, "r_talent": float(r / np.sqrt(np.average(rel_a, weights=w) * np.average(rel_m, weights=w))),
+            "slope": float(b[1]), "r": r, "r_talent": float(r / np.sqrt(rel)) if rel > 0 else float("nan"),
             "aaa_mean": float(np.average(a_raw, weights=w)), "mlb_mean": float(np.average(y, weights=w))}
 
 
@@ -352,7 +355,8 @@ def translation(pr: pd.DataFrame, role: str, c_aaa: dict, c_mlb: dict, rng, n_bo
         for name, v in est.items():
             res[name] = v
             if name not in ("aaa_mean", "mlb_mean"):
-                res[f"{name}_ci"] = [float(np.percentile([x[name] for x in draws], 2.5)), float(np.percentile([x[name] for x in draws], 97.5))]
+                vals = np.array([x[name] for x in draws], float)
+                res[f"{name}_ci"] = [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))] if np.isfinite(vals).all() else [None, None]
         out[k] = res
     return out
 
@@ -405,7 +409,8 @@ def forecast(pr: pd.DataFrame, role: str, mlb_means: pd.DataFrame, rng, n_boot: 
         for name, p in preds.items():
             s = {"model": name, "rmse": wrmse(p, yte, wte), "r": wcorr(p, yte, wte) if np.std(p) > 0 else None}
             if name != base:
-                gaps = [wrmse(p[i], yte[i], wte[i]) - wrmse(preds[base][i], yte[i], wte[i]) for i in boots]
+                gaps = np.array([wrmse(p[i], yte[i], wte[i]) - wrmse(preds[base][i], yte[i], wte[i]) for i in boots])
+                s["gap_p"] = float(min(1.0, 2 * min((gaps >= 0).mean(), (gaps <= 0).mean())))   # two-sided, from the bootstrap draws
                 s["gap_vs_stat_line"] = s["rmse"] - wrmse(preds[base], yte, wte)
                 s["gap_ci"] = [float(np.percentile(gaps, 2.5)), float(np.percentile(gaps, 97.5))]
             scores.append(s)
@@ -463,27 +468,33 @@ def park_table(eff: dict, k: str, level: str = "AAA", top: int = 4) -> dict:
 
 # ---------------------------------------------------------------- 2026 board
 
-def board(pre: pd.DataFrame, allpairs: pd.DataFrame, role: str, mlb_means: pd.DataFrame, season: int = 2026, top: int = 12) -> list[dict]:
-    """Players with a 2026 Triple-A sample and under 50 MLB plate appearances in 2026, ranked by the MLB xwOBA the
-    combined model expects (fit on every call-up pair, 2023-26). Hitters high to low; pitchers low to high."""
-    fs = STAT + SKILLS[role]
+# the feature set behind each board column: the one that scored best on the 2025-26 call-ups for that target.
+# Pitchers get no xwOBA column: no Triple-A line forecast a call-up's xwOBA allowed better than the average did.
+BOARD = {"hitter": {"xwoba": ["xwoba", "k", "bb"], "k": STAT, "whiff": STAT + SKILLS["hitter"]},
+         "pitcher": {"k": STAT, "whiff": SKILLS["pitcher"]}}
+
+
+def board(pre: pd.DataFrame, allpairs: pd.DataFrame, role: str, mlb: pd.DataFrame, season: int = 2026, top: int = 10) -> list[dict]:
+    """Players with at least 200 Triple-A plate appearances (batters faced) in `season` before any call-up and under
+    50 in MLB that season, with the MLB line the forecasts expect (fit on every call-up pair, 2023-26). Hitters are
+    ranked by expected xwOBA, high to low; pitchers by expected strikeout rate, high to low."""
+    fs_all = sorted({k for fs in BOARD[role].values() for k in fs})
     ok = np.ones(len(allpairs), bool)
-    for k in fs:
+    for k in fs_all:
         ok &= allpairs[f"{k}_reg_a"].notna().to_numpy()
     tr = allpairs[ok]
     if len(tr) < 20:
         return []
-    cand = pre[(pre["season"] == season) & (pre["n_pa"] >= 2 * MIN_PA["AAA"])].copy()
-    for k in fs:
+    seen = mlb[(mlb["season"] == season) & (mlb["n_pa"] >= MIN_PA["MLB"])]["player_id"]
+    cand = pre[(pre["season"] == season) & (pre["n_pa"] >= 2 * MIN_PA["AAA"]) & ~pre["player_id"].isin(seen)].copy()
+    for k in fs_all:
         cand = cand[cand[f"{k}_reg"].notna()]
     cand = cand.rename(columns={f"{k}_{s}": f"{k}_{s}_a" for k in ROLE_METRICS[role] for s in ("reg", "mu")})
-    rows = {}
-    for tg in ("xwoba", "k", "whiff"):
+    for tg, fs in BOARD[role].items():
         b = wls(design(tr, fs), tr[f"{tg}_adj_m"].to_numpy(float), tr[f"{SAMPLE[tg]}_m"].to_numpy(float))
-        rows[tg] = design(cand, fs) @ b
-    cand = cand.assign(exp_xwoba=rows["xwoba"], exp_k=rows["k"], exp_whiff=rows["whiff"])
-    cand = cand.sort_values("exp_xwoba", ascending=(role == "pitcher")).head(top)
-    keep = ["player_id", "age", "n_pa", "exp_xwoba", "exp_k", "exp_whiff", "called"] + [f"{k}_adj" for k in ["xwoba", "woba", "k"] + SKILLS[role]]
+        cand[f"exp_{tg}"] = design(cand, fs) @ b
+    cand = cand.sort_values("exp_xwoba" if role == "hitter" else "exp_k", ascending=False).head(top)
+    keep = ["player_id", "age", "n_pa", "called"] + [f"exp_{tg}" for tg in BOARD[role]] + [f"{k}_adj" for k in ["xwoba", "woba", "k", "bb"] + SKILLS[role]]
     return [{c: (None if isinstance(v, float) and not np.isfinite(v) else v) for c, v in r.items()} for r in cand[keep].to_dict("records")]
 
 
@@ -555,8 +566,14 @@ def analyze(d: pd.DataFrame, n_boot: int = N_BOOT, seed: int = 2026, roles=("hit
              "translation_next_season": translation(pr_next, role, consts["AAA"], consts["MLB"], rng, max(50, n_boot // 5)),
              "forecast": forecast(pr_up, role, means["MLB"], rng, n_boot),
              "selection": selection(reg["PRE"], role, consts["AAA"]),
-             "board": board(reg["PRE"], pr_up, role, means["MLB"])}
+             "board": board(reg["PRE"], pr_up, role, reg["MLB"]) if role == "hitter" else []}
         f[role] = r
+    # the forecast gaps against the stat line are one family of comparisons: Benjamini-Hochberg across all of them
+    rows = [s for role in roles for t in f[role]["forecast"]["targets"].values() for s in t["scores"]
+            if "gap_p" in s and s["model"] in ("Triple-A xwOBA, K%, BB%, regressed", "Triple-A Statcast skills, regressed", "Stat line plus Statcast skills")]
+    for s, q in zip(rows, benjamini_hochberg([s["gap_p"] for s in rows]) if rows else []):
+        s["gap_q"] = float(q)
+    f["forecast_comparisons"] = len(rows)
     return f
 
 
@@ -604,17 +621,18 @@ def figures(f: dict) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8), dpi=200, facecolor="white")
     for ax, role in zip(axes, ("hitter", "pitcher")):
         tr = f[role]["translation"]
-        ks = sorted(tr, key=lambda k: tr[k]["r_talent"])
+        ks = sorted([k for k in tr if tr[k].get("r_talent") is not None and tr[k]["r_talent_ci"][0] is not None], key=lambda k: tr[k]["r_talent"])
         y = np.arange(len(ks))
         v = np.array([tr[k]["r_talent"] for k in ks])
         lo = np.array([tr[k]["r_talent_ci"][0] for k in ks]); hi = np.array([tr[k]["r_talent_ci"][1] for k in ks])
-        ax.errorbar(v, y, xerr=[v - lo, hi - v], fmt="none", ecolor=MUTED, elinewidth=1.1, capsize=2.5, zorder=3)
-        ax.scatter(v, y, s=52, color=[GREY if tr[k]["abs_sensitive"] else GREEN for k in ks], edgecolor=INK, linewidth=0.6, zorder=4)
+        top = 1.3
+        ax.errorbar(np.minimum(v, top), y, xerr=[np.minimum(v, top) - np.clip(lo, 0, top), np.clip(hi, 0, top) - np.minimum(v, top)], fmt="none", ecolor=MUTED, elinewidth=1.1, capsize=2.5, zorder=3)
+        ax.scatter(np.minimum(v, top), y, s=52, color=[GREY if tr[k]["abs_sensitive"] else GREEN for k in ks], edgecolor=INK, linewidth=0.6, zorder=4)
         ax.scatter([tr[k]["r"] for k in ks], y, s=26, facecolor="white", edgecolor=MUTED, linewidth=0.9, zorder=4)
         ax.set_yticks(y)
         ax.set_yticklabels([LABEL[k].replace(" (90th-percentile exit velocity)", "") for k in ks], fontsize=9.5, color=INK)
         ax.axvline(1, color=MUTED, lw=1)
-        ax.set_xlim(0, 1.25)
+        ax.set_xlim(0, top)
         ax.grid(True, axis="x", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
         for s in ("top", "right"):
@@ -661,7 +679,7 @@ if __name__ == "__main__":
     for role in ("hitter", "pitcher"):
         print(role, r[role]["pairs"])
         for k, v in r[role]["translation"].items():
-            print(f"  {k:9s} n={v['pairs']:4d} delta={v['delta'] * SCALE[k]:+7.2f} slope={v['slope']:.2f} r={v['r']:.2f} r_talent={v['r_talent']:.2f}")
+            print(f"  {k:9s} n={v['pairs']:4d} shift={v['delta'] * SCALE[k]:+7.2f} slope={v['slope']} r={v['r']} r_talent={v['r_talent']}")
         for tg, t in r[role]["forecast"]["targets"].items():
             for s in t["scores"]:
                 print(f"  {tg:6s} {s['model']:48s} rmse={s['rmse'] * t['scale']:.2f}")

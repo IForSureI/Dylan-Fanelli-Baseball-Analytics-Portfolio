@@ -2,6 +2,26 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-20: which Triple-A Statcast skills carry to the majors
+**Changed**
+- **New report:** [which Triple-A Statcast skills carry to the majors](reports/2026-aaa-statcast-translation.md). Every regular-season pitch in Triple-A and MLB for 2023–26 from Baseball Savant's search CSVs, one request per day, pulled 2026-12-21 UTC: 2,709,811 Triple-A pitches (8,911 games) and 2,861,903 MLB pitches (9,718 games).
+  - A call-up pair is a player's Triple-A pitches before his first MLB game of a season against his MLB pitches that season: 315 hitter pairs and 306 pitcher pairs with 100 plate appearances (batters faced) before the call-up and 50 after.
+  - Shifts for the same hitter: EV90 −1.0 mph (−1.2 to −0.8), hard-hit −3.5 points, whiff +2.4, strikeouts +5.2, xwOBA −43 points (−26 once Triple-A is regressed). Pitchers: velocity +0.29 mph, four-seam ride +0.27 in., whiff −3.9 points, strikeouts −4.2, xwOBA allowed +29 points.
+  - With sampling noise out, the skills carry at a correlation I can't tell from 1 (hitter EV90 1.00, 0.93 to 1.05; whiff 1.03; pitcher velocity 0.98) and the slope on regressed Triple-A is about 1, so the discount is a shift. Hitter wOBA carries at 0.55 (0.04 to 1.02); the chases a pitcher gets at 0.47.
+  - Fit on 2023–24 call-ups and scored on 2025–26: Triple-A xwOBA, K% and BB% forecast a hitter's MLB xwOBA at 31.9 points of error against 33.8 for wOBA, K% and BB% (gap −1.8, −3.1 to −0.7; the only one of 18 comparisons that holds after Benjamini-Hochberg). Stat line plus swing skills on hitter whiff: 3.73 against 4.21 (borderline, q = 0.09). For pitchers no Statcast line beats the stat line, and no Triple-A line forecasts xwOBA allowed better than the MLB average.
+  - Raw Triple-A wOBA times one factor misses a hitter's MLB xwOBA by 41.2 points; calling him the average call-up misses by 34.3.
+  - Call-ups had been 30 points of wOBA better in Triple-A than the hitters who stayed down (1.3 talent SDs), so the pairs are a chosen group and the report says so.
+- **New modules:** `baseball/ingest/savant_minors.py` (day-by-day pulls for both levels, resumable, with `market/savant/minors/manifest.json`) and `baseball/evaluation/aaa_translation.py` (flags, park and league effects, call-up pairs, the translation table, the forecast test, the selection table, the plate-depth check). Saved output in `reports/outputs/aaa-statcast-translation-2026.json`; two figures; ten tests on made-up data.
+- **Linked** from the README table, the department table and the report pages, between outfield defense and the roster engine. The README's test count is 753 on this branch (`uv run pytest -q`).
+- **Opened as a pull request.** The report has not been through a separate review pass yet.
+
+**Learned**
+- **Savant's minors search needs `minors=true` and the season in `hfSea`.** Without them it answers 200 with a header and no rows.
+- **Statcast measures the plate crossing at mid-plate in Triple-A in all four seasons** and at the front edge in MLB through 2025 (mid-plate in 2026). I checked one day per level and season by flying the fitted path back to the release point: the miss is 0.05 in. at the depth in use and 1.0 in. at the other. Chase and zone rates are like-for-like across levels only in 2026: the hitter chase shift is −0.1, +1.5, +1.2 and then +4.5 points.
+- **Home minus road overstates a park by K / (K − 1)** when a club's road games are spread over the other K − 1 parks of its league; my made-up league caught it (a 0.080 bump read as 0.107). And the two Triple-A leagues never meet, so the gap between them has to come from players who appeared in both: the Pacific Coast League adds 22 points of wOBA and takes 1.2 in. off four-seam ride for the same players.
+- **Bat speed and swing length are empty for every Triple-A pitch** (0 of 2,709,811), so bat tracking at Triple-A is not available publicly.
+- **A pitcher's wOBA allowed has M of about 10,800 batters faced in Triple-A.** No season is long enough to read it.
+
 ## 2026-12-19 (later): pitch tunneling, a planned test with 2026 held out
 **Changed**
 - **New report:** [does tunneling add anything beyond stuff?](reports/2026-pitch-tunneling.md), with its [analysis plan](reports/2026-pitch-tunneling-plan.md). Statcast pitch-level data for the 2024–26 regular seasons from Baseball Savant, pulled 2026-12-19: 2,126,611 pitches with a complete trajectory and 1,577,992 back-to-back pairs.
