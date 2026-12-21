@@ -158,7 +158,9 @@ def test_forecast_is_out_of_sample_and_ranks_the_models(league):
     assert sc["Triple-A Statcast skills, regressed"]["rmse"] < sc["Average call-up"]["rmse"]
     assert sc["Average call-up"]["rmse"] < sc["MLB average"]["rmse"] + 1e-9 or sc["MLB average"]["rmse"] > 0
     assert "gap_vs_stat_line" not in sc["Triple-A stat line (wOBA, K%, BB%), regressed"]
-    assert sc["Triple-A Statcast skills, regressed"]["gap_ci"][0] <= sc["Triple-A Statcast skills, regressed"]["gap_vs_stat_line"] <= sc["Triple-A Statcast skills, regressed"]["gap_ci"][1]
+    skills = sc["Triple-A Statcast skills, regressed"]
+    assert skills["gap_ci"][0] <= skills["gap_ci"][1] and skills["gap_ci_fixed_fit"][0] <= skills["gap_vs_stat_line"] <= skills["gap_ci_fixed_fit"][1]
+    assert 1 / 40 <= skills["gap_p"] <= 1 and "gap_q" in skills        # a p of zero is floored at one over the number of draws
     # the noise floor for a rate: sqrt(p(1-p)/n) at 400 swings
     assert fc["targets"]["whiff"]["noise_floor"] == pytest.approx(np.sqrt(0.28 * 0.72 / 400), rel=0.15)
 
@@ -218,3 +220,39 @@ def test_league_offset_from_players_in_both_leagues():
     assert info["movers"] == 10 and info["league_offset"] == pytest.approx(0.06, abs=0.02)
     assert e[["ELP", "RNO"]].mean() - e[["DUR", "NAS"]].mean() == pytest.approx(0.06, abs=0.02)
     assert np.average(e, weights=g.groupby("park").n_swing.sum().reindex(e.index)) == pytest.approx(0, abs=1e-9)
+
+
+def test_split_half_constant_and_why_it_replaced_the_fit_across_players():
+    """Made-up league where part-time hitters are worse (as in real rosters). The true M is p(1-p) / talent variance
+    within the full-time group and close to it overall; the split-half fit finds it, and its halves correlate as the
+    reliability formula says."""
+    d = fictional(seed=7, seasons=(2025,), players=600, n_aaa=400)
+    eff = A.park_effects(d)
+    t = A.tables(d, "hitter", eff)
+    means = A.league_means(t["AAA"], "hitter")
+    c = A.fit_m_split(A.halves(d, "hitter", eff)["AAA"], "hitter", means)["whiff"]
+    assert c["talent_sd"] == pytest.approx(0.05, rel=0.25)
+    assert c["M"] == pytest.approx(0.26 * 0.74 / c["talent_sd"] ** 2, rel=0.25)      # s2 is binomial: about p(1-p)
+    assert 0.5 < c["half_r"] < 0.95
+
+
+def test_return_check_sees_the_change_after_the_call_up(league):
+    eff = A.park_effects(league)
+    t = A.tables(league, "hitter", eff)
+    means = A.league_means(t["AAA"], "hitter")
+    c = A.fit_m_split(A.halves(league, "hitter", eff)["AAA"], "hitter", means)
+    r = A.return_check(A.add_regressed(t["PRE"], "hitter", means, c), A.add_regressed(t["POST"], "hitter", means, c), "hitter", min_post=20)
+    assert r["players"] == 320
+    assert r["whiff"]["delta"] == pytest.approx(0.15, abs=0.02)          # every made-up hitter whiffs 15 points more after returning
+    assert abs(r["whiff"]["expected_by_regression"]) < 0.01              # which regression alone would not predict
+
+
+def test_floor_sensitivity_counts_pairs(league):
+    eff = A.park_effects(league)
+    t = A.tables(league, "hitter", eff)
+    means = {lv: A.league_means(t[lv], "hitter") for lv in ("AAA", "MLB")}
+    c = {lv: A.fit_m(t[lv], "hitter", means[lv]) for lv in ("AAA", "MLB")}
+    pre = A.add_regressed(t["PRE"], "hitter", means["AAA"], c["AAA"])
+    fs = A.floor_sensitivity(pre[pre.called], A.add_regressed(t["MLB"], "hitter", means["MLB"], c["MLB"]), "hitter", floors=(1, 50, 10_000))
+    assert fs[1]["whiff"]["pairs"] == 320 and fs[50]["whiff"]["pairs"] == 320 and fs[10_000]["whiff"]["pairs"] == 0
+    assert fs[50]["whiff"]["delta"] == pytest.approx(0.03, abs=0.006)

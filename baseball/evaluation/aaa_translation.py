@@ -15,9 +15,14 @@ per player, role (hitter or pitcher), level and season.
 - Samples: a rate's own denominator (swings, batted balls, plate appearances); velocity, induced vertical break
   and extension count games (a pitcher's stuff varies by outing more than by pitch).
 - Park: each number is corrected for where it was measured. A park's effect is the rate in a club's home games minus
-  the rate in the same club's road games, both teams counted, pooled over 2023-26 and centered within the level.
-- Regression: a Triple-A number is regressed toward the Triple-A season mean with M fit on Triple-A by the method of
-  moments (squared deviation from the season mean = talent variance + noise / n, as in the outfield defense study).
+  the rate in the same club's road games, both teams counted, pooled over 2023-26, scaled by (K - 1) / K for the K
+  parks of its league and centered within the league; the gap between the two Triple-A leagues comes from players
+  who appeared in both (hitters for a hitter's numbers, pitchers for a pitcher's).
+- Regression: a Triple-A number is regressed toward the Triple-A season mean with M fit on Triple-A from split
+  halves of each player-season's games (`fit_m_split`). The fit across players (`fit_m`) is kept for comparison only:
+  it reads the gap between part-time and full-time players as noise.
+- Checks on the shifts: the MLB sample floor (`floor_sensitivity`), call-ups who went back to Triple-A
+  (`return_check`), and the part of the EV90 shift that is sample size (`ev90_sample_bias`).
 - The zone is Statcast's `zone` 1-9 at both levels. Triple-A called balls and strikes with the automated zone or the
   challenge system in every one of these seasons and MLB added challenges in 2026, so chase, called strikes and
   walks do not measure the same thing at the two levels; they are flagged wherever they appear.
@@ -137,6 +142,10 @@ def prepare(p: pd.DataFrame) -> pd.DataFrame:
     late = (d["level"] == "AAA") & (d["season"] >= 2025)
     d.loc[late & (d["home_team"] == "SL"), "park"] = "SL25"
     d.loc[late & (d["away_team"] == "SL"), "road"] = "SL25"   # the club's road games in the same seasons
+    # Tampa Bay played 2025 in a different park
+    tb = (d["level"] == "MLB") & (d["season"] == 2025)
+    d.loc[tb & (d["home_team"] == "TB"), "park"] = "TB25"
+    d.loc[tb & (d["away_team"] == "TB"), "road"] = "TB25"
     return d
 
 
@@ -187,7 +196,7 @@ def _level_effects(g: pd.DataFrame, num: str, den: str, pid: str) -> tuple[pd.Se
     The result is centered on the level's sample-weighted mean."""
     e = _home_road(g, num, den)
     w = g.groupby("park")[den].sum().reindex(e.index).fillna(0)
-    club = pd.Series(e.index, index=e.index).str.replace("SL25", "SL")
+    club = pd.Series(e.index, index=e.index).str.replace("SL25", "SL").str.replace("TB25", "TB")
     is_pcl = club.isin(PCL) & (g["level"].iloc[0] == "AAA")
     for grp in (is_pcl, ~is_pcl):
         if grp.any() and w[grp].sum() > 0:
@@ -203,13 +212,18 @@ def _level_effects(g: pd.DataFrame, num: str, den: str, pid: str) -> tuple[pd.Se
     return e, info
 
 
-def park_effects(d: pd.DataFrame) -> dict:
-    """{level: {metric: Series by park}} of additive park effects, plus {level: {"_league": {metric: offset, movers}}}."""
+def park_effects(d: pd.DataFrame, role: str = "hitter") -> dict:
+    """{level: {metric: Series by park}} of additive park effects, plus {level: {"_league": {metric: offset, movers}}}.
+    The gap between the two Triple-A leagues comes from the movers of the role in question: hitters who batted in
+    both leagues for a hitter's numbers, pitchers who pitched in both for a pitcher's. The two do not agree (a hitter
+    moving leagues changes parks and the pitchers he faces; a pitcher changes parks and the hitters), so each role
+    gets its own."""
+    pid = ID[role]
     out = {}
     for lv, g in d.groupby("level"):
         eff, lg = {}, {}
         for k, (num, den, *_rest) in RATE.items():
-            eff[k], lg[k] = _level_effects(g, num, den, "pitcher" if k == "csw" else "batter")
+            eff[k], lg[k] = _level_effects(g, num, den, pid)
         for k, (col, flag, *_rest) in PHYS.items():
             gg = g[g[flag] & g[col].notna()].assign(_s=lambda x: x[col], _n=1.0)
             eff[k], lg[k] = _level_effects(gg, "_s", "_n", "pitcher")
@@ -230,6 +244,7 @@ def player_table(d: pd.DataFrame, role: str, eff: dict | None = None) -> pd.Data
     t["games"] = d.groupby(pid)["game_pk"].nunique()
     t["first_date"] = d.groupby(pid)["game_date"].min()
     t["age"] = d.groupby(pid)["age_bat" if role == "hitter" else "age_pit"].median()
+    t["pcl_share"] = d["home_team"].isin(PCL).groupby(d[pid]).mean()
     for k, (num, den, *_rest) in RATE.items():
         t[k] = t[num] / t[den].where(t[den] > 0)
     t["ev90"] = d[d["n_bbe"] == 1].groupby(pid)["ev_bbe"].quantile(0.9)
@@ -257,12 +272,14 @@ def tables(d: pd.DataFrame, role: str, eff: dict) -> dict:
     """{"AAA": all Triple-A, "MLB": all MLB, "PRE": Triple-A before the first MLB game of the season}, one row per
     player-season each."""
     pid = ID[role]
-    out = {"AAA": [], "MLB": [], "PRE": []}
+    out = {"AAA": [], "MLB": [], "PRE": [], "POST": []}
     for y, g in d.groupby("season"):
         a, m = g[g["level"] == "AAA"], g[g["level"] == "MLB"]
         first = m.groupby(pid)["game_date"].min()
-        pre = a[a["game_date"] < a[pid].map(first).fillna("9999")]
-        for key, frame, lv in (("AAA", a, "AAA"), ("MLB", m, "MLB"), ("PRE", pre, "AAA")):
+        cut = a[pid].map(first)
+        pre = a[a["game_date"] < cut.fillna("9999")]
+        post = a[a["game_date"] > cut.fillna("9999")]      # back in Triple-A after the first MLB game of the season
+        for key, frame, lv in (("AAA", a, "AAA"), ("MLB", m, "MLB"), ("PRE", pre, "AAA"), ("POST", post, "AAA")):
             t = player_table(frame, role, eff[lv])
             t["season"] = int(y)
             if key == "PRE":
@@ -280,8 +297,51 @@ def league_means(t: pd.DataFrame, role: str) -> pd.DataFrame:
     return pd.DataFrame(rows).T
 
 
+def halves(d: pd.DataFrame, role: str, eff: dict) -> dict:
+    """{level: one row per player-season with each metric and sample in two halves (suffixes _0 and _1)}. A
+    player-season's games are dealt alternately to the two halves in date order."""
+    pid = ID[role]
+    g = d[[pid, "season", "level", "game_date", "game_pk"]].drop_duplicates().sort_values(["game_date", "game_pk"])
+    g["half"] = g.groupby([pid, "season", "level"]).cumcount() % 2
+    dd = d.merge(g[[pid, "season", "level", "game_pk", "half"]], on=[pid, "season", "level", "game_pk"])
+    out = {}
+    for lv, gl in dd.groupby("level"):
+        rows = []
+        for y, gy in gl.groupby("season"):
+            h = [player_table(gy[gy["half"] == i], role, eff[lv]).set_index("player_id") for i in (0, 1)]
+            j = h[0].join(h[1], lsuffix="_0", rsuffix="_1", how="inner").reset_index()
+            j["season"] = int(y)
+            rows.append(j)
+        out[lv] = pd.concat(rows, ignore_index=True)
+    return out
+
+
+def fit_m_split(hh: pd.DataFrame, role: str, means: pd.DataFrame, min_n: float = 5) -> dict:
+    """Regression constant M for each metric at one level, from split halves of the same player-season.
+    The two halves share the player's talent and nothing else, so their covariance (around the season mean) is the
+    talent variance T, and the squared difference between them is noise alone: E[(a - b)^2] = s2 (1/n_a + 1/n_b).
+    M = s2 / T. Unlike a fit of squared deviations on 1 / n across players, this does not read the gap between
+    part-time and full-time players as noise."""
+    out = {}
+    for k in ROLE_METRICS[role]:
+        n0, n1 = hh[f"{SAMPLE[k]}_0"].to_numpy(float), hh[f"{SAMPLE[k]}_1"].to_numpy(float)
+        mu = hh["season"].map(means[k]).to_numpy(float)
+        a, b = hh[f"{k}_adj_0"].to_numpy(float) - mu, hh[f"{k}_adj_1"].to_numpy(float) - mu
+        floor = 1 if k in PHYS else min_n
+        ok = np.isfinite(a) & np.isfinite(b) & (n0 >= floor) & (n1 >= floor)
+        a, b, n0, n1 = a[ok], b[ok], n0[ok], n1[ok]
+        w = harmonic(n0, n1)
+        T = float(np.average(a * b, weights=w))
+        s2 = float(np.sum(w * (a - b) ** 2) / np.sum(w * (1 / n0 + 1 / n1)))
+        out[k] = {"M": float(max(s2, 0.0) / T) if T > 0 else float("inf"), "talent_sd": float(np.sqrt(max(T, 0))),
+                  "player_seasons": int(ok.sum()), "half_r": wcorr(a, b, w)}
+    return out
+
+
 def fit_m(t: pd.DataFrame, role: str, means: pd.DataFrame, min_n: float = 10) -> dict:
-    """Regression constant M for each metric at one level: s2 / T from the squared deviations of player-seasons."""
+    """Regression constant M for each metric at one level: s2 / T from the squared deviations of player-seasons.
+    Not used for the results (see `fit_m_split`): playing time is tied to talent, so the 1 / n term takes in talent
+    differences and M comes out too large. Kept so the saved output can show both."""
     out = {}
     for k in ROLE_METRICS[role]:
         n = t[SAMPLE[k]].to_numpy(float)
@@ -303,11 +363,11 @@ def add_regressed(t: pd.DataFrame, role: str, means: pd.DataFrame, consts: dict)
     return t
 
 
-def pairs(a: pd.DataFrame, m: pd.DataFrame, lag: int = 0) -> pd.DataFrame:
+def pairs(a: pd.DataFrame, m: pd.DataFrame, lag: int = 0, mlb_floor: float | None = None) -> pd.DataFrame:
     """Triple-A rows joined to the same player's MLB rows `lag` seasons later, with the plate-appearance floors."""
     m2 = m.assign(season=m["season"] - lag)
     pr = a.merge(m2, on=["player_id", "season"], suffixes=("_a", "_m"))
-    return pr[(pr["n_pa_a"] >= MIN_PA["AAA"]) & (pr["n_pa_m"] >= MIN_PA["MLB"])].reset_index(drop=True)
+    return pr[(pr["n_pa_a"] >= MIN_PA["AAA"]) & (pr["n_pa_m"] >= (MIN_PA["MLB"] if mlb_floor is None else mlb_floor))].reset_index(drop=True)
 
 
 # ---------------------------------------------------------------- translation
@@ -352,6 +412,13 @@ def translation(pr: pd.DataFrame, role: str, c_aaa: dict, c_mlb: dict, rng, n_bo
             diff = (g[f"{k}_adj_m"] - g[f"{k}_adj_a"]).to_numpy(float)
             m = float(np.average(diff, weights=w))
             res["by_season"][int(y)] = {"delta": m, "se": float(np.sqrt(np.sum(w ** 2 * (diff - m) ** 2)) / w.sum()), "pairs": int(len(g))}
+        res["by_league"] = {}
+        for name, g in (("pcl", q[q["pcl_share_a"] >= 0.5]), ("il", q[q["pcl_share_a"] < 0.5])):
+            if len(g) >= 10:
+                w = harmonic(g[f"{SAMPLE[k]}_a"], g[f"{SAMPLE[k]}_m"])
+                diff = (g[f"{k}_adj_m"] - g[f"{k}_adj_a"]).to_numpy(float)
+                m = float(np.average(diff, weights=w))
+                res["by_league"][name] = {"delta": m, "se": float(np.sqrt(np.sum(w ** 2 * (diff - m) ** 2)) / w.sum()), "pairs": int(len(g))}
         for name, v in est.items():
             res[name] = v
             if name not in ("aaa_mean", "mlb_mean"):
@@ -368,51 +435,80 @@ def design(pr: pd.DataFrame, feats: list[str]) -> np.ndarray:
     return np.column_stack([np.ones(len(pr))] + [(pr[f"{k}_reg_a"] - pr[f"{k}_mu_a"]).to_numpy(float) for k in feats])
 
 
+FORECASTS = {
+    "Triple-A stat line (wOBA, K%, BB%), regressed": lambda role: STAT,
+    "Triple-A xwOBA, K%, BB%, regressed": lambda role: ["xwoba", "k", "bb"],
+    "Triple-A Statcast skills, regressed": lambda role: SKILLS[role],
+    "Stat line plus Statcast skills": lambda role: STAT + SKILLS[role],
+}
+BASE = "Triple-A stat line (wOBA, K%, BB%), regressed"
+SLASH = {"xwoba": "woba", "k": "k", "whiff": "k"}
+
+
+def _predict(Xtr: dict, ytr, wtr, raw_tr, Xte: dict, raw_te, mlb_mean: float, raw_name: str | None) -> tuple[dict, dict]:
+    """Every forecast for one target: fit on the training rows, predict the test rows. Returns (predictions, fits)."""
+    preds = {"MLB average": np.full(len(raw_te), mlb_mean), "Average call-up": np.full(len(raw_te), float(np.average(ytr, weights=wtr)))}
+    fits = {}
+    if raw_name:
+        fits["factor"] = float(np.average(ytr, weights=wtr) / np.average(raw_tr, weights=wtr))
+        preds[raw_name] = fits["factor"] * raw_te
+    for name in FORECASTS:
+        fits[name] = wls(Xtr[name], ytr, wtr)
+        preds[name] = Xte[name] @ fits[name]
+    return preds, fits
+
+
 def forecast(pr: pd.DataFrame, role: str, mlb_means: pd.DataFrame, rng, n_boot: int = N_BOOT) -> dict:
-    """Fit on call-ups in the training seasons, score the test seasons. Weights are the MLB sample of the target."""
+    """Fit on call-ups in the training seasons, score the test seasons. Weights are the MLB sample of the target.
+    The interval for each gap against the stat line redraws both sets of players: the training call-ups (and refits
+    every forecast) and the scored call-ups."""
     feats_all = sorted(set(STAT + SKILLS[role] + ["xwoba"]))
     ok = np.ones(len(pr), bool)
     for k in feats_all:
         ok &= pr[f"{k}_reg_a"].notna().to_numpy()
     pr = pr[ok].reset_index(drop=True)
-    tr, te = pr[pr["season"].isin(TRAIN)], pr[pr["season"].isin(TEST)].reset_index(drop=True)
-    out = {"train_pairs": int(len(tr)), "test_pairs": int(len(te)), "train_seasons": list(TRAIN), "test_seasons": list(TEST), "targets": {}}
+    tr, te = pr[pr["season"].isin(TRAIN)].reset_index(drop=True), pr[pr["season"].isin(TEST)].reset_index(drop=True)
+    out = {"train_pairs": int(len(tr)), "test_pairs": int(len(te)), "train_seasons": list(TRAIN), "test_seasons": list(TEST),
+           "players_in_both": int(len(set(tr["player_id"]) & set(te["player_id"]))), "targets": {}}
     if len(tr) < 20 or len(te) < 20:
         return out
+    Xtr = {name: design(tr, fs(role)) for name, fs in FORECASTS.items()}
+    Xte = {name: design(te, fs(role)) for name, fs in FORECASTS.items()}
+    tr_ids, te_ids = tr["player_id"].to_numpy(), te["player_id"].to_numpy()
+    draws = [(_player_boot(tr_ids, rng), _player_boot(te_ids, rng)) for _ in range(n_boot)]
+    te_season = te["season"].to_numpy()
     for tg in TARGETS[role]:
-        slash = {"xwoba": "woba", "k": "k", "whiff": "k"}[tg]
-        sets = {
-            "Triple-A stat line (wOBA, K%, BB%), regressed": STAT,
-            "Triple-A xwOBA, K%, BB%, regressed": ["xwoba", "k", "bb"],
-            "Triple-A Statcast skills, regressed": SKILLS[role],
-            "Stat line plus Statcast skills": STAT + SKILLS[role],
-        }
+        slash = SLASH[tg]
+        raw_name = None if tg == "whiff" else f"Raw Triple-A {LABEL[slash]} times one factor"
         ytr, wtr = tr[f"{tg}_adj_m"].to_numpy(float), tr[f"{SAMPLE[tg]}_m"].to_numpy(float)
         yte, wte = te[f"{tg}_adj_m"].to_numpy(float), te[f"{SAMPLE[tg]}_m"].to_numpy(float)
-        preds = {}
-        preds["MLB average"] = np.full(len(te), float(mlb_means.loc[list(TRAIN), tg].mean()))
-        preds["Average call-up"] = np.full(len(te), float(np.average(ytr, weights=wtr)))
-        if tg != "whiff":
-            raw_tr, raw_te = tr[f"{slash}_adj_a"].to_numpy(float), te[f"{slash}_adj_a"].to_numpy(float)
-            factor = float(np.average(ytr, weights=wtr) / np.average(raw_tr, weights=wtr))
-            preds[f"Raw Triple-A {LABEL[slash]} times one factor"] = factor * raw_te
-            out.setdefault("factors", {})[tg] = factor
-        coefs = {}
-        for name, fs in sets.items():
-            b = wls(design(tr, fs), ytr, wtr)
-            preds[name] = design(te, fs) @ b
-            coefs[name] = {"intercept": float(b[0]), **{f: float(v) for f, v in zip(fs, b[1:])}}
-        base = "Triple-A stat line (wOBA, K%, BB%), regressed"
-        ids = te["player_id"].to_numpy()
-        boots = [_player_boot(ids, rng) for _ in range(n_boot)]
+        raw_tr, raw_te = tr[f"{slash}_adj_a"].to_numpy(float), te[f"{slash}_adj_a"].to_numpy(float)
+        mlb_mean = float(mlb_means.loc[list(TRAIN), tg].mean())
+        preds, fits = _predict(Xtr, ytr, wtr, raw_tr, Xte, raw_te, mlb_mean, raw_name)
+        if raw_name:
+            out.setdefault("factors", {})[tg] = fits["factor"]
+        coefs = {name: {"intercept": float(fits[name][0]), **{f: float(v) for f, v in zip(FORECASTS[name](role), fits[name][1:])}} for name in FORECASTS}
+        gaps = {name: [] for name in preds if name != BASE}
+        fixed = {name: [] for name in preds if name != BASE}       # the same gaps with the fitted forecasts held fixed
+        for i, j in draws:
+            pb, _ = _predict({n: X[i] for n, X in Xtr.items()}, ytr[i], wtr[i], raw_tr[i], {n: X[j] for n, X in Xte.items()}, raw_te[j], mlb_mean, raw_name)
+            base_b, base_f = wrmse(pb[BASE], yte[j], wte[j]), wrmse(preds[BASE][j], yte[j], wte[j])
+            for name in gaps:
+                gaps[name].append(wrmse(pb[name], yte[j], wte[j]) - base_b)
+                fixed[name].append(wrmse(preds[name][j], yte[j], wte[j]) - base_f)
         scores = []
         for name, p in preds.items():
             s = {"model": name, "rmse": wrmse(p, yte, wte), "r": wcorr(p, yte, wte) if np.std(p) > 0 else None}
-            if name != base:
-                gaps = np.array([wrmse(p[i], yte[i], wte[i]) - wrmse(preds[base][i], yte[i], wte[i]) for i in boots])
-                s["gap_p"] = float(min(1.0, 2 * min((gaps >= 0).mean(), (gaps <= 0).mean())))   # two-sided, from the bootstrap draws
-                s["gap_vs_stat_line"] = s["rmse"] - wrmse(preds[base], yte, wte)
-                s["gap_ci"] = [float(np.percentile(gaps, 2.5)), float(np.percentile(gaps, 97.5))]
+            if name != BASE:
+                g, gf = np.array(gaps[name]), np.array(fixed[name])
+                s["gap_vs_stat_line"] = s["rmse"] - wrmse(preds[BASE], yte, wte)
+                s["gap_ci"] = [float(np.percentile(g, 2.5)), float(np.percentile(g, 97.5))]
+                # two-sided, from the draws; a p of zero is reported as the smallest the number of draws can show
+                s["gap_p"] = float(max(1 / n_boot, min(1.0, 2 * min((g >= 0).mean(), (g <= 0).mean()))))
+                s["gap_ci_fixed_fit"] = [float(np.percentile(gf, 2.5)), float(np.percentile(gf, 97.5))]
+                s["gap_p_fixed_fit"] = float(max(1 / n_boot, min(1.0, 2 * min((gf >= 0).mean(), (gf <= 0).mean()))))
+                s["gap_by_season"] = {int(y): float(wrmse(p[te_season == y], yte[te_season == y], wte[te_season == y])
+                                                    - wrmse(preds[BASE][te_season == y], yte[te_season == y], wte[te_season == y])) for y in TEST}
             scores.append(s)
         # sampling noise alone: the error a perfect forecast of talent would still show at these sample sizes
         if tg in ("k", "whiff"):
@@ -423,6 +519,60 @@ def forecast(pr: pd.DataFrame, role: str, mlb_means: pd.DataFrame, rng, n_boot: 
         out["targets"][tg] = {"scores": scores, "coefficients": coefs, "noise_floor": noise,
                               "mean_target_sample": float(np.mean(wte)), "scale": SCALE[tg], "unit": UNIT[tg]}
     return out
+
+
+# ---------------------------------------------------------------- checks on the shifts
+
+def _wshift(pr: pd.DataFrame, k: str, a: str = "_a", m: str = "_m") -> dict:
+    ok = pr[f"{k}_adj{a}"].notna() & pr[f"{k}_adj{m}"].notna() & (pr[f"{SAMPLE[k]}{a}"] > 0) & (pr[f"{SAMPLE[k]}{m}"] > 0)
+    g = pr[ok]
+    if len(g) < 5:
+        return {"pairs": int(len(g))}
+    w = harmonic(g[f"{SAMPLE[k]}{a}"], g[f"{SAMPLE[k]}{m}"])
+    diff = (g[f"{k}_adj{m}"] - g[f"{k}_adj{a}"]).to_numpy(float)
+    mean = float(np.average(diff, weights=w))
+    return {"delta": mean, "se": float(np.sqrt(np.sum(w ** 2 * (diff - mean) ** 2)) / w.sum()), "pairs": int(len(g))}
+
+
+def floor_sensitivity(called: pd.DataFrame, mlb: pd.DataFrame, role: str, floors=(1, 50, 150)) -> dict:
+    """The shift when the MLB sample a pair needs is 1, 50 (the report's floor) or 150 plate appearances. A hitter
+    who struggles is sent back sooner, so a higher floor keeps the call-ups who did better."""
+    return {int(fl): {k: _wshift(pairs(called, mlb, mlb_floor=fl), k) for k in ROLE_METRICS[role]} for fl in floors}
+
+
+def return_check(pre: pd.DataFrame, post: pd.DataFrame, role: str, min_post: float = 50) -> dict:
+    """Call-ups who went back to Triple-A the same season: their Triple-A number after the return minus before the
+    call-up, beside the change the regression step expected for them (regressed minus observed, before the call-up).
+    Same level on both sides, so this is how much of the pre-call-up number was a hot stretch. The group is chosen
+    too (they were sent back), so it is a caution on the regression step, not a replacement for it."""
+    pr = pre[pre["called"] & (pre["n_pa"] >= MIN_PA["AAA"])].merge(post[post["n_pa"] >= min_post], on=["player_id", "season"], suffixes=("_a", "_m"))
+    out = {"players": int(len(pr))}
+    for k in ROLE_METRICS[role]:
+        r = _wshift(pr, k)
+        if "delta" in r:
+            ok = pr[f"{k}_adj_a"].notna() & pr[f"{k}_adj_m"].notna() & (pr[f"{SAMPLE[k]}_a"] > 0) & (pr[f"{SAMPLE[k]}_m"] > 0)
+            g = pr[ok]
+            r["expected_by_regression"] = float(np.average(g[f"{k}_reg_a"] - g[f"{k}_adj_a"], weights=harmonic(g[f"{SAMPLE[k]}_a"], g[f"{SAMPLE[k]}_m"])))
+        out[k] = r
+    return out
+
+
+def ev90_sample_bias(d: pd.DataFrame, pr: pd.DataFrame, rng, reps: int = 20) -> dict:
+    """A 90th percentile from fewer batted balls reads lower, and a call-up has fewer in MLB than in Triple-A. For
+    each pair I cut the Triple-A batted balls (before the call-up) to the MLB count at random and take EV90 again;
+    the average drop is the part of the EV90 shift that is sample size."""
+    a = d[(d["level"] == "AAA") & (d["n_bbe"] == 1)][["batter", "season", "game_date", "ev_bbe"]]
+    a = a.merge(pr[["player_id", "season", "first_date_m", "n_bbe_m", "n_bbe_a"]], left_on=["batter", "season"], right_on=["player_id", "season"])
+    a = a[a["game_date"] < a["first_date_m"]]
+    drops, ws = [], []
+    for _, g in a.groupby(["player_id", "season"]):
+        ev, n_m = g["ev_bbe"].to_numpy(float), int(g["n_bbe_m"].iloc[0])
+        if n_m < MIN_N or len(ev) < MIN_N or n_m >= len(ev):
+            continue
+        full = np.quantile(ev, 0.9)
+        drops.append(np.mean([np.quantile(rng.choice(ev, n_m, replace=False), 0.9) for _ in range(reps)]) - full)
+        ws.append(harmonic(len(ev), n_m))
+    return {"pairs_cut": int(len(drops)), "mean_drop_mph": float(np.average(drops, weights=ws)) if drops else None}
 
 
 # ---------------------------------------------------------------- who gets called up
@@ -539,40 +689,49 @@ def depth_check(days: dict = DEPTH_DAYS) -> dict:
 def analyze(d: pd.DataFrame, n_boot: int = N_BOOT, seed: int = 2026, roles=("hitter", "pitcher")) -> dict:
     """Everything the report quotes, from a prepared pitch frame."""
     rng = np.random.default_rng(seed)
-    eff = park_effects(d)
     f = {"seasons": [int(d["season"].min()), int(d["season"].max())],
          "sample": {f"{lv}_{int(y)}": {"pitches": int(len(g)), "games": int(g["game_pk"].nunique())} for (lv, y), g in d.groupby(["level", "season"])},
          "floors": {"pa": MIN_PA, "metric_n": MIN_N, "physics_games": MIN_G},
-         "league_gap": league_gap(d),
-         "league_offset": eff["AAA"]["_league"],
-         "parks": {k: park_table(eff, k) for k in ("woba", "xwoba", "ev", "ivb", "velo", "whiff", "k")}}
+         "league_gap": league_gap(d)}
     for role in roles:
+        eff = park_effects(d, role)
         t = tables(d, role, eff)
+        hh = halves(d, role, eff)
         means = {lv: league_means(t[lv], role) for lv in ("AAA", "MLB")}
-        consts = {lv: fit_m(t[lv], role, means[lv]) for lv in ("AAA", "MLB")}
+        consts = {lv: fit_m_split(hh[lv], role, means[lv]) for lv in ("AAA", "MLB")}
         reg = {"AAA": add_regressed(t["AAA"], role, means["AAA"], consts["AAA"]),
                "PRE": add_regressed(t["PRE"], role, means["AAA"], consts["AAA"]),
+               "POST": add_regressed(t["POST"], role, means["AAA"], consts["AAA"]),
                "MLB": add_regressed(t["MLB"], role, means["MLB"], consts["MLB"])}
         called = reg["PRE"][reg["PRE"]["called"]]
         pr_up = pairs(called, reg["MLB"])
         pr_all = pairs(reg["AAA"], reg["MLB"])
         pr_next = pairs(reg["AAA"], reg["MLB"], lag=1)
-        r = {"constants": consts, "level_means": {lv: {int(y): row.dropna().to_dict() for y, row in means[lv].iterrows()} for lv in means},
+        show = ("woba", "xwoba", "ev", "whiff", "k") if role == "hitter" else ("ivb", "velo", "woba", "xwoba", "whiff", "k")
+        r = {"constants": consts,
+             "constants_across_players": {lv: fit_m(t[lv], role, means[lv]) for lv in ("AAA", "MLB")},   # the fit I replaced, kept for comparison
+             "level_means": {lv: {int(y): row.dropna().to_dict() for y, row in means[lv].iterrows()} for lv in means},
+             "league_offset": eff["AAA"]["_league"], "parks": {k: park_table(eff, k) for k in show},
              "pairs": {"call_ups": int(len(pr_up)), "call_up_players": int(pr_up["player_id"].nunique()),
                        "all_same_season": int(len(pr_all)), "next_season": int(len(pr_next)),
+                       "called_with_triple_a_floor": int((called["n_pa"] >= MIN_PA["AAA"]).sum()),
                        "call_ups_by_season": {int(y): int(n) for y, n in pr_up.groupby("season").size().items()}},
              "translation": translation(pr_up, role, consts["AAA"], consts["MLB"], rng, n_boot),
              "translation_all_pairs": translation(pr_all, role, consts["AAA"], consts["MLB"], rng, max(50, n_boot // 5)),
              "translation_next_season": translation(pr_next, role, consts["AAA"], consts["MLB"], rng, max(50, n_boot // 5)),
+             "floor_sensitivity": floor_sensitivity(called, reg["MLB"], role),
+             "return_check": return_check(reg["PRE"], reg["POST"], role),
              "forecast": forecast(pr_up, role, means["MLB"], rng, n_boot),
              "selection": selection(reg["PRE"], role, consts["AAA"]),
              "board": board(reg["PRE"], pr_up, role, reg["MLB"]) if role == "hitter" else []}
+        if role == "hitter":
+            r["ev90_sample_bias"] = ev90_sample_bias(d, pr_up, rng)
         f[role] = r
     # the forecast gaps against the stat line are one family of comparisons: Benjamini-Hochberg across all of them
-    rows = [s for role in roles for t in f[role]["forecast"]["targets"].values() for s in t["scores"]
-            if "gap_p" in s and s["model"] in ("Triple-A xwOBA, K%, BB%, regressed", "Triple-A Statcast skills, regressed", "Stat line plus Statcast skills")]
-    for s, q in zip(rows, benjamini_hochberg([s["gap_p"] for s in rows]) if rows else []):
-        s["gap_q"] = float(q)
+    rows = [s for role in roles for t in f[role]["forecast"].get("targets", {}).values() for s in t["scores"] if s["model"] in FORECASTS and s["model"] != BASE]
+    for key in ("gap_p", "gap_p_fixed_fit"):
+        for s, q in zip(rows, benjamini_hochberg([s[key] for s in rows]) if rows else []):
+            s[key.replace("_p", "_q")] = float(q)
     f["forecast_comparisons"] = len(rows)
     return f
 
