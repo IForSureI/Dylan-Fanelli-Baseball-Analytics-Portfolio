@@ -1,0 +1,1546 @@
+{
+ "pulled": "2026-12-14",
+ "seasons": [
+  2024,
+  2025,
+  2026
+ ],
+ "min_swings": 150,
+ "min_pa": 200,
+ "panel_rows": 1981,
+ "qualified_by_season": {
+  "2024": 458,
+  "2025": 465,
+  "2026": 476
+ },
+ "n_pairs": 724,
+ "n_hitters": 432,
+ "pairs_by_season": {
+  "2024-25": 362,
+  "2025-26": 362
+ },
+ "mean_change_by_pair": {
+  "2024-25": {
+   "bat_speed": 0.127981,
+   "swing_length": 0.014736,
+   "iso": -0.003095
+  },
+  "2025-26": {
+   "bat_speed": 0.219786,
+   "swing_length": 0.019522,
+   "iso": -0.008074
+  }
+ },
+ "sd_change": 1.050969,
+ "swing_noise_var": 19.531232,
+ "by_age": {
+  "bat_speed": [
+   {
+    "age": "20-23",
+    "n": 90,
+    "mean": 0.653198,
+    "lo": 0.38965,
+    "hi": 0.916333
+   },
+   {
+    "age": "24-25",
+    "n": 136,
+    "mean": 0.341938,
+    "lo": 0.1426,
+    "hi": 0.538673
+   },
+   {
+    "age": "26-27",
+    "n": 159,
+    "mean": 0.114679,
+    "lo": -0.041428,
+    "hi": 0.282155
+   },
+   {
+    "age": "28-29",
+    "n": 128,
+    "mean": 0.102967,
+    "lo": -0.056914,
+    "hi": 0.263188
+   },
+   {
+    "age": "30-31",
+    "n": 101,
+    "mean": 0.040174,
+    "lo": -0.134494,
+    "hi": 0.238015
+   },
+   {
+    "age": "32-33",
+    "n": 65,
+    "mean": -0.170805,
+    "lo": -0.345505,
+    "hi": 0.006736
+   },
+   {
+    "age": "34-41",
+    "n": 45,
+    "mean": -0.044576,
+    "lo": -0.30006,
+    "hi": 0.224582
+   }
+  ],
+  "swing_length": [
+   {
+    "age": "20-23",
+    "n": 90,
+    "mean": 0.058483,
+    "lo": 0.028471,
+    "hi": 0.090572
+   },
+   {
+    "age": "24-25",
+    "n": 136,
+    "mean": 0.04355,
+    "lo": 0.016623,
+    "hi": 0.070985
+   },
+   {
+    "age": "26-27",
+    "n": 159,
+    "mean": -0.003809,
+    "lo": -0.025049,
+    "hi": 0.017198
+   },
+   {
+    "age": "28-29",
+    "n": 128,
+    "mean": 0.016826,
+    "lo": -0.009613,
+    "hi": 0.041069
+   },
+   {
+    "age": "30-31",
+    "n": 101,
+    "mean": 0.010067,
+    "lo": -0.014315,
+    "hi": 0.034099
+   },
+   {
+    "age": "32-33",
+    "n": 65,
+    "mean": -0.006632,
+    "lo": -0.02844,
+    "hi": 0.016085
+   },
+   {
+    "age": "34-41",
+    "n": 45,
+    "mean": -0.016979,
+    "lo": -0.04728,
+    "hi": 0.018728
+   }
+  ],
+  "bat_speed_unweighted": [
+   {
+    "age": "20-23",
+    "n": 90,
+    "mean": 0.552144,
+    "lo": 0.320812,
+    "hi": 0.775305
+   },
+   {
+    "age": "24-25",
+    "n": 136,
+    "mean": 0.310007,
+    "lo": 0.12937,
+    "hi": 0.487414
+   },
+   {
+    "age": "26-27",
+    "n": 159,
+    "mean": 0.166258,
+    "lo": 0.002261,
+    "hi": 0.335842
+   },
+   {
+    "age": "28-29",
+    "n": 128,
+    "mean": 0.186211,
+    "lo": 0.019442,
+    "hi": 0.36319
+   },
+   {
+    "age": "30-31",
+    "n": 101,
+    "mean": 0.065762,
+    "lo": -0.104243,
+    "hi": 0.244514
+   },
+   {
+    "age": "32-33",
+    "n": 65,
+    "mean": -0.201646,
+    "lo": -0.38063,
+    "hi": -0.019403
+   },
+   {
+    "age": "34-41",
+    "n": 45,
+    "mean": -0.056711,
+    "lo": -0.319746,
+    "hi": 0.19691
+   }
+  ]
+ },
+ "fit": {
+  "bat_speed": {
+   "n": 724,
+   "hitters": 432,
+   "at_28_first_pair": 0.104322,
+   "slope": -0.059603,
+   "slope_se": 0.010487,
+   "slope_lo": -0.080159,
+   "slope_hi": -0.039048,
+   "pair_effects": {
+    "2025-26": 0.091553
+   }
+  },
+  "bat_speed_quadratic": {
+   "n": 724,
+   "hitters": 432,
+   "at_28_first_pair": 0.053263,
+   "slope": -0.060943,
+   "slope_se": 0.010645,
+   "slope_lo": -0.081808,
+   "slope_hi": -0.040079,
+   "curve": 0.003949,
+   "curve_se": 0.002507,
+   "pair_effects": {
+    "2025-26": 0.09254
+   }
+  },
+  "swing_length": {
+   "n": 724,
+   "hitters": 432,
+   "at_28_first_pair": 0.0126,
+   "slope": -0.005382,
+   "slope_se": 0.001344,
+   "slope_lo": -0.008016,
+   "slope_hi": -0.002748,
+   "pair_effects": {
+    "2025-26": 0.004764
+   }
+  },
+  "bat_speed_from_24": {
+   "n": 634,
+   "hitters": 380,
+   "at_28_first_pair": 0.106984,
+   "slope": -0.045828,
+   "slope_se": 0.012318,
+   "slope_lo": -0.069971,
+   "slope_hi": -0.021685,
+   "pair_effects": {
+    "2025-26": 0.029576
+   }
+  },
+  "bat_speed_from_26": {
+   "n": 498,
+   "hitters": 305,
+   "at_28_first_pair": 0.052557,
+   "slope": -0.034792,
+   "slope_se": 0.014966,
+   "slope_lo": -0.064125,
+   "slope_hi": -0.005459,
+   "pair_effects": {
+    "2025-26": 0.075017
+   }
+  },
+  "bat_speed_unweighted": {
+   "n": 724,
+   "hitters": 432,
+   "at_28_first_pair": 0.121615,
+   "slope": -0.052698,
+   "slope_se": 0.009804,
+   "slope_lo": -0.071915,
+   "slope_hi": -0.033482,
+   "pair_effects": {
+    "2025-26": 0.079485
+   }
+  }
+ },
+ "age_32_plus": {
+  "n": 110,
+  "mean": -0.122932,
+  "lo": -0.256115,
+  "hi": 0.01005
+ },
+ "survivor": {
+  "return_model": {
+   "n": 923,
+   "returned": 724,
+   "rate": 0.784399,
+   "coef": {
+    "const": 1.980686,
+    "age": -0.13601,
+    "age_sq": -0.004605,
+    "bat_speed_z": -0.143165,
+    "pa_z": 1.337676,
+    "iso_z": 0.569195
+   },
+   "z": {
+    "const": 13.729684,
+    "age": -5.252629,
+    "age_sq": -0.959204,
+    "bat_speed_z": -1.352697,
+    "pa_z": 10.633458,
+    "iso_z": 4.741029
+   },
+   "rate_by_age": [
+    {
+     "age": "20-23",
+     "n": 106,
+     "rate": 0.849057
+    },
+    {
+     "age": "24-25",
+     "n": 166,
+     "rate": 0.819277
+    },
+    {
+     "age": "26-27",
+     "n": 194,
+     "rate": 0.819588
+    },
+    {
+     "age": "28-29",
+     "n": 166,
+     "rate": 0.771084
+    },
+    {
+     "age": "30-31",
+     "n": 128,
+     "rate": 0.789062
+    },
+    {
+     "age": "32-33",
+     "n": 83,
+     "rate": 0.783133
+    },
+    {
+     "age": "34-41",
+     "n": 80,
+     "rate": 0.5625
+    }
+   ]
+  },
+  "max_weight_ratio": 5.0,
+  "ipw": {
+   "by_age": [
+    {
+     "age": "20-23",
+     "n": 90,
+     "mean": 0.62926,
+     "lo": 0.375275,
+     "hi": 0.872061
+    },
+    {
+     "age": "24-25",
+     "n": 136,
+     "mean": 0.341364,
+     "lo": 0.141894,
+     "hi": 0.535147
+    },
+    {
+     "age": "26-27",
+     "n": 159,
+     "mean": 0.141064,
+     "lo": -0.019528,
+     "hi": 0.306846
+    },
+    {
+     "age": "28-29",
+     "n": 128,
+     "mean": 0.149138,
+     "lo": -0.008433,
+     "hi": 0.312121
+    },
+    {
+     "age": "30-31",
+     "n": 101,
+     "mean": 0.049863,
+     "lo": -0.133203,
+     "hi": 0.245119
+    },
+    {
+     "age": "32-33",
+     "n": 65,
+     "mean": -0.201552,
+     "lo": -0.386457,
+     "hi": -0.015027
+    },
+    {
+     "age": "34-41",
+     "n": 45,
+     "mean": -0.039153,
+     "lo": -0.305053,
+     "hi": 0.22869
+    }
+   ],
+   "fit": {
+    "n": 724,
+    "hitters": 432,
+    "at_28_first_pair": 0.109558,
+    "slope": -0.057393,
+    "slope_se": 0.010262,
+    "slope_lo": -0.077506,
+    "slope_hi": -0.03728,
+    "pair_effects": {
+     "2025-26": 0.106292
+    }
+   }
+  },
+  "loose": {
+   "min_next": 50,
+   "n": 790,
+   "by_age": [
+    {
+     "age": "20-23",
+     "n": 94,
+     "mean": 0.655691,
+     "lo": 0.397308,
+     "hi": 0.900808
+    },
+    {
+     "age": "24-25",
+     "n": 151,
+     "mean": 0.346548,
+     "lo": 0.152606,
+     "hi": 0.545486
+    },
+    {
+     "age": "26-27",
+     "n": 173,
+     "mean": 0.118809,
+     "lo": -0.035828,
+     "hi": 0.28106
+    },
+    {
+     "age": "28-29",
+     "n": 142,
+     "mean": 0.08963,
+     "lo": -0.070004,
+     "hi": 0.251193
+    },
+    {
+     "age": "30-31",
+     "n": 110,
+     "mean": 0.038548,
+     "lo": -0.147425,
+     "hi": 0.221848
+    },
+    {
+     "age": "32-33",
+     "n": 69,
+     "mean": -0.153623,
+     "lo": -0.330187,
+     "hi": 0.017766
+    },
+    {
+     "age": "34-41",
+     "n": 51,
+     "mean": -0.054164,
+     "lo": -0.310315,
+     "hi": 0.213215
+    }
+   ],
+   "fit": {
+    "n": 790,
+    "hitters": 485,
+    "at_28_first_pair": 0.106429,
+    "slope": -0.059644,
+    "slope_se": 0.010266,
+    "slope_lo": -0.079765,
+    "slope_hi": -0.039522,
+    "pair_effects": {
+     "2025-26": 0.089397
+    }
+   }
+  },
+  "part_time_next": {
+   "all": {
+    "n": 66,
+    "mean": 0.172136
+   },
+   "under_28": {
+    "n": 33,
+    "mean": 0.443818
+   },
+   "from_28": {
+    "n": 33,
+    "mean": -0.099545
+   },
+   "full_from_28": {
+    "n": 339,
+    "mean": 0.043711
+   },
+   "full_under_28": {
+    "n": 385,
+    "mean": 0.307244
+   }
+  },
+  "no_swings_next": 91,
+  "bound_q25": {
+   "n_missing": 199,
+   "fit": {
+    "n": 923,
+    "hitters": 561,
+    "at_28_first_pair": 0.011973,
+    "slope": -0.06426,
+    "slope_se": 0.00897,
+    "slope_lo": -0.081841,
+    "slope_hi": -0.046679,
+    "pair_effects": {
+     "2025-26": 0.080548
+    }
+   },
+   "by_age": [
+    {
+     "age": "20-23",
+     "n": 106,
+     "mean": 0.58746
+    },
+    {
+     "age": "24-25",
+     "n": 166,
+     "mean": 0.239237
+    },
+    {
+     "age": "26-27",
+     "n": 194,
+     "mean": 0.028317
+    },
+    {
+     "age": "28-29",
+     "n": 166,
+     "mean": 0.002486
+    },
+    {
+     "age": "30-31",
+     "n": 128,
+     "mean": -0.036702
+    },
+    {
+     "age": "32-33",
+     "n": 83,
+     "mean": -0.253009
+    },
+    {
+     "age": "34-41",
+     "n": 80,
+     "mean": -0.315429
+    }
+   ]
+  }
+ },
+ "power": {
+  "same_year": {
+   "n": 528,
+   "hitters": 324,
+   "r": 0.368553,
+   "coef": {
+    "const": {
+     "b": -0.001639,
+     "se": 0.00248,
+     "lo": -0.006499,
+     "hi": 0.003222
+    },
+    "d_bat_speed": {
+     "b": 0.013202,
+     "se": 0.002,
+     "lo": 0.009282,
+     "hi": 0.017122
+    },
+    "age": {
+     "b": -6.1e-05,
+     "se": 0.000473,
+     "lo": -0.000989,
+     "hi": 0.000867
+    },
+    "iso": {
+     "b": -0.371435,
+     "se": 0.036128,
+     "lo": -0.442246,
+     "hi": -0.300625
+    },
+    "second_pair": {
+     "b": -0.006858,
+     "se": 0.003797,
+     "lo": -0.014301,
+     "hi": 0.000584
+    }
+   },
+   "with_swing_length": {
+    "const": {
+     "b": -0.001612,
+     "se": 0.002483,
+     "lo": -0.006479,
+     "hi": 0.003256
+    },
+    "d_bat_speed": {
+     "b": 0.013478,
+     "se": 0.002228,
+     "lo": 0.009111,
+     "hi": 0.017845
+    },
+    "d_swing_length": {
+     "b": -0.004139,
+     "se": 0.014339,
+     "lo": -0.032244,
+     "hi": 0.023966
+    },
+    "age": {
+     "b": -7e-05,
+     "se": 0.000476,
+     "lo": -0.001003,
+     "hi": 0.000862
+    },
+    "iso": {
+     "b": -0.371021,
+     "se": 0.036193,
+     "lo": -0.44196,
+     "hi": -0.300081
+    },
+    "second_pair": {
+     "b": -0.006872,
+     "se": 0.003799,
+     "lo": -0.014318,
+     "hi": 0.000573
+    }
+   }
+  },
+  "next_year": {
+   "n": 229,
+   "coef": {
+    "const": {
+     "b": -0.005269,
+     "se": 0.002676,
+     "lo": -0.010514,
+     "hi": -2.4e-05
+    },
+    "d_bat_speed_prev": {
+     "b": -0.002643,
+     "se": 0.002682,
+     "lo": -0.007899,
+     "hi": 0.002614
+    },
+    "age": {
+     "b": -0.00049,
+     "se": 0.000865,
+     "lo": -0.002186,
+     "hi": 0.001206
+    },
+    "iso": {
+     "b": -0.499499,
+     "se": 0.055839,
+     "lo": -0.608943,
+     "hi": -0.390055
+    }
+   }
+  },
+  "persistence": {
+   "n": 229,
+   "kept_per_mph": {
+    "b": 0.834689,
+    "se": 0.065533,
+    "lo": 0.706244,
+    "hi": 0.963133
+   },
+   "r_consecutive_changes": -0.149937
+  },
+  "two_year": {
+   "n": 204,
+   "iso_two_years_on": {
+    "b": 0.004711,
+    "se": 0.002964,
+    "lo": -0.001099,
+    "hi": 0.01052
+   },
+   "iso_same_year": {
+    "b": 0.014064,
+    "se": 0.002607,
+    "lo": 0.008955,
+    "hi": 0.019173
+   }
+  },
+  "drop_1mph": {
+   "n": 29,
+   "d_iso_next": -0.004681,
+   "n_rest": 200,
+   "d_iso_next_rest": -0.005835,
+   "bat_speed_next": 0.365759,
+   "bat_speed_next_rest": 0.1569
+  }
+ },
+ "fallers": {
+  "season_pair": "2025-26",
+  "n": 362,
+  "noise_sd_median": 0.253764,
+  "n_drop_1mph": 47,
+  "n_gain_1mph": 81,
+  "n_clear_drop": 112,
+  "n_clear_gain": 111,
+  "largest_drops": [
+   {
+    "batter": 662139,
+    "name": "Daulton Varsho",
+    "age": 28,
+    "swings": 452,
+    "swings_next": 905,
+    "bat_speed": 75.609,
+    "bat_speed_next": 72.925,
+    "d_bat_speed": -2.684,
+    "expected": 0.195875,
+    "beyond_age": -2.879875,
+    "se": 0.254543,
+    "z_beyond_age": -11.313902,
+    "q_value": 0.0,
+    "d_swing_length": -0.158,
+    "pa": 271,
+    "pa_next": 526,
+    "iso": 0.310484,
+    "iso_next": 0.134298,
+    "d_iso": -0.176186,
+    "iso_from_bat_speed": -0.035434,
+    "free_agent": "Signed with Phillies for one year, $12MM"
+   },
+   {
+    "batter": 687551,
+    "name": "Drew Gilbert",
+    "age": 24,
+    "swings": 167,
+    "swings_next": 571,
+    "bat_speed": 72.17,
+    "bat_speed_next": 69.735,
+    "d_bat_speed": -2.435,
+    "expected": 0.434288,
+    "beyond_age": -2.869288,
+    "se": 0.388791,
+    "z_beyond_age": -7.380019,
+    "q_value": 0.0,
+    "d_swing_length": -0.039,
+    "pa": 109,
+    "pa_next": 393,
+    "iso": 0.16,
+    "iso_next": 0.155882,
+    "d_iso": -0.004118,
+    "iso_from_bat_speed": -0.032147,
+    "free_agent": null
+   },
+   {
+    "batter": 595978,
+    "name": "Austin Hedges",
+    "age": 32,
+    "swings": 302,
+    "swings_next": 356,
+    "bat_speed": 71.487,
+    "bat_speed_next": 69.102,
+    "d_bat_speed": -2.385,
+    "expected": -0.042538,
+    "beyond_age": -2.342462,
+    "se": 0.34574,
+    "z_beyond_age": -6.775217,
+    "q_value": 0.0,
+    "d_swing_length": -0.363,
+    "pa": 180,
+    "pa_next": 247,
+    "iso": 0.116129,
+    "iso_next": 0.130233,
+    "d_iso": 0.014104,
+    "iso_from_bat_speed": -0.031487,
+    "free_agent": null
+   },
+   {
+    "batter": 660821,
+    "name": "Jes\u00fas S\u00e1nchez",
+    "age": 27,
+    "swings": 829,
+    "swings_next": 536,
+    "bat_speed": 75.825,
+    "bat_speed_next": 73.547,
+    "d_bat_speed": -2.278,
+    "expected": 0.255478,
+    "beyond_age": -2.533478,
+    "se": 0.244947,
+    "z_beyond_age": -10.342981,
+    "q_value": 0.0,
+    "d_swing_length": -0.066,
+    "pa": 497,
+    "pa_next": 315,
+    "iso": 0.157428,
+    "iso_next": 0.147887,
+    "d_iso": -0.009541,
+    "iso_from_bat_speed": -0.030074,
+    "free_agent": null
+   },
+   {
+    "batter": 643446,
+    "name": "Jeff McNeil",
+    "age": 33,
+    "swings": 795,
+    "swings_next": 928,
+    "bat_speed": 70.725,
+    "bat_speed_next": 68.741,
+    "d_bat_speed": -1.984,
+    "expected": -0.102141,
+    "beyond_age": -1.881859,
+    "se": 0.213575,
+    "z_beyond_age": -8.811241,
+    "q_value": 0.0,
+    "d_swing_length": -0.056,
+    "pa": 462,
+    "pa_next": 520,
+    "iso": 0.16792,
+    "iso_next": 0.104603,
+    "d_iso": -0.063317,
+    "iso_from_bat_speed": -0.026193,
+    "free_agent": null
+   },
+   {
+    "batter": 650402,
+    "name": "Gleyber Torres",
+    "age": 28,
+    "swings": 960,
+    "swings_next": 668,
+    "bat_speed": 70.1,
+    "bat_speed_next": 68.141,
+    "d_bat_speed": -1.959,
+    "expected": 0.195875,
+    "beyond_age": -2.154875,
+    "se": 0.222673,
+    "z_beyond_age": -9.677294,
+    "q_value": 0.0,
+    "d_swing_length": -0.147,
+    "pa": 628,
+    "pa_next": 420,
+    "iso": 0.131579,
+    "iso_next": 0.103352,
+    "d_iso": -0.028227,
+    "iso_from_bat_speed": -0.025863,
+    "free_agent": null
+   },
+   {
+    "batter": 665804,
+    "name": "Miguel Amaya",
+    "age": 26,
+    "swings": 185,
+    "swings_next": 413,
+    "bat_speed": 72.183,
+    "bat_speed_next": 70.236,
+    "d_bat_speed": -1.947,
+    "expected": 0.315082,
+    "beyond_age": -2.262082,
+    "se": 0.39098,
+    "z_beyond_age": -5.785671,
+    "q_value": 0.0,
+    "d_swing_length": -0.229,
+    "pa": 103,
+    "pa_next": 254,
+    "iso": 0.21875,
+    "iso_next": 0.139535,
+    "d_iso": -0.079215,
+    "iso_from_bat_speed": -0.025704,
+    "free_agent": null
+   },
+   {
+    "batter": 642215,
+    "name": "Weston Wilson",
+    "age": 30,
+    "swings": 207,
+    "swings_next": 317,
+    "bat_speed": 73.95,
+    "bat_speed_next": 72.073,
+    "d_bat_speed": -1.877,
+    "expected": 0.076668,
+    "beyond_age": -1.953668,
+    "se": 0.394926,
+    "z_beyond_age": -4.946924,
+    "q_value": 4e-06,
+    "d_swing_length": -0.193,
+    "pa": 125,
+    "pa_next": 183,
+    "iso": 0.171171,
+    "iso_next": 0.103659,
+    "d_iso": -0.067513,
+    "iso_from_bat_speed": -0.02478,
+    "free_agent": null
+   },
+   {
+    "batter": 686469,
+    "name": "Vinnie Pasquantino",
+    "age": 27,
+    "swings": 1096,
+    "swings_next": 795,
+    "bat_speed": 72.498,
+    "bat_speed_next": 70.631,
+    "d_bat_speed": -1.867,
+    "expected": 0.255478,
+    "beyond_age": -2.122478,
+    "se": 0.205884,
+    "z_beyond_age": -10.309118,
+    "q_value": 0.0,
+    "d_swing_length": 0.009,
+    "pa": 682,
+    "pa_next": 481,
+    "iso": 0.21095,
+    "iso_next": 0.178147,
+    "d_iso": -0.032803,
+    "iso_from_bat_speed": -0.024648,
+    "free_agent": null
+   },
+   {
+    "batter": 670623,
+    "name": "Isaac Paredes",
+    "age": 26,
+    "swings": 655,
+    "swings_next": 1061,
+    "bat_speed": 68.957,
+    "bat_speed_next": 67.166,
+    "d_bat_speed": -1.791,
+    "expected": 0.315082,
+    "beyond_age": -2.106082,
+    "se": 0.219606,
+    "z_beyond_age": -9.590253,
+    "q_value": 0.0,
+    "d_swing_length": -0.27,
+    "pa": 438,
+    "pa_next": 659,
+    "iso": 0.203704,
+    "iso_next": 0.185053,
+    "d_iso": -0.01865,
+    "iso_from_bat_speed": -0.023645,
+    "free_agent": null
+   },
+   {
+    "batter": 691182,
+    "name": "Adael Amador",
+    "age": 22,
+    "swings": 184,
+    "swings_next": 164,
+    "bat_speed": 70.557,
+    "bat_speed_next": 68.813,
+    "d_bat_speed": -1.744,
+    "expected": 0.553495,
+    "beyond_age": -2.297495,
+    "se": 0.474595,
+    "z_beyond_age": -4.840954,
+    "q_value": 6e-06,
+    "d_swing_length": -0.461,
+    "pa": 128,
+    "pa_next": 95,
+    "iso": 0.088496,
+    "iso_next": 0.204819,
+    "d_iso": 0.116324,
+    "iso_from_bat_speed": -0.023024,
+    "free_agent": null
+   },
+   {
+    "batter": 683011,
+    "name": "Anthony Volpe",
+    "age": 24,
+    "swings": 978,
+    "swings_next": 393,
+    "bat_speed": 72.588,
+    "bat_speed_next": 70.908,
+    "d_bat_speed": -1.68,
+    "expected": 0.434288,
+    "beyond_age": -2.114288,
+    "se": 0.263948,
+    "z_beyond_age": -8.010255,
+    "q_value": 0.0,
+    "d_swing_length": -0.184,
+    "pa": 596,
+    "pa_next": 246,
+    "iso": 0.179963,
+    "iso_next": 0.090909,
+    "d_iso": -0.089054,
+    "iso_from_bat_speed": -0.022179,
+    "free_agent": null
+   },
+   {
+    "batter": 641933,
+    "name": "Tyler O'Neill",
+    "age": 30,
+    "swings": 344,
+    "swings_next": 439,
+    "bat_speed": 73.953,
+    "bat_speed_next": 72.28,
+    "d_bat_speed": -1.673,
+    "expected": 0.076668,
+    "beyond_age": -1.749668,
+    "se": 0.318225,
+    "z_beyond_age": -5.498213,
+    "q_value": 0.0,
+    "d_swing_length": -0.36,
+    "pa": 209,
+    "pa_next": 260,
+    "iso": 0.19337,
+    "iso_next": 0.164502,
+    "d_iso": -0.028868,
+    "iso_from_bat_speed": -0.022087,
+    "free_agent": null
+   },
+   {
+    "batter": 593871,
+    "name": "Jorge Polanco",
+    "age": 31,
+    "swings": 804,
+    "swings_next": 225,
+    "bat_speed": 71.163,
+    "bat_speed_next": 69.53,
+    "d_bat_speed": -1.633,
+    "expected": 0.017065,
+    "beyond_age": -1.650065,
+    "se": 0.333314,
+    "z_beyond_age": -4.950486,
+    "q_value": 4e-06,
+    "d_swing_length": 0.014,
+    "pa": 524,
+    "pa_next": 145,
+    "iso": 0.229299,
+    "iso_next": 0.081481,
+    "d_iso": -0.147818,
+    "iso_from_bat_speed": -0.021559,
+    "free_agent": null
+   },
+   {
+    "batter": 678882,
+    "name": "Ceddanne Rafaela",
+    "age": 24,
+    "swings": 1108,
+    "swings_next": 1068,
+    "bat_speed": 71.008,
+    "bat_speed_next": 69.514,
+    "d_bat_speed": -1.494,
+    "expected": 0.434288,
+    "beyond_age": -1.928288,
+    "se": 0.189513,
+    "z_beyond_age": -10.174971,
+    "q_value": 0.0,
+    "d_swing_length": -0.167,
+    "pa": 587,
+    "pa_next": 576,
+    "iso": 0.164835,
+    "iso_next": 0.158965,
+    "d_iso": -0.00587,
+    "iso_from_bat_speed": -0.019724,
+    "free_agent": null
+   }
+  ],
+  "largest_gains": [
+   {
+    "batter": 669397,
+    "name": "Nick Allen",
+    "age": 26,
+    "swings": 642,
+    "swings_next": 229,
+    "bat_speed": 64.508,
+    "bat_speed_next": 68.938,
+    "d_bat_speed": 4.43,
+    "expected": 0.315082,
+    "beyond_age": 4.114918,
+    "se": 0.340164,
+    "z_beyond_age": 12.096858,
+    "q_value": 0.0,
+    "d_swing_length": 0.354,
+    "pa": 416,
+    "pa_next": 162,
+    "iso": 0.02965,
+    "iso_next": 0.110345,
+    "d_iso": 0.080695,
+    "iso_from_bat_speed": 0.058485,
+    "free_agent": null
+   },
+   {
+    "batter": 701358,
+    "name": "Cam Smith",
+    "age": 22,
+    "swings": 885,
+    "swings_next": 1021,
+    "bat_speed": 74.499,
+    "bat_speed_next": 77.932,
+    "d_bat_speed": 3.433,
+    "expected": 0.553495,
+    "beyond_age": 2.879505,
+    "se": 0.202975,
+    "z_beyond_age": 14.186527,
+    "q_value": 0.0,
+    "d_swing_length": 0.377,
+    "pa": 493,
+    "pa_next": 568,
+    "iso": 0.122449,
+    "iso_next": 0.180392,
+    "d_iso": 0.057943,
+    "iso_from_bat_speed": 0.045323,
+    "free_agent": null
+   },
+   {
+    "batter": 678246,
+    "name": "Miguel Vargas",
+    "age": 25,
+    "swings": 946,
+    "swings_next": 1094,
+    "bat_speed": 70.574,
+    "bat_speed_next": 73.926,
+    "d_bat_speed": 3.352,
+    "expected": 0.374685,
+    "beyond_age": 2.977315,
+    "se": 0.196212,
+    "z_beyond_age": 15.173967,
+    "q_value": 0.0,
+    "d_swing_length": 0.172,
+    "pa": 569,
+    "pa_next": 704,
+    "iso": 0.166667,
+    "iso_next": 0.22449,
+    "d_iso": 0.057823,
+    "iso_from_bat_speed": 0.044253,
+    "free_agent": null
+   },
+   {
+    "batter": 677588,
+    "name": "Jos\u00e9 Tena",
+    "age": 24,
+    "swings": 267,
+    "swings_next": 497,
+    "bat_speed": 70.705,
+    "bat_speed_next": 73.946,
+    "d_bat_speed": 3.241,
+    "expected": 0.434288,
+    "beyond_age": 2.806712,
+    "se": 0.335334,
+    "z_beyond_age": 8.369898,
+    "q_value": 0.0,
+    "d_swing_length": 0.3,
+    "pa": 169,
+    "pa_next": 288,
+    "iso": 0.111842,
+    "iso_next": 0.14786,
+    "d_iso": 0.036018,
+    "iso_from_bat_speed": 0.042788,
+    "free_agent": null
+   },
+   {
+    "batter": 691019,
+    "name": "Kyle Teel",
+    "age": 23,
+    "swings": 482,
+    "swings_next": 247,
+    "bat_speed": 69.435,
+    "bat_speed_next": 72.113,
+    "d_bat_speed": 2.678,
+    "expected": 0.493892,
+    "beyond_age": 2.184108,
+    "se": 0.345825,
+    "z_beyond_age": 6.315644,
+    "q_value": 0.0,
+    "d_swing_length": 0.164,
+    "pa": 297,
+    "pa_next": 144,
+    "iso": 0.13834,
+    "iso_next": 0.151261,
+    "d_iso": 0.012921,
+    "iso_from_bat_speed": 0.035355,
+    "free_agent": null
+   }
+  ],
+  "free_agents": [
+   {
+    "batter": 662139,
+    "name": "Daulton Varsho",
+    "age": 28,
+    "swings": 452,
+    "swings_next": 905,
+    "bat_speed": 75.609,
+    "bat_speed_next": 72.925,
+    "d_bat_speed": -2.684,
+    "expected": 0.195875,
+    "beyond_age": -2.879875,
+    "se": 0.254543,
+    "z_beyond_age": -11.313902,
+    "q_value": 0.0,
+    "d_swing_length": -0.158,
+    "pa": 271,
+    "pa_next": 526,
+    "iso": 0.310484,
+    "iso_next": 0.134298,
+    "d_iso": -0.176186,
+    "iso_from_bat_speed": -0.035434,
+    "free_agent": "Signed with Phillies for one year, $12MM"
+   },
+   {
+    "batter": 668227,
+    "name": "Randy Arozarena",
+    "age": 30,
+    "swings": 1093,
+    "swings_next": 1097,
+    "bat_speed": 72.316,
+    "bat_speed_next": 70.866,
+    "d_bat_speed": -1.45,
+    "expected": 0.076668,
+    "beyond_age": -1.526668,
+    "se": 0.188875,
+    "z_beyond_age": -8.082975,
+    "q_value": 0.0,
+    "d_swing_length": -0.235,
+    "pa": 709,
+    "pa_next": 670,
+    "iso": 0.187602,
+    "iso_next": 0.202797,
+    "d_iso": 0.015195,
+    "iso_from_bat_speed": -0.019143,
+    "free_agent": "unsigned"
+   },
+   {
+    "batter": 592626,
+    "name": "Joc Pederson",
+    "age": 33,
+    "swings": 487,
+    "swings_next": 711,
+    "bat_speed": 73.274,
+    "bat_speed_next": 72.225,
+    "d_bat_speed": -1.049,
+    "expected": -0.102141,
+    "beyond_age": -0.946859,
+    "se": 0.259952,
+    "z_beyond_age": -3.64243,
+    "q_value": 0.000801,
+    "d_swing_length": -0.098,
+    "pa": 306,
+    "pa_next": 432,
+    "iso": 0.14717,
+    "iso_next": 0.251337,
+    "d_iso": 0.104167,
+    "iso_from_bat_speed": -0.013849,
+    "free_agent": "unsigned"
+   },
+   {
+    "batter": 665862,
+    "name": "Jazz Chisholm Jr.",
+    "age": 27,
+    "swings": 884,
+    "swings_next": 867,
+    "bat_speed": 73.897,
+    "bat_speed_next": 72.881,
+    "d_bat_speed": -1.016,
+    "expected": 0.255478,
+    "beyond_age": -1.271478,
+    "se": 0.211238,
+    "z_beyond_age": -6.019172,
+    "q_value": 0.0,
+    "d_swing_length": 0.054,
+    "pa": 531,
+    "pa_next": 532,
+    "iso": 0.238095,
+    "iso_next": 0.167728,
+    "d_iso": -0.070367,
+    "iso_from_bat_speed": -0.013413,
+    "free_agent": "Signed with Blue Jays for two years, $34.5MM. Second year is an option"
+   },
+   {
+    "batter": 621493,
+    "name": "Taylor Ward",
+    "age": 31,
+    "swings": 896,
+    "swings_next": 757,
+    "bat_speed": 69.484,
+    "bat_speed_next": 68.544,
+    "d_bat_speed": -0.94,
+    "expected": 0.017065,
+    "beyond_age": -0.957065,
+    "se": 0.218172,
+    "z_beyond_age": -4.386743,
+    "q_value": 4.4e-05,
+    "d_swing_length": -0.178,
+    "pa": 663,
+    "pa_next": 607,
+    "iso": 0.246978,
+    "iso_next": 0.086345,
+    "d_iso": -0.160632,
+    "iso_from_bat_speed": -0.01241,
+    "free_agent": "unsigned"
+   },
+   {
+    "batter": 664040,
+    "name": "Brandon Lowe",
+    "age": 30,
+    "swings": 1057,
+    "swings_next": 1178,
+    "bat_speed": 73.835,
+    "bat_speed_next": 73.505,
+    "d_bat_speed": -0.33,
+    "expected": 0.076668,
+    "beyond_age": -0.406668,
+    "se": 0.187238,
+    "z_beyond_age": -2.171936,
+    "q_value": 0.052473,
+    "d_swing_length": -0.105,
+    "pa": 553,
+    "pa_next": 656,
+    "iso": 0.220907,
+    "iso_next": 0.232877,
+    "d_iso": 0.011969,
+    "iso_from_bat_speed": -0.004357,
+    "free_agent": "unsigned"
+   },
+   {
+    "batter": 673548,
+    "name": "Seiya Suzuki",
+    "age": 30,
+    "swings": 994,
+    "swings_next": 982,
+    "bat_speed": 73.315,
+    "bat_speed_next": 73.304,
+    "d_bat_speed": -0.011,
+    "expected": 0.076668,
+    "beyond_age": -0.087668,
+    "se": 0.198843,
+    "z_beyond_age": -0.440894,
+    "q_value": 0.718864,
+    "d_swing_length": -0.003,
+    "pa": 651,
+    "pa_next": 634,
+    "iso": 0.232925,
+    "iso_next": 0.20367,
+    "d_iso": -0.029255,
+    "iso_from_bat_speed": -0.000145,
+    "free_agent": "Signed with Padres for five years, $110MM"
+   },
+   {
+    "batter": 641343,
+    "name": "Jake Bauers",
+    "age": 29,
+    "swings": 346,
+    "swings_next": 847,
+    "bat_speed": 76.452,
+    "bat_speed_next": 76.506,
+    "d_bat_speed": 0.054,
+    "expected": 0.136272,
+    "beyond_age": -0.082272,
+    "se": 0.281972,
+    "z_beyond_age": -0.291773,
+    "q_value": 0.820313,
+    "d_swing_length": -0.058,
+    "pa": 218,
+    "pa_next": 578,
+    "iso": 0.163934,
+    "iso_next": 0.218029,
+    "d_iso": 0.054095,
+    "iso_from_bat_speed": 0.000713,
+    "free_agent": "Signed with Red Sox for four years, $58MM"
+   },
+   {
+    "batter": 664023,
+    "name": "Ian Happ",
+    "age": 30,
+    "swings": 1048,
+    "swings_next": 1065,
+    "bat_speed": 71.626,
+    "bat_speed_next": 71.769,
+    "d_bat_speed": 0.143,
+    "expected": 0.076668,
+    "beyond_age": 0.066332,
+    "se": 0.192291,
+    "z_beyond_age": 0.344954,
+    "q_value": 0.779666,
+    "d_swing_length": -0.039,
+    "pa": 663,
+    "pa_next": 636,
+    "iso": 0.177504,
+    "iso_next": 0.194139,
+    "d_iso": 0.016635,
+    "iso_from_bat_speed": 0.001888,
+    "free_agent": "unsigned"
+   },
+   {
+    "batter": 608348,
+    "name": "Carson Kelly",
+    "age": 30,
+    "swings": 672,
+    "swings_next": 663,
+    "bat_speed": 70.396,
+    "bat_speed_next": 70.589,
+    "d_bat_speed": 0.193,
+    "expected": 0.076668,
+    "beyond_age": 0.116332,
+    "se": 0.241916,
+    "z_beyond_age": 0.480876,
+    "q_value": 0.695972,
+    "d_swing_length": -0.045,
+    "pa": 421,
+    "pa_next": 425,
+    "iso": 0.178862,
+    "iso_next": 0.118421,
+    "d_iso": -0.060441,
+    "iso_from_bat_speed": 0.002548,
+    "free_agent": "unsigned"
+   },
+   {
+    "batter": 641487,
+    "name": "J.P. Crawford",
+    "age": 30,
+    "swings": 1069,
+    "swings_next": 692,
+    "bat_speed": 71.03,
+    "bat_speed_next": 71.287,
+    "d_bat_speed": 0.257,
+    "expected": 0.076668,
+    "beyond_age": 0.180332,
+    "se": 0.215627,
+    "z_beyond_age": 0.836313,
+    "q_value": 0.481446,
+    "d_swing_length": 0.239,
+    "pa": 654,
+    "pa_next": 489,
+    "iso": 0.105263,
+    "iso_next": 0.131068,
+    "d_iso": 0.025805,
+    "iso_from_bat_speed": 0.003393,
+    "free_agent": "unsigned"
+   },
+   {
+    "batter": 663886,
+    "name": "Tyler Stephenson",
+    "age": 28,
+    "swings": 533,
+    "swings_next": 752,
+    "bat_speed": 70.14,
+    "bat_speed_next": 70.596,
+    "d_bat_speed": 0.456,
+    "expected": 0.195875,
+    "beyond_age": 0.260125,
+    "se": 0.250233,
+    "z_beyond_age": 1.039533,
+    "q_value": 0.370129,
+    "d_swing_length": 0.017,
+    "pa": 342,
+    "pa_next": 468,
+    "iso": 0.190635,
+    "iso_next": 0.163017,
+    "d_iso": -0.027618,
+    "iso_from_bat_speed": 0.00602,
+    "free_agent": "Signed with Reds for three years, $30MM"
+   },
+   {
+    "batter": 650333,
+    "name": "Luis Arraez",
+    "age": 28,
+    "swings": 1039,
+    "swings_next": 1027,
+    "bat_speed": 62.537,
+    "bat_speed_next": 63.113,
+    "d_bat_speed": 0.576,
+    "expected": 0.195875,
+    "beyond_age": 0.380125,
+    "se": 0.194463,
+    "z_beyond_age": 1.954742,
+    "q_value": 0.083282,
+    "d_swing_length": 0.021,
+    "pa": 675,
+    "pa_next": 655,
+    "iso": 0.1,
+    "iso_next": 0.10906,
+    "d_iso": 0.00906,
+    "iso_from_bat_speed": 0.007604,
+    "free_agent": "Signed with Yankees for three years, $45MM"
+   },
+   {
+    "batter": 664034,
+    "name": "Ty France",
+    "age": 30,
+    "swings": 857,
+    "swings_next": 938,
+    "bat_speed": 71.01,
+    "bat_speed_next": 71.99,
+    "d_bat_speed": 0.98,
+    "expected": 0.076668,
+    "beyond_age": 0.903332,
+    "se": 0.208836,
+    "z_beyond_age": 4.325556,
+    "q_value": 5.6e-05,
+    "d_swing_length": 0.138,
+    "pa": 490,
+    "pa_next": 500,
+    "iso": 0.103604,
+    "iso_next": 0.206818,
+    "d_iso": 0.103215,
+    "iso_from_bat_speed": 0.012938,
+    "free_agent": "Signed with Padres for six years, $45MM. Includes \u201cincludes player option after each year & ability for team to lock him in for multiple years if he declines certain options\u201d"
+   },
+   {
+    "batter": 643289,
+    "name": "Mauricio Dub\u00f3n",
+    "age": 30,
+    "swings": 628,
+    "swings_next": 1073,
+    "bat_speed": 68.117,
+    "bat_speed_next": 69.118,
+    "d_bat_speed": 1.001,
+    "expected": 0.076668,
+    "beyond_age": 0.924332,
+    "se": 0.222043,
+    "z_beyond_age": 4.162847,
+    "q_value": 0.00011,
+    "d_swing_length": 0.199,
+    "pa": 398,
+    "pa_next": 619,
+    "iso": 0.113821,
+    "iso_next": 0.122378,
+    "d_iso": 0.008556,
+    "iso_from_bat_speed": 0.013215,
+    "free_agent": "Signed with Braves for three years, $30MM"
+   },
+   {
+    "batter": 680777,
+    "name": "Ryan Jeffers",
+    "age": 28,
+    "swings": 640,
+    "swings_next": 548,
+    "bat_speed": 72.337,
+    "bat_speed_next": 73.467,
+    "d_bat_speed": 1.13,
+    "expected": 0.195875,
+    "beyond_age": 0.934125,
+    "se": 0.257213,
+    "z_beyond_age": 3.631719,
+    "q_value": 0.000811,
+    "d_swing_length": -0.085,
+    "pa": 464,
+    "pa_next": 369,
+    "iso": 0.130542,
+    "iso_next": 0.205047,
+    "d_iso": 0.074505,
+    "iso_from_bat_speed": 0.014918,
+    "free_agent": "Accepted $23.15MM qualifying offer from Twins"
+   },
+   {
+    "batter": 673357,
+    "name": "Luis Robert Jr.",
+    "age": 27,
+    "swings": 723,
+    "swings_next": 399,
+    "bat_speed": 75.613,
+    "bat_speed_next": 77.25,
+    "d_bat_speed": 1.637,
+    "expected": 0.255478,
+    "beyond_age": 1.381522,
+    "se": 0.275617,
+    "z_beyond_age": 5.012473,
+    "q_value": 3e-06,
+    "d_swing_length": -0.09,
+    "pa": 431,
+    "pa_next": 230,
+    "iso": 0.141361,
+    "iso_next": 0.186275,
+    "d_iso": 0.044913,
+    "iso_from_bat_speed": 0.021612,
+    "free_agent": "Signed with Orioles for one year, $12MM"
+   }
+  ]
+ }
+}
