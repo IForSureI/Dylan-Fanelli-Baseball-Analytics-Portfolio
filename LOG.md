@@ -107,6 +107,28 @@ Newest first. One entry per working session: what was built, what was decided, w
 **Changed**
 - The README called the tests "hand-checked" and counted 710. My wording is "passing tests". The line now reads "708 passing tests" from the full run on main (`uv run pytest -q`, 2026-12-15: 708 passed, 3 skipped because they need the pitch data), and the pipeline diagram's label matches.
 
+## 2026-12-14: how bat speed ages
+**Changed**
+- **New report:** [how bat speed ages](reports/2026-bat-speed-aging.md), the part of the bat-tracking work the Atlas and `bat_power.py` did not cover.
+  - 724 pairs of consecutive seasons from 432 hitters with 150+ competitive swings in each (Baseball Savant bat-tracking leaderboard and MLB Stats API, 2024–26, pulled 2026-12-14).
+  - Hitters aged 20–23 add 0.65 mph a year; hitters 32 and older change by -0.12 (-0.26 to +0.01). The yearly change falls 0.06 mph per year of age (0.04 to 0.08), 0.035 from age 26 up.
+  - Survivor bias: weighting for who came back, a looser second-season bar and a pessimistic 25th-percentile scenario for the missing hitters leave the slope between 0.057 and 0.064; the scenario moves the 34-and-older band from -0.04 to -0.32 mph a year.
+  - A mph of bat speed goes with 13 points of ISO the same year (9 to 17); 0.83 of a bat-speed change is still there a year later; two years on the ISO link is +4.7 points per mph (-1.1 to +10.5); a drop does not predict a second power drop (-2.6, -7.9 to +2.6).
+  - The 15 largest 2025-26 drops and the free agents on the saved top-50 list, with ISO in both seasons and the ISO change the bat-speed change accounts for.
+- **New data module:** `baseball/ingest/savant_bat_tracking.py` saves one hitter-season panel (`reports/outputs/bat-speed-aging-panel.json`, 1,981 rows) with a manifest of URLs and pull dates in `market/savant/bat_tracking/`.
+- **Tests:** `tests/test_bat_speed_aging.py`, the math on made-up hitters and the report's numbers against the saved output.
+- **Review pass (same day):** every number matched the saved output except four table cells rounded twice. I made these changes:
+  - Withdrew the reading that a bat-speed drop makes the lower ISO a hitter's new level. Bat speed accounts for a slice of a drop (Daulton Varsho: about 35 of 176 points), and I added the two-year ISO check, which is weaker than the bat-speed persistence.
+  - Reported the slope from ages 24 and 26 up and unweighted, since the youngest hitters carry much of it; dropped the claim of a decline after 30 from the figure title; pooled ages 32 and up.
+  - Said what the survivor weights can't correct, added the hitters who came back part-time, and called the 25th-percentile column a scenario, not a bound.
+  - Added 2025 PA and a small-sample mark to the drops table, wrote tables from unrounded values, and gave signing lines in full.
+- **Opened as a pull request** for review.
+
+**Learned**
+- Swing-to-swing noise is the wrong bar for a season-over-season bat-speed change: it is about 0.25 mph for the median hitter, while real changes spread with a standard deviation of 1.05 mph.
+- The paired hitters as a group gained bat speed in both pairs of seasons, so with three seasons I can report the age slope but not a peak age.
+- A change that persists in the input (bat speed) does not mean the output that moved with it (ISO) persists; that has to be tested on its own.
+
 ## 2026-12-14 (earlier): the README's test count
 **Changed**
 - The README said "About 650" hand-checked tests. I counted them on main (`uv run pytest --collect-only -q`, 2026-12-14): 710. The line now gives the count.
