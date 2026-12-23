@@ -604,6 +604,20 @@ def cmd_swing_video(a: argparse.Namespace) -> None:
     print(bk.by_season(t).round(3).to_string())
     print(f"figure -> {bk.figure(t, a.title or a.name, Path(f'reports/figures/2026-{a.name}-swing.png'), stand=a.stand)}")
 
+def cmd_swing_kinematics(a: argparse.Namespace) -> None:
+    """The measured home-run swings again: tracked twice, gap-filled, low-passed, and measured raw and filtered."""
+    from baseball.video import kinematics as kn
+
+    if a.track:
+        from baseball.video import retrack
+
+        retrack.run()
+    s = kn.run()
+    print(f"{s['swings']} swings, {s['measured_filtered_both']} measured on both passes; cutoffs {s['cutoff_range'][0]:.1f} to {s['cutoff_range'][1]:.1f} Hz")
+    for m, e in s["repeatability"].items():
+        print(f"  {m:20s} typical error raw {e['raw'].get('typical_error', float('nan')):7.2f}  filtered {e['filtered'].get('typical_error', float('nan')):7.2f} {e['unit']}")
+
+
 def cmd_sql(a: argparse.Namespace) -> None:
     from baseball import sqlkit
 
@@ -951,6 +965,9 @@ def main(argv: list[str] | None = None) -> None:
     sv_.add_argument("--stand", default="R", choices=["R", "L"])
     sv_.add_argument("--title", default=None)
     sv_.set_defaults(func=cmd_swing_video)
+    sk_ = sub.add_parser("swing-kinematics", help="filtered 2D joint series on the measured home-run swings, with repeatability (video tools)")
+    sk_.add_argument("--track", action="store_true", help="find and track the clips first (twice each; about a minute a clip)")
+    sk_.set_defaults(func=cmd_swing_kinematics)
     fr_ = sub.add_parser("framing", help="catcher framing 2024-26: the call model, framing runs, Savant check, the 2026 ABS change")
     fr_.set_defaults(func=cmd_framing)
     mk_ = sub.add_parser("market", help="the 2026-27 market board: my free-agent calls vs MLB Trade Rumors', scored as players sign")
