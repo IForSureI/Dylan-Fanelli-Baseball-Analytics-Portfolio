@@ -2,6 +2,10 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-30: Morejón price now names the shoulder
+**Changed**
+- **The medical review covers the elbow and the shoulder.** The price condition had named only the elbow. Changed in the report, its PDF and one-page data, the bullpen one-page and the offseason page. The price, grade and role are the same.
+
 ## 2026-12-29: Morejón report, two corrections
 **Changed**
 - **Longest 2026 outing: 38 pitches, not 40** (July 5 and Aug. 18, MLB Stats API game log), and 15 of his 76 outings reached 25 pitches, not 17. Fixed in the report, its PDF and one-page data, the portfolio page and the October log entry.
