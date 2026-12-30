@@ -88,7 +88,7 @@
 **Risk.** Morejón's 2026 rested on two new things.
 - **A velocity gain:** +1.8 mph on the sinker, net of the league. In the levers study, pitchers mostly kept velocity gains a year later, but the whiff gains from them were not shown to last.
 - **A changeup:** it went from 7% to 23% of his pitches and got whiffs 13 points above its physics. The edge engine expects about half of such a gap to carry over.
-- **Health:** he had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023 (MLB.com, Apr. 21, 2021; CBS Sports, Mar. 30, 2023).
+- **Health:** he had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023 (MLB.com, Apr. 21, 2021; CBS Sports, Mar. 30, 2023). He also had injured-list stints for his shoulder in 2019 and 2022, and it kept him out of NLDS Game 3 on Oct. 6, 2026.
 
 **What would change the recommendation.**
 - **His price above $64M (he has the QO; $72M was the number without it), a fifth guaranteed year, or an opt-out:** switch to Abreu.
@@ -253,10 +253,14 @@ The mapping is 50 + 10z of the percentile, to the nearest 5 (Method).
 - **Free agency:** "set to become a free agent after the 2026 season" (Matt Levine, Padres On SI, Aug. 3, 2026). The same piece said The Athletic called him a qualifying-offer candidate.
 - **QO eligibility:** he spent all of 2026 with San Diego (game logs, no transactions) and this is his first free agency, so he can't have received a QO before.
 
-**Health (public):**
-- **2021:** Tommy John surgery, April 20 (Daniel Guerrero, MLB.com, Apr. 21, 2021).
+**Health (public; MLB transactions unless noted):**
+- **2019:** 10-day IL for a shoulder impingement, Aug. 8, moved to the 60-day IL on Sept. 16.
+- **2020:** 10-day IL, Aug. 29 to 31, no reason listed.
+- **2021:** 10-day IL for a left forearm strain, Apr. 12, then Tommy John surgery, April 20 (Daniel Guerrero, MLB.com, Apr. 21, 2021).
+- **2022:** 60-day IL in March, recovering from the surgery; 10-day IL, June 11 to 16, no reason listed; 15-day IL for left shoulder inflammation, June 23.
 - **2023:** 60-day IL for a left elbow sprain, Mar. 30 (CBS Sports, Mar. 30, 2023), and 15-day IL for right knee inflammation, July 16 (MiLB.com transactions).
 - **2024-26:** no IL placement (MiLB.com transactions, read Oct. 13, 2026).
+- **October 2026:** unavailable for NLDS Game 3 on Oct. 6, with "stickiness in his shoulder" (Newsweek, Oct. 7, 2026).
 
 **Arsenal (2026; whiff% on all swings, grades on tracked swings)**
 

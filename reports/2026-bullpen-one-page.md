@@ -17,6 +17,7 @@
 
 **The risks.**
 - **The elbow:** Tommy John in 2021 and an elbow sprain in 2023. A club medical review gates the offer.
+- **The shoulder:** injured-list stints in 2019 and 2022, and it kept him out of NLDS Game 3 on Oct. 6, 2026.
 - **What's new:** the 92 mph changeup is one season old, and the sinker gained 1.8 mph. Expect about half the changeup's edge over its physics to carry into 2027.
 - **The price:** $72M is about the middle of his likely market. At our $64M ceiling we land him about one time in three.
 - **Availability:** heavy-use relievers kept 63% of their workload a year later and 48% two years later. On that pattern four years are worth about $45M at market prices, so $64M is a ceiling.

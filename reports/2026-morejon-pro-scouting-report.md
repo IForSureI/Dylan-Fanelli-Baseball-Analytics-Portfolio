@@ -271,6 +271,8 @@ print(f"Morejon FIP {(13 * 4 + 3 * (28 - 7 + 5) - 2 * 107) / 86 + c:.2f}")'
   - Daniel Guerrero, MLB.com (Apr. 21, 2021)
   - CBS Sports (Mar. 30, 2023)
   - MiLB.com transactions (read Oct. 13, 2026)
+  - MLB Stats API transactions and game log, player 670970 (read Dec. 29, 2026)
+  - Newsweek, ["Padres Manager Updates Adrian Morejon's Status After NLDS Game 3 Absence"](https://www.newsweek.com/sports/mlb/padres-adrian-morejon-injury-status-nlds-game-4-12533204) (Oct. 7, 2026)
 - **Grading scale and 2026 pitch-type norms:** the traditional velocity anchors Baseball America publishes, and Baseball Savant 2026 leaderboards (pulled Sept. 30, 2026) for the starter distribution and pitch-type norms. Both are coded in `baseball/evaluation/grades.py`.
 - **This repo:**
   - [bullpen acquisition memo](2026-bullpen-acquisition-memo.md)
