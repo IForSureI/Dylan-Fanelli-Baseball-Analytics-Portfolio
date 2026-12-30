@@ -590,7 +590,7 @@ The mapping is 50 + 10z of the percentile, to the nearest 5 (Method).
 - **Raising the walk-away** is worth it only if 2027 wins are worth more to this club than the market rate. The Rangers missed the wild card by four games, and their win curve isn't modeled here, so it's the GM's call. The table gives the price of each step.
 
 **Availability: what the contract is worth if he keeps a typical reliever's workload (added Nov. 14).**
-- **Why this was missing:** the values above give Morejón his projected workload in every contract year and no decline until age 31. He had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023.
+- **Why this was missing:** the values above give Morejón his projected workload in every contract year and no decline until age 31. He had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023, plus injured-list stints for his shoulder in 2019 and 2022.
 - **The rate, from this portfolio's own data:** the 170 relievers who threw 800 or more relief pitches in 2024 threw 63% as many in 2025 and 48% as many in 2026. The second season cost another 24% (0.76 of the first; bootstrap 95% range 0.68 to 0.84).
 - **How it is applied:** year one stays at his projection, which already uses his own three-season workload. Each later year keeps 0.76 of the year before (`availability_path`). Beyond two seasons the data can't say, so the same step is assumed.
 - **What it counts and misses:** relief pitches only, so a move to the rotation reads as lost work. All ages are pooled, and the group was picked on a heavy 2024.
