@@ -5,7 +5,7 @@ Newest first. One entry per working session: what was built, what was decided, w
 ## 2026-12-29: Morejón report, two corrections
 **Changed**
 - **Longest 2026 outing: 38 pitches, not 40** (July 5 and Aug. 18, MLB Stats API game log), and 15 of his 76 outings reached 25 pitches, not 17. Fixed in the report, its PDF and one-page data, the portfolio page and the October log entry.
-- **Health is now the full big-league injured-list record.** It had left out his shoulder: an impingement in Aug. 2019, inflammation in June 2022, and the stiffness that kept him out of NLDS Game 3 on Oct. 6, 2026. The bullpen memo's availability note says so too.
+- **Health is now the full big-league injured-list record.** It had left out his shoulder: an impingement in Aug. 2019, inflammation in June 2022, and the stiffness that kept him out of NLDS Game 3 on Oct. 6, 2026. The bullpen memo and its one-page say so too.
 - **The earned-run split is through May 9, not May 10,** and the page now says he was tougher on left-handers (.461 OPS, .609 for right-handers).
 - **The PDF is the December version,** with command, time to the plate and fielding from video. No grade, price or role changed in this fix.
 
