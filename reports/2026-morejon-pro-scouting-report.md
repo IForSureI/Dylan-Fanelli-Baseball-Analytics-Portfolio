@@ -181,7 +181,7 @@
 - **The alternative objective:** if the club wants the most wins per dollar with no commitment past 2028, Abreu at $25M or less ranks first instead (the memo's statement).
 - **What moves him below Abreu:**
   - a price above that line
-  - a medical review that doesn't clear the elbow
+  - a medical review that doesn't clear both the elbow and the shoulder
   - video showing the harder slider is now hittable in the zone, which would leave left-handers with a two-pitch look
 
 *Update, Dec. 2, 2026: he signed with Toronto for five years and $115M on Nov. 29, before the agreement expired Dec. 1. MLB locked out the players Dec. 2 (MLB Stats API transactions, read Dec. 3, 2026; terms from MLB Trade Rumors' free-agent tracker; MLB.com (Mark Feinsand), "Without agreement on new CBA, MLB commences lockout," Dec. 2, 2026). The grades and the look below are left as written.*
@@ -192,7 +192,7 @@
 3. **Effort, landing and arm action** on the second of back-to-back days, against a fresh outing.
 4. **Changeup use against left-handers**, including the postseason.
 
-**Medical:** a review of the elbow gates any multi-year deal.
+**Medical:** a review of the elbow and the shoulder gates any multi-year deal.
 
 **Spring 2027:** a live look with a gun and a stopwatch, to confirm the velocity and the video grades.
 

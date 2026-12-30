@@ -16,8 +16,8 @@
 **The alternative, and now the likely signing.** Bryan Abreu: open at two years, $18M, walk away above $25M. He has no qualifying offer, so he costs no pick. His fastball came back in the second half of 2026 (95.0 to 96.4 mph) and his walks fell (19.7% to 11.3%, borderline at p = 0.058). Pete Fairbanks is not the 2027 answer: after thoracic outlet surgery he projects for about a third of the season.
 
 **The risks.**
-- **The elbow:** Tommy John in 2021 and an elbow sprain in 2023. A club medical review gates the offer.
-- **The shoulder:** injured-list stints in 2019 and 2022, and it kept him out of NLDS Game 3 on Oct. 6, 2026.
+- **The elbow:** Tommy John in 2021 and an elbow sprain in 2023.
+- **The shoulder:** injured-list stints in 2019 and 2022, and it kept him out of NLDS Game 3 on Oct. 6, 2026. A club medical review of the elbow and the shoulder gates the offer.
 - **What's new:** the 92 mph changeup is one season old, and the sinker gained 1.8 mph. Expect about half the changeup's edge over its physics to carry into 2027.
 - **The price:** $72M is about the middle of his likely market. At our $64M ceiling we land him about one time in three.
 - **Availability:** heavy-use relievers kept 63% of their workload a year later and 48% two years later. On that pattern four years are worth about $45M at market prices, so $64M is a ceiling.
