@@ -2,6 +2,17 @@
 
 Newest first. One entry per working session: what was built, what was decided, what was learned.
 
+## 2026-12-29: Morejón report, two corrections
+**Changed**
+- **Longest 2026 outing: 38 pitches, not 40** (July 5 and Aug. 18, MLB Stats API game log), and 15 of his 76 outings reached 25 pitches, not 17. Fixed in the report, its PDF and one-page data, the portfolio page and the October log entry.
+- **Health is now the full big-league injured-list record.** It had left out his shoulder: an impingement in Aug. 2019, inflammation in June 2022, and the stiffness that kept him out of NLDS Game 3 on Oct. 6, 2026. The bullpen memo and its one-page say so too.
+- **The earned-run split is through May 9, not May 10,** and the page now says he was tougher on left-handers (.461 OPS, .609 for right-handers).
+- **The PDF is the December version,** with command, time to the plate and fielding from video. No grade, price or role changed in this fix.
+
+**Learned**
+- **Read the full transaction list for injuries,** and the news from his last month. The injured list alone missed October.
+- **Counting Savant rows overstates pitches thrown.** Automatic balls and strikes get rows of their own: his Aug. 12 outing has 40 rows and 35 pitches. Use the game log for pitch counts.
+
 ## 2026-12-20: which Triple-A Statcast skills carry to the majors
 **Changed**
 - **New report:** [which Triple-A Statcast skills carry to the majors](reports/2026-aaa-statcast-translation.md). Every regular-season pitch in Triple-A and MLB for 2023–26 from Baseball Savant's search CSVs, one request per day, pulled 2026-12-21 UTC: 2,709,811 Triple-A pitches (8,911 games) and 2,861,903 MLB pitches (9,718 games).
@@ -783,7 +794,7 @@ Newest first. One entry per working session: what was built, what was decided, w
 
 **Answered**
 - **Morejón grades out as an OFP 60 reliever.** Sinker, changeup and four-seamer are 70 / 70; the slider is 50 / 55; control is 60; command is NG.
-  - **The roll-up:** 64 as a starter, graded down to the reliever. He doesn't throw the changeup to left-handers, his longest outing was 40 pitches, and he has an elbow history.
+  - **The roll-up:** 64 as a starter, graded down to the reliever. He doesn't throw the changeup to left-handers, his longest outing was 38 pitches, and he has an elbow history.
 - **The 2026 changeup isn't new.** It matches the low-spin pitch Statcast labeled a knuckleball in 2024 (86.2 mph, 843 rpm, 51% whiffs on 35 swings). The bullpen memo's history line missed this.
 - **The slider's decline goes with a shape change, not its release.**
   - **Shape:** 86.0 → 89.4 mph and −3.2 → −0.5 in IVB from 2024 to 2026.

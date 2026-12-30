@@ -88,7 +88,7 @@
 **Risk.** Morejón's 2026 rested on two new things.
 - **A velocity gain:** +1.8 mph on the sinker, net of the league. In the levers study, pitchers mostly kept velocity gains a year later, but the whiff gains from them were not shown to last.
 - **A changeup:** it went from 7% to 23% of his pitches and got whiffs 13 points above its physics. The edge engine expects about half of such a gap to carry over.
-- **Health:** he had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023 (MLB.com, Apr. 21, 2021; CBS Sports, Mar. 30, 2023).
+- **Health:** he had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023 (MLB.com, Apr. 21, 2021; CBS Sports, Mar. 30, 2023). He also had injured-list stints for his shoulder in 2019 and 2022, and it kept him out of NLDS Game 3 on Oct. 6, 2026.
 
 **What would change the recommendation.**
 - **His price above $64M (he has the QO; $72M was the number without it), a fifth guaranteed year, or an opt-out:** switch to Abreu.
@@ -253,10 +253,14 @@ The mapping is 50 + 10z of the percentile, to the nearest 5 (Method).
 - **Free agency:** "set to become a free agent after the 2026 season" (Matt Levine, Padres On SI, Aug. 3, 2026). The same piece said The Athletic called him a qualifying-offer candidate.
 - **QO eligibility:** he spent all of 2026 with San Diego (game logs, no transactions) and this is his first free agency, so he can't have received a QO before.
 
-**Health (public):**
-- **2021:** Tommy John surgery, April 20 (Daniel Guerrero, MLB.com, Apr. 21, 2021).
+**Health (public; MLB transactions unless noted):**
+- **2019:** 10-day IL for a shoulder impingement, Aug. 8, moved to the 60-day IL on Sept. 16.
+- **2020:** 10-day IL, Aug. 29 to 31, no reason listed.
+- **2021:** 10-day IL for a left forearm strain, Apr. 12, then Tommy John surgery, April 20 (Daniel Guerrero, MLB.com, Apr. 21, 2021).
+- **2022:** 60-day IL in March, recovering from the surgery; 10-day IL, June 11 to 16, no reason listed; 15-day IL for left shoulder inflammation, June 23.
 - **2023:** 60-day IL for a left elbow sprain, Mar. 30 (CBS Sports, Mar. 30, 2023), and 15-day IL for right knee inflammation, July 16 (MiLB.com transactions).
 - **2024-26:** no IL placement (MiLB.com transactions, read Oct. 13, 2026).
+- **October 2026:** unavailable for NLDS Game 3 on Oct. 6, with "stickiness in his shoulder" (Newsweek, Oct. 7, 2026).
 
 **Arsenal (2026; whiff% on all swings, grades on tracked swings)**
 
@@ -590,7 +594,7 @@ The mapping is 50 + 10z of the percentile, to the nearest 5 (Method).
 - **Raising the walk-away** is worth it only if 2027 wins are worth more to this club than the market rate. The Rangers missed the wild card by four games, and their win curve isn't modeled here, so it's the GM's call. The table gives the price of each step.
 
 **Availability: what the contract is worth if he keeps a typical reliever's workload (added Nov. 14).**
-- **Why this was missing:** the values above give Morejón his projected workload in every contract year and no decline until age 31. He had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023.
+- **Why this was missing:** the values above give Morejón his projected workload in every contract year and no decline until age 31. He had Tommy John surgery in 2021 and a 60-day elbow sprain in 2023, plus injured-list stints for his shoulder in 2019 and 2022.
 - **The rate, from this portfolio's own data:** the 170 relievers who threw 800 or more relief pitches in 2024 threw 63% as many in 2025 and 48% as many in 2026. The second season cost another 24% (0.76 of the first; bootstrap 95% range 0.68 to 0.84).
 - **How it is applied:** year one stays at his projection, which already uses his own three-season workload. Each later year keeps 0.76 of the year before (`availability_path`). Beyond two seasons the data can't say, so the same step is assumed.
 - **What it counts and misses:** relief pitches only, so a move to the rotation reads as lost work. All ages are pooled, and the group was picked on a heavy 2024.

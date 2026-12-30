@@ -19,6 +19,8 @@
 
 **Status:** first free agency after 2026 ("set to become a free agent after the 2026 season," Matt Levine, Padres On SI, Aug. 3, 2026). He's qualifying-offer eligible: with San Diego all season, he can't have received a QO before. The Padres made the offer on Nov. 2 (AP), and he declined it on Nov. 17; he is a free agent (MLB.com, AJ Cassavell, Nov. 17, 2026; NBC Sports, Nov. 17, 2026).
 
+**Added Dec. 29, 2026.** The body below is the October data report, with its number and health errors fixed. The [two-page version](2026-morejon-pro-scouting-report.pdf) is newer. I read MLB video for it frame by frame, so it has command grades (sinker 40/45, changeup 50/55, four-seamer 50/50, slider 50/50), his time to the plate and his fielding. Those are still NG below.
+
 ![Morejón's movement and release point, 2026](figures/2026-morejon-pro-scouting-report.png)
 
 ## Summary
@@ -30,6 +32,7 @@
   - **The velocity:** his sinker is up about 1.8 mph net of the league since 2025.
   - **The changeup:** the 2026 version matches the low-spin tumbler Statcast labeled a knuckleball in 2024 (read here as the same pitch; the grip isn't known). It's 6 mph harder and thrown three times as often.
   - **The elbow:** Tommy John surgery in 2021 and a sprain in 2023, followed by three seasons with no injured-list stint.
+  - **The shoulder:** two injured-list stints, in 2019 and 2022, and it kept him out of NLDS Game 3 on Oct. 6, 2026 (Background and health).
 - **The biggest question:** how much of the changeup's 56% whiff rate survives a second year of hitters seeing it at 92.
 - **Second question:** the slider. It missed bats 38–40% of the time in 2024–25 and 30% in 2026.
   - **What changed:** it got 3.3 mph harder and lost 2.7 in of drop since 2024, so it's moving toward a cutter.
@@ -54,7 +57,7 @@
 | **Control** | | uBB 6.0% (21 of 352 batters); BB 8.0% with 7 intentional | | 60 | 60 | **Anchor:** a 60 is about 5–6.5%. **First-pitch strikes:** 65.4%, against 61.3% for the league.¹ **History:** 7.0% in 2024, 4.9% in 2025. The second half of 2026 ran 7.3%, so 60 is the three-year level |
 | **Command** | | | | NG | NG | Location data shows where pitches went (changeup down and to the arm side against right-handers, four-seamer up, sinker in on left-handers), not where they were meant to go. Needs a look |
 
-¹ 231 of 353 first pitches. The 353 includes one plate appearance that ended without a result (`truncated_pa`), so it's one more than his 352 batters faced.
+¹ 231 of 353 first pitches, counting five automatic balls. On pitches he threw it's 66.4%. The 353 includes one plate appearance that ended without a result (`truncated_pa`), so it's one more than his 352 batters faced.
 
 **The changeup's history.** Statcast labeled 83 of his 2024 pitches "knuckleball."
 - **2024 shape:** 86.2 mph, 843 rpm, −1.1 in IVB, 8.5 in arm-side, with 51.4% whiffs on 35 swings.
@@ -89,7 +92,7 @@
 - **Within an outing:**
   - **Sinker by pitch number:** 99.5 mph on pitches 1–15 (465 pitches), 99.6 on 16–25 (118), 99.2 on 26+ (44, a small sample).
   - **On no rest:** back-to-back days cost 0.1 mph.
-  - **Outing length:** 17 of 76 outings reached 25 pitches, and one reached 40.
+  - **Outing length:** 15 of 76 outings reached 25 pitches, and his longest was 38, on July 5 and Aug. 18 (MLB Stats API game log).
 - **Running game:** runners tried to steal 18 times in 86 innings (14 safe), about 1.9 attempts per nine innings. The league rate is 0.9 per nine for all pitchers (MLB Stats API team totals, 2026).
   - **Success:** 78%, about the league's 77%.
   - **The signal:** how often they run, which makes time to the plate a priority for the look.
@@ -117,8 +120,8 @@
 - **Platoon:**
   - **Right-handers:** 215 PA, 31.6% K, .247 xwOBA.
   - **Left-handers:** 137 PA, 28.5% K, .221 xwOBA.
-  - The xwOBA gap isn't significant (p = 0.43). Same results, with a different plan against each side.
-- **Shape of the season:** 13 earned runs through May 10, then a 1.93 ERA with 81 strikeouts in 65⅓ innings (Sports Illustrated, Oct. 3, 2026).
+  - The xwOBA gap isn't significant (p = 0.43). In actual results he was tougher on left-handers: a .461 OPS, against .609 for right-handers (MLB Stats API).
+- **Shape of the season:** 13 earned runs through May 9, then a 1.93 ERA with 81 strikeouts in 65⅓ innings (MLB Stats API game log; Sports Illustrated, Oct. 3, 2026, gives the split as May 10).
 - **Workload:**
   - **Volume:** a career-high 86 innings, third among MLB relievers.
   - **Multi-inning work:** 25 outings of four or more outs.
@@ -130,10 +133,14 @@
 ## Background and health
 - **Signing:** Padres, July 2016, at 17, for $11M. He was the No. 2 player on that international market, a starter who sat 89–92 mph and touched 94, projected for three plus pitches (MLB Trade Rumors, July 2016). He debuted July 21, 2019.
 - **The bullpen:** the Padres kept him there in 2025 rather than stretch him out (MLB.com, Feb. 2, 2025).
-- **Health (public record only):**
-  - **2021:** Tommy John surgery, April 20 (MLB.com, Apr. 21, 2021).
+- **Health (public record only; MLB transactions unless noted):**
+  - **2019:** 10-day IL for a shoulder impingement, Aug. 8, moved to the 60-day IL on Sept. 16.
+  - **2020:** 10-day IL, Aug. 29 to 31, no reason listed.
+  - **2021:** 10-day IL for a left forearm strain, Apr. 12, then Tommy John surgery, April 20 (MLB.com, Apr. 21, 2021).
+  - **2022:** 60-day IL in March, recovering from the surgery; 10-day IL, June 11 to 16, no reason listed; 15-day IL for left shoulder inflammation, June 23.
   - **2023:** 60-day IL for a left elbow sprain, Mar. 30 (CBS Sports, Mar. 30, 2023), and 15-day IL for right knee inflammation, July 16 (MiLB.com transactions).
   - **2024–26:** no IL placement (MiLB.com transactions, read Oct. 13, 2026).
+  - **October 2026:** unavailable for NLDS Game 3 on Oct. 6. His manager said he had "stickiness in his shoulder" (Newsweek, Oct. 7, 2026). His last outing was Oct. 3, two innings in Game 1.
   - Nothing beyond the record is inferred.
 
 ## Makeup
@@ -154,14 +161,14 @@
 - **The roll-up:** `bb grade ofp SI=70 CH=70 FF=70 SL=55 command=50` gives a 60 reliever estimate. The starter estimate is 64 with command entered at 50 and 67 at control's 60. Command is NG, so it's run both ways.
 - **Why I grade the reliever:**
   - **No changeup to left-handers:** against them his third pitch would be a 50-now slider.
-  - **No starter workload:** his longest 2026 outing was 40 pitches, and 86 innings was a career high.
+  - **No starter workload:** his longest 2026 outing was 38 pitches, and 86 innings was a career high.
   - **The elbow:** two injuries behind him.
   - **Familiarity:** the repo's familiarity study prices facing hitters a second and third time at about −1.8 whiff points on his changeup as a starter. That's −1.35 from earlier plate appearances plus −0.42 from earlier games, against about −0.2 in relief.
   - **The upshot:** a move to the rotation would be a conversion project, not a projection.
 - **Risk is moderate, not low:**
   - the velocity gain and the changeup's share are recent
   - the slider fell off in 2026
-  - there's an elbow history behind three clean seasons
+  - there's an elbow and shoulder history behind three seasons without an injured-list stint
 - **Comp:** none given. A name would carry more certainty than the evidence supports.
 
 ## Preference and action
@@ -207,7 +214,7 @@ The memo's changeup history line ("7% of pitches in 2025, 23% in 2026") leaves o
 ## Method
 - **Data:** Statcast pitch-level data via Baseball Savant (pybaseball), 2024–26.
   - **Regular season:** `game_type = 'R'`, unless a line says postseason.
-  - **2026:** 1,318 pitches with a pitch type, which matches MLB's count. 26 automatic balls and strikes have no pitch type; they're dropped from pitch tables and kept in outing lengths.
+  - **2026:** 1,318 pitches with a pitch type, which matches MLB's count. 26 automatic balls and strikes have no pitch type; they're dropped from pitch tables. Outing lengths come from the MLB Stats API game log, which doesn't count them.
 - **Delivery numbers:** `baseball/evaluation/delivery.py` (`bb delivery`).
   - **VAA:** computed exactly from Statcast's kinematics at the front of the plate.
   - **Arm side:** positive for both hands.
@@ -264,6 +271,8 @@ print(f"Morejon FIP {(13 * 4 + 3 * (28 - 7 + 5) - 2 * 107) / 86 + c:.2f}")'
   - Daniel Guerrero, MLB.com (Apr. 21, 2021)
   - CBS Sports (Mar. 30, 2023)
   - MiLB.com transactions (read Oct. 13, 2026)
+  - MLB Stats API transactions and game log, player 670970 (read Dec. 29, 2026)
+  - Newsweek, ["Padres Manager Updates Adrian Morejon's Status After NLDS Game 3 Absence"](https://www.newsweek.com/sports/mlb/padres-adrian-morejon-injury-status-nlds-game-4-12533204) (Oct. 7, 2026)
 - **Grading scale and 2026 pitch-type norms:** the traditional velocity anchors Baseball America publishes, and Baseball Savant 2026 leaderboards (pulled Sept. 30, 2026) for the starter distribution and pitch-type norms. Both are coded in `baseball/evaluation/grades.py`.
 - **This repo:**
   - [bullpen acquisition memo](2026-bullpen-acquisition-memo.md)
